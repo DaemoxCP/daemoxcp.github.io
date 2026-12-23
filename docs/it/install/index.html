@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come installare DaemoxCP su FreeBSD</title>
+<meta name="description" content="Che cosa preparare e che cosa succede, passo per passo, quando installi DaemoxCP Web o DaemoxCP Mail su un server FreeBSD 15.1, e come capire che cosa non va.">
+
+<link rel="canonical" href="https://daemoxcp.github.io/it/install/">
+<link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/install/">
+<link rel="alternate" hreflang="it" href="https://daemoxcp.github.io/it/install/">
+<link rel="alternate" hreflang="x-default" href="https://daemoxcp.github.io/install/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DaemoxCP">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Come installare DaemoxCP su FreeBSD">
+<meta property="og:description" content="Che cosa preparare e che cosa succede, passo per passo, quando installi DaemoxCP Web o DaemoxCP Mail su un server FreeBSD 15.1, e come capire che cosa non va.">
+<meta property="og:url" content="https://daemoxcp.github.io/it/install/">
+<meta property="og:image" content="https://daemoxcp.github.io/images/web-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Vai al contenuto</a>
+<header><div class="wide">
+<a class="name" href="/it/">Daemox<span>CP</span></a>
+<nav aria-label="Principale"><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/" aria-current="page">Installazione</a></li></ul></nav>
+<a class="lang" href="/install/" hreflang="en" lang="en" title="This page in English">English</a>
+</div></header>
+<main id="content" tabindex="-1">
+<section class="first"><div class="wide">
+<h1>Installare DaemoxCP</h1>
+<p class="lead">Da un server FreeBSD appena creato a un pannello che torna da solo dopo ogni riavvio. La guida di ogni pannello ha tutti i comandi; qui c'è che cosa succede, e che cosa preparare.</p>
+<p class="actions"><a class="button" href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/README.it.md#installazione">Installa DaemoxCP Web</a> <a class="button" href="https://github.com/DaemoxCP/DaemoxCP-mail/blob/main/README.it.md#installazione">Installa DaemoxCP Mail</a></p>
+</div></section>
+<section><div class="wide">
+<h2>Prima di cominciare</h2>
+<div class="pairs"><div><h3>Un server per ogni pannello</h3><p>FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Ti serve root via SSH, con una chiave.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Tienine uno separato da quelli dei siti e della posta. Una sola regola su Cloudflare lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall del tuo provider</h3><p>SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare. Nella guida c'è la tabella da copiare.</p></div></div>
+</div></section>
+<section class="tinted"><div class="wide">
+<h2>Chi arriva al pannello</h2>
+<table><caption class="hidden">Chi arriva al pannello</caption><thead><tr><th scope="col">Chi</th><th scope="col">Che cosa succede</th></tr></thead><tbody><tr><th scope="row">Tu, da uno dei tuoi indirizzi</th><td>Cloudflare, poi il firewall del provider, poi il pannello</td></tr><tr><th scope="row">Chiunque altro, col nome del pannello</th><td>fermato da Cloudflare: non vede nemmeno la pagina di accesso</td></tr><tr><th scope="row">Chiunque, con l'indirizzo del server</th><td>fermato dal firewall del provider: nessuna risposta</td></tr></tbody></table>
+</div></section>
+<section><div class="wide">
+<h2>I passi</h2>
+<ol class="steps"><li><h3>Java e il pannello</h3><p>Java arriva dai pacchetti di FreeBSD. Il programma di aggiornamento scarica il pannello e lo installa solo se la firma è giusta.</p></li><li><h3>Il menu del terminale</h3><p>Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. La prima riga dice sempre il passo successivo.</p></li><li><h3>Il primo accesso</h3><p>Con un codice dalla console del server, una volta sola. Poi registri una passkey.</p></li><li><h3>L'avvio insieme al server</h3><p>Un pulsante, e il pannello torna da solo dopo ogni riavvio.</p></li></ol>
+</div></section>
+<section class="tinted"><div class="wide">
+<h2>Se qualcosa non va</h2>
+<p>Lancia il controllo: dal menu del terminale, dal pannello, o col comando qui sotto. Guarda il server, il nome del pannello, il certificato, Cloudflare, il firewall, i servizi e l'accesso, e dice che cosa fare per ogni cosa che non va. Non cambia niente.</p>
+<pre tabindex="0"><code>cd /home/panel && java -jar daemoxcp-web.jar --check
+cd /home/panel && java -jar daemoxcp-mail.jar --check</code></pre>
+</div></section>
+</main>
+<footer><div class="wide">
+<div class="columns">
+<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li></ul></div>
+<div><h2>Codice</h2><ul>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bug e richieste: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bug e richieste: Mail</a></li></ul></div>
+<div><h2>Sostegno</h2><p>Accetto donazioni, da questi link:</p><ul>
+<li><a href="https://buymeacoffee.com/pietrogdamico">Offrimi un caffè</a></li>
+<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+</div>
+<p>Software libero: GNU AGPL, solo versione 3. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
+<p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP non è affiliato alla FreeBSD Foundation, né da essa sponsorizzato o approvato. Gli altri nomi appartengono ai loro titolari: <a href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/TRADEMARKS.md">l'elenco completo dei marchi</a>.</p>
+</div></footer>
+</body>
+</html>

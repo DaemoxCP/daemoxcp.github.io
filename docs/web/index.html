@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaemoxCP Web: a web hosting control panel for FreeBSD</title>
+<meta name="description" content="A free hosting control panel for FreeBSD: nginx sites, a PHP version for each site in its own jail, MySQL, Let&#x27;s Encrypt, files, backups and updates with a way back.">
+
+<link rel="canonical" href="https://daemoxcp.github.io/web/">
+<link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/web/">
+<link rel="alternate" hreflang="it" href="https://daemoxcp.github.io/it/web/">
+<link rel="alternate" hreflang="x-default" href="https://daemoxcp.github.io/web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DaemoxCP">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="DaemoxCP Web: a web hosting control panel for FreeBSD">
+<meta property="og:description" content="A free hosting control panel for FreeBSD: nginx sites, a PHP version for each site in its own jail, MySQL, Let&#x27;s Encrypt, files, backups and updates with a way back.">
+<meta property="og:url" content="https://daemoxcp.github.io/web/">
+<meta property="og:image" content="https://daemoxcp.github.io/images/web-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DaemoxCP Web", "description": "A free hosting control panel for FreeBSD: nginx sites, a PHP version for each site in its own jail, MySQL, Let's Encrypt, files, backups and updates with a way back.", "url": "https://daemoxcp.github.io/web/", "applicationCategory": "DeveloperApplication", "operatingSystem": "FreeBSD 15.1 or later", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "downloadUrl": "https://github.com/DaemoxCP/DaemoxCP-web/releases/latest", "inLanguage": ["en", "it"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header><div class="wide">
+<a class="name" href="/">Daemox<span>CP</span></a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/web/" aria-current="page">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li></ul></nav>
+<a class="lang" href="/it/web/" hreflang="it" lang="it" title="Questa pagina in italiano">Italiano</a>
+</div></header>
+<main id="content" tabindex="-1">
+<section class="first"><div class="wide">
+<h1>DaemoxCP Web, a hosting control panel for FreeBSD</h1>
+<p class="lead">It makes a web host of a FreeBSD server: nginx, MySQL, and PHP in FreeBSD jails, one for each version. Each site has its own system user, its own PHP version, its certificate and its backups.</p>
+<p class="actions"><a class="button" href="https://github.com/DaemoxCP/DaemoxCP-web#installation">Read the guide</a> <a href="https://github.com/DaemoxCP/DaemoxCP-web/releases/latest">Download</a> <a href="https://github.com/DaemoxCP/DaemoxCP-web">Source code on GitHub</a></p>
+<div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/web-home-dark-en.webp"><img src="/images/web-home-en.webp" width="1600" height="1000" alt="The home page of DaemoxCP Web: the services, the sites and what there is to do on the server" fetchpriority="high"></picture></div>
+</div></section>
+<section><div class="wide groups"><div><h2>Sites</h2><ul><li>A new site in one step: name, PHP version and certificate are asked together and checked before anything is made. If something fails, all of it is undone.</li><li>Certificates from Let's Encrypt through Cloudflare's DNS, renewed by the panel, or one of your own, checked against its key and its names.</li><li>HTTP/2, TLS 1.2 and 1.3, HSTS and the usual security headers on every site, each of which the site's page can turn off.</li><li>Deleting a site never deletes its files.</li></ul></div><div><h2>PHP, a version for each site</h2><ul><li>Each PHP version lives in a FreeBSD jail of its own, with FreeBSD's official packages: two versions side by side, which FreeBSD's packages alone do not allow.</li><li>Each site runs as its own system user: it cannot read another site's files, nor its own TLS key.</li><li>A site moves from a version to another without losing a request.</li></ul></div><div><h2>Files</h2><ul><li>A file manager with folders, search, upload, copy, archives and an editor. It works as the site's user, never as root.</li><li>Permissions in words. What would let the web server write, or another site read, is refused.</li><li>Every night the panel looks at the sites' permissions and closes what is too open. It never opens anything.</li></ul></div><div><h2>Databases</h2><ul><li>MySQL databases and users, export and import, a certificate for each account.</li><li>Who reaches MySQL from outside is yours to choose: nobody, a list of addresses, or everyone. TLS can be made compulsory.</li><li>For the sites that need it, changes in MySQL sent to Kafka by Debezium.</li></ul></div><div><h2>The server</h2><ul><li>Updates of the panel, of the packages and of FreeBSD, one at a time or all together, each with a way back.</li><li>Firewall, bans, scheduled jobs, logs and a periodic report by email.</li><li>The rule that lets only your addresses open the panel, ready to copy at Cloudflare.</li></ul></div></div></section>
+<section class="tinted"><div class="wide">
+<h2>How it looks</h2>
+<div class="gallery"><figure><img src="/images/web-sites-en.webp" width="1600" height="1000" alt="The sites, each with its PHP version and the end of its certificate" loading="lazy"><figcaption>The sites, each with its PHP version and the end of its certificate</figcaption></figure><figure><img src="/images/web-site-en.webp" width="1600" height="1000" alt="A site&#x27;s page" loading="lazy"><figcaption>A site's page</figcaption></figure><figure><img src="/images/web-php-en.webp" width="1600" height="1000" alt="The PHP page, with a jail for each version" loading="lazy"><figcaption>The PHP page, with a jail for each version</figcaption></figure><figure><img src="/images/web-databases-en.webp" width="1600" height="1000" alt="The databases" loading="lazy"><figcaption>The databases</figcaption></figure><figure><img src="/images/web-updates-en.webp" width="1600" height="746" alt="The updates" loading="lazy"><figcaption>The updates</figcaption></figure></div>
+</div></section>
+<section><div class="wide two">
+<div><h2>What runs, and as whom</h2><table><caption class="hidden">What runs, and as whom</caption><thead><tr><th scope="col">What</th><th scope="col">Runs as</th></tr></thead><tbody><tr><th scope="row">The panel's part that answers the browser</th><td><code>daemoxcp_web</code></td></tr><tr><th scope="row">The part that works on sites and databases</th><td><code>daemoxcp_work</code></td></tr><tr><th scope="row">The part that manages the machine, without any network port</th><td><code>root</code></td></tr><tr><th scope="row">Each site's PHP</th><td>the site's own user, in the jail of its version</td></tr><tr><th scope="row">nginx, answering the requests</th><td><code>www</code></td></tr><tr><th scope="row">MySQL</th><td><code>mysql</code></td></tr><tr><th scope="row">The program that asks for certificates</th><td><code>acme</code></td></tr></tbody></table></div>
+<div><h2>What it needs</h2><table><caption class="hidden">What it needs</caption><thead><tr><th scope="col">What</th><th scope="col">Needed</th></tr></thead><tbody><tr><th scope="row">System</th><td>FreeBSD 15.1-RELEASE or later, amd64 or arm64, on ZFS</td></tr><tr><th scope="row">Java</th><td>OpenJDK 25, from FreeBSD's packages</td></tr><tr><th scope="row">Disk</th><td>about 550 MB for each PHP version, besides the sites and MySQL</td></tr><tr><th scope="row">Network</th><td>a public IPv4 address, IPv6 as well if you have it</td></tr><tr><th scope="row">Names</th><td>a domain name for the panel, because passkeys need one</td></tr><tr><th scope="row">Access</th><td>root over SSH, with a key</td></tr></tbody></table></div>
+</div></section>
+</main>
+<footer><div class="wide">
+<div class="columns">
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li></ul></div>
+<div><h2>Code</h2><ul>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bugs and requests: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bugs and requests: Mail</a></li></ul></div>
+<div><h2>Support</h2><p>I accept donations, through these links:</p><ul>
+<li><a href="https://buymeacoffee.com/pietrogdamico">Buy me a coffee</a></li>
+<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+</div>
+<p>Free software: GNU AGPL, version 3 only. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
+<p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP is not affiliated with, sponsored or endorsed by The FreeBSD Foundation. Other names belong to their owners: <a href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/TRADEMARKS.md">the full list of trademarks</a>.</p>
+</div></footer>
+</body>
+</html>

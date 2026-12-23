@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaemoxCP: pannelli di controllo per server web e mail FreeBSD</title>
+<meta name="description" content="Pannelli di controllo liberi per FreeBSD 15.1 o successivo. DaemoxCP Web gestisce un hosting con nginx, PHP in jail e MySQL; DaemoxCP Mail un server di posta completo.">
+
+<link rel="canonical" href="https://daemoxcp.github.io/it/">
+<link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/">
+<link rel="alternate" hreflang="it" href="https://daemoxcp.github.io/it/">
+<link rel="alternate" hreflang="x-default" href="https://daemoxcp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DaemoxCP">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="DaemoxCP: pannelli di controllo per server web e mail FreeBSD">
+<meta property="og:description" content="Pannelli di controllo liberi per FreeBSD 15.1 o successivo. DaemoxCP Web gestisce un hosting con nginx, PHP in jail e MySQL; DaemoxCP Mail un server di posta completo.">
+<meta property="og:url" content="https://daemoxcp.github.io/it/">
+<meta property="og:image" content="https://daemoxcp.github.io/images/web-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DaemoxCP Web", "description": "Un pannello hosting libero per FreeBSD: siti su nginx, una versione di PHP per ogni sito nella sua jail, MySQL, Let's Encrypt, file, copie e aggiornamenti reversibili.", "url": "https://daemoxcp.github.io/it/web/", "applicationCategory": "DeveloperApplication", "operatingSystem": "FreeBSD 15.1 or later", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "downloadUrl": "https://github.com/DaemoxCP/DaemoxCP-web/releases/latest", "inLanguage": ["en", "it"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DaemoxCP Mail", "description": "Un server di posta libero per FreeBSD, gestito da un pannello: Postfix, Dovecot, Rspamd, ClamAV e Roundcube, con DKIM, SPF, DMARC e MTA-STS scritti su Cloudflare.", "url": "https://daemoxcp.github.io/it/mail/", "applicationCategory": "DeveloperApplication", "operatingSystem": "FreeBSD 15.1 or later", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "downloadUrl": "https://github.com/DaemoxCP/DaemoxCP-mail/releases/latest", "inLanguage": ["en", "it"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Vai al contenuto</a>
+<header><div class="wide">
+<a class="name" href="/it/">Daemox<span>CP</span></a>
+<nav aria-label="Principale"><ul><li><a href="/it/" aria-current="page">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li></ul></nav>
+<a class="lang" href="/" hreflang="en" lang="en" title="This page in English">English</a>
+</div></header>
+<main id="content" tabindex="-1">
+<section class="first"><div class="wide">
+<h1>Pannelli di controllo per server FreeBSD</h1>
+<p class="lead">DaemoxCP trasforma un server FreeBSD in un hosting web, o in un server di posta, e poi lo gestisce dal browser. Lavora coi pacchetti e gli strumenti di FreeBSD: niente Docker, niente strato Linux.</p>
+<h2>Due server, un pannello ciascuno</h2>
+<p>I siti e la posta stanno su due server. Ognuno ha il suo pannello, fatto allo stesso modo.</p>
+<div class="rack"><article class="server">
+<h3><span class="host">web1.example.net</span> DaemoxCP Web</h3>
+<dl><div><dt>nginx</dt><dd>i siti, sulla 443</dd></div><div><dt>php_fpm</dt><dd>una jail per versione di PHP, un utente per sito</dd></div><div><dt>mysql</dt><dd>i database</dd></div><div><dt>kafka</dt><dd>solo se ti serve, con Debezium</dd></div><div><dt>pf, fail2ban</dt><dd>il firewall e i ban</dd></div></dl>
+<p><a class="go" href="/it/web/">Guarda DaemoxCP Web</a></p>
+</article><article class="server">
+<h3><span class="host">mail1.example.net</span> DaemoxCP Mail</h3>
+<dl><div><dt>postfix</dt><dd>la posta che parte e che arriva</dd></div><div><dt>dovecot</dt><dd>le caselle, le quote, i filtri</dd></div><div><dt>rspamd, clamav</dt><dd>spam e virus</dd></div><div><dt>roundcube</dt><dd>la webmail</dd></div><div><dt>pf, fail2ban</dt><dd>il firewall e i ban</dd></div></dl>
+<p><a class="go" href="/it/mail/">Guarda DaemoxCP Mail</a></p>
+</article></div>
+</div></section>
+<section class="tinted"><div class="wide">
+<h2>Com'è fatto</h2>
+<div class="gallery"><figure><picture><source media="(prefers-color-scheme: dark)" srcset="/images/web-home-dark-it.webp"><img src="/images/web-home-it.webp" width="1600" height="1000" alt="La Home di DaemoxCP Web: i servizi, i siti e che cosa c&#x27;è da fare sul server" loading="lazy"></picture><figcaption>DaemoxCP Web</figcaption></figure><figure><picture><source media="(prefers-color-scheme: dark)" srcset="/images/mail-home-dark-it.webp"><img src="/images/mail-home-it.webp" width="1600" height="1000" alt="La Home di DaemoxCP Mail: i record DNS che servono al server di posta, col valore attuale e quello atteso" loading="lazy"></picture><figcaption>DaemoxCP Mail</figcaption></figure></div>
+</div></section>
+<section><div class="wide">
+<h2>Come lavorano</h2>
+<div class="pairs"><div><h3>I pacchetti di FreeBSD</h3><p>Ogni servizio è il pacchetto di FreeBSD, avviato da <code>rc.d</code>, con la configurazione in <code>/usr/local/etc</code>. Chi conosce FreeBSD non trova niente di strano sulla macchina.</p></div><div><h3>Provato prima di essere usato</h3><p>Ogni configurazione che un pannello scrive viene controllata dal programma che la legge, <code>nginx -t</code> o <code>postfix check</code>, e rimessa com'era se viene rifiutata.</p></div><div><h3>Nessuna password per entrare</h3><p>Una passkey, un codice monouso via email, o un codice dalla console del server. Non c'è una password predefinita, perché non c'è nessuna password.</p></div><div><h3>Root fa il meno possibile</h3><p>La parte che risponde al browser non è root. Quella che è root non apre nessuna porta di rete, e fa solo un elenco chiuso di operazioni.</p></div><div><h3>SSH non si tocca mai</h3><p>Né il pannello né le sue regole del firewall cambiano SSH o chi può raggiungerlo.</p></div><div><h3>Un controllo di tutta l'installazione</h3><p>Il pannello guarda sé stesso e dice, punto per punto, che cosa va, che cosa non va e che cosa fare. Non cambia niente.</p></div></div>
+</div></section>
+<section class="tinted"><div class="wide">
+<h2>Come va un aggiornamento</h2>
+<p>Per il pannello, per i pacchetti di FreeBSD e per il sistema stesso, in quest'ordine:</p>
+<ol class="steps"><li><h3>La firma</h3><p>Una versione nuova del pannello si installa solo se la sua firma Ed25519 è giusta.</p></li><li><h3>La strada per tornare indietro</h3><p>Tutto il sistema viene tenuto com'è adesso, in un boot environment di ZFS.</p></li><li><h3>L'aggiornamento</h3><p>Se si interrompe a metà, per la connessione caduta o la corrente mancata, riprende alla ripartenza.</p></li><li><h3>I controlli</h3><p>Ogni servizio deve rispondere di nuovo. Se uno non risponde, il pannello dice quale, e come tornare indietro.</p></li></ol>
+</div></section>
+<section><div class="wide">
+<h2>Domande</h2>
+<div class="pairs"><div><h3>DaemoxCP gira su Linux?</h3><p>No. È costruito attorno al sistema base di FreeBSD, e gira solo su FreeBSD 15.1 o successivo.</p></div><div><h3>Posso tenere i siti e la posta sullo stesso server?</h3><p>No. Servono due server: ogni pannello si occupa di tutta la macchina su cui sta.</p></div><div><h3>Quanto costa?</h3><p>Niente. DaemoxCP è software libero, con la GNU Affero General Public License, versione 3.</p></div><div><h3>Mi serve Cloudflare?</h3><p>Per la posta sì: il DNS dei tuoi domini di posta deve stare su Cloudflare, e basta il piano gratuito. Per i siti serve per i certificati di Let's Encrypt e per il DNS gestito dal pannello; un certificato tuo funziona anche senza.</p></div><div><h3>Quali lingue parla il pannello?</h3><p>Italiano e inglese. Ogni amministratore sceglie la sua.</p></div><div><h3>Mi serve ZFS?</h3><p>Sì. Le jail di PHP e la strada per tornare indietro da ogni aggiornamento si fanno con quello.</p></div></div>
+</div></section>
+</main>
+<footer><div class="wide">
+<div class="columns">
+<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li></ul></div>
+<div><h2>Codice</h2><ul>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bug e richieste: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bug e richieste: Mail</a></li></ul></div>
+<div><h2>Sostegno</h2><p>Accetto donazioni, da questi link:</p><ul>
+<li><a href="https://buymeacoffee.com/pietrogdamico">Offrimi un caffè</a></li>
+<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+</div>
+<p>Software libero: GNU AGPL, solo versione 3. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
+<p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP non è affiliato alla FreeBSD Foundation, né da essa sponsorizzato o approvato. Gli altri nomi appartengono ai loro titolari: <a href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/TRADEMARKS.md">l'elenco completo dei marchi</a>.</p>
+</div></footer>
+</body>
+</html>
