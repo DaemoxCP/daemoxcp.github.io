@@ -113,7 +113,7 @@ MAIL_PAGE = dict(
            ("security", "I ban, e ogni controllo della protezione del server"), ("updates", "Gli aggiornamenti"), ("home-dark", "Il tema scuro")],
     runs_rows=[("La parte del pannello che risponde al browser", "<code>daemoxcp_mail</code>"), ("La parte che gestisce la macchina, senza nessuna porta di rete", "<code>root</code>"),
                ("Le caselle", "<code>vmail</code>"), ("La webmail", "<code>roundcube</code>"), ("Il compilatore dei filtri", "<code>sievec</code>"), ("Il programma che chiede i certificati", "<code>acme</code>")],
-    needs_rows=[("Sistema", "FreeBSD 15.1-RELEASE o successivo, su ZFS. amd64 o arm64; provato solo su arm64"), ("Java", "OpenJDK 25, dai pacchetti di FreeBSD"),
+    needs_rows=[("Sistema", "FreeBSD 15.1-RELEASE o successivo, amd64 o arm64, su ZFS"), ("Java", "OpenJDK 25, dai pacchetti di FreeBSD"),
                 ("Memoria", "4 GB di RAM"), ("Disco", "almeno 20 GB, più la posta"), ("Rete", "un indirizzo pubblico di cui puoi impostare il DNS inverso, e la porta 25 aperta in uscita"),
                 ("DNS", "i tuoi domini di posta su Cloudflare; basta il piano gratuito"), ("Nomi", "tre: uno per la posta, uno per la webmail, uno per il pannello"), ("Accesso", "root via SSH, con una chiave")],
 )
@@ -135,7 +135,7 @@ INSTALL = dict(
     way_who="Chi", way_what="Che cosa succede",
     steps="I passi",
     steps_items=[
-        ("Java e il pannello", "Java arriva dai pacchetti di FreeBSD. Il programma di aggiornamento scarica il pannello e lo installa solo se la firma è giusta."),
+        ("Java e il pannello", "Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta."),
         ("Il menu del terminale", "Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. La prima riga dice sempre il passo successivo."),
         ("Il primo accesso", "Con un codice dalla console del server, una volta sola. Poi registri una passkey."),
         ("L'avvio insieme al server", "Un pulsante, e il pannello torna da solo dopo ogni riavvio."),

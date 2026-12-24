@@ -113,7 +113,7 @@ MAIL_PAGE = dict(
            ("security", "The bans, and each check of the server's protection"), ("updates", "The updates"), ("home-dark", "The dark theme")],
     runs_rows=[("The panel's part that answers the browser", "<code>daemoxcp_mail</code>"), ("The part that manages the machine, without any network port", "<code>root</code>"),
                ("The mailboxes", "<code>vmail</code>"), ("The webmail", "<code>roundcube</code>"), ("The filters' compiler", "<code>sievec</code>"), ("The program that asks for certificates", "<code>acme</code>")],
-    needs_rows=[("System", "FreeBSD 15.1-RELEASE or later, on ZFS. amd64 or arm64; tested only on arm64"), ("Java", "OpenJDK 25, from FreeBSD's packages"),
+    needs_rows=[("System", "FreeBSD 15.1-RELEASE or later, amd64 or arm64, on ZFS"), ("Java", "OpenJDK 25, from FreeBSD's packages"),
                 ("Memory", "4 GB of RAM"), ("Disk", "at least 20 GB, plus the mail"), ("Network", "a public address with a reverse DNS you can set, and outgoing port 25 open"),
                 ("DNS", "your mail domains on Cloudflare; the free plan is enough"), ("Names", "three: one for the mail, one for the webmail, one for the panel"), ("Access", "root over SSH, with a key")],
 )
@@ -135,7 +135,7 @@ INSTALL = dict(
     way_who="Who", way_what="What happens",
     steps="The steps",
     steps_items=[
-        ("Java and the panel", "Java comes from FreeBSD's packages. The update program downloads the panel and installs it only if its signature is right."),
+        ("Java and the panel", "Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right."),
         ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. Its first line always says the next step."),
         ("The first sign-in", "With a code from the server's console, once. Then you register a passkey."),
         ("The start with the server", "One button, and the panel comes back by itself after every restart."),
