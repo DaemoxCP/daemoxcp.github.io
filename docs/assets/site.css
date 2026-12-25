@@ -52,6 +52,7 @@ p { margin: 0 0 1em; max-width: 68ch; }
 .rack { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
 .server { background: var(--server); color: var(--server-ink); border-top: 6px solid #e3212b; border-radius: 6px; padding: 1.5rem; display: flex; flex-direction: column; }
 .server h3 { font-size: 1.5rem; margin: 0 0 1rem; }
+.server .logo { width: 15rem; margin-top: .4rem; }
 .host { display: block; font: 400 .9rem/1.6 var(--mono); color: var(--server-soft); }
 .server dl { margin: 0 0 1.5rem; }
 .server dl div { display: grid; gap: 0 1rem; padding: .55rem 0; border-top: 1px solid var(--server-line); }
@@ -93,6 +94,55 @@ tbody th { font-weight: 700; width: 48%; }
 tbody td { color: var(--soft); }
 pre { background: var(--server); color: var(--server-ink); padding: 1.1rem 1.25rem; border-radius: 6px; overflow-x: auto; line-height: 1.8; }
 
+.under { margin-top: 1rem; color: var(--soft); }
+.logo { width: 15rem; height: auto; }
+.logo.big { width: min(24rem, 100%); margin-bottom: 1.5rem; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.cards li { position: relative; background: var(--tint); border-top: 4px solid var(--red); border-radius: 6px; padding: 1.25rem; }
+.cards a::after { content: ""; position: absolute; inset: 0; }
+.cards p { margin: 0; color: var(--soft); }
+
+/* The guides. A command is one block: a click selects it whole, ready to copy. */
+.crumb { margin-bottom: 1.25rem; }
+.crumb a { display: inline-block; padding: .4rem 0; }
+.crumb a::before { content: "\2190\00a0"; }
+.guide { padding-bottom: 3.5rem; display: grid; gap: 1.5rem 3.5rem; }
+.toc { order: 0; flex-basis: auto; background: var(--tint); border-radius: 6px; padding: 1.1rem 1.25rem; align-self: start; }
+.toc h2 { font-size: 1.05rem; margin-bottom: .3em; }
+.toc ul { display: block; }
+.toc a { display: block; padding: .45rem 0; color: var(--link); line-height: 1.35; }
+.text { min-width: 0; max-width: 48rem; }
+.text h2 { margin-top: 2.6rem; padding-top: 1.1rem; border-top: 3px solid var(--ink); }
+.text h3 { font-size: 1.25rem; margin-top: 2rem; }
+.text > :first-child { margin-top: 0; }
+.text ol, .text ul { padding-left: 1.7rem; max-width: 70ch; }
+.text li { margin-bottom: .75rem; }
+.text li > p { margin-bottom: .6rem; }
+.text li::marker { color: var(--red); font-weight: 700; }
+.text li > ul { margin-top: .5rem; }
+.text :not(pre) > code { background: var(--tint); border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere; }
+.command { margin: .5rem 0 1.1rem; }
+.command code { -webkit-user-select: all; user-select: all; }
+.note, .warn { padding: .9rem 1.1rem; border-radius: 6px; background: var(--tint); border-left: 5px solid var(--link); max-width: 70ch; }
+.warn { border-left-color: var(--red); }
+.table { margin: .75rem 0 1.4rem; }
+.table thead th { font-weight: 700; color: var(--ink); vertical-align: bottom; }
+.table tbody th { width: auto; }
+.table.c5 code { white-space: nowrap; }
+@media (max-width: 39.99rem) {
+  .table table, .table tbody, .table tr, .table tbody th, .table tbody td { display: block; width: auto; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { border-top: 1px solid var(--line); padding: .7rem 0; }
+  .table tbody th, .table tbody td { border: 0; padding: .1rem 0; }
+  .table:not(.c2) td::before { content: attr(data-label) ": "; color: var(--ink); }
+  .table td.none { display: none; }
+  .console { padding: .5rem; }
+}
+/* A window of FreeBSD's installer, with the console's own colours. */
+.console { background: #0a2a8c; border-radius: 6px; overflow-x: auto; margin: .75rem 0 1.25rem; padding: 1rem; width: fit-content; max-width: 100%; }
+.console pre { margin: 0; padding: .6rem; border-radius: 0; overflow: visible; width: max-content; background: #d6d6d6; color: #16181d; font-size: clamp(.68rem, 1.9vw, .86rem); line-height: 1.22; }
+.console b { font-weight: 400; background: #0a2a8c; color: #fff; }
+
 footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; }
 footer h2 { font-size: 1.05rem; }
 footer ul { margin: 0 0 1.5rem; padding: 0; list-style: none; }
@@ -102,6 +152,7 @@ footer li a { display: inline-block; padding: .5rem 0; }
 
 @media (min-width: 40rem) {
   .pairs, .steps, .gallery { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(3, 1fr); }
   .server dl div { grid-template-columns: 9.5rem 1fr; }
 }
 @media (min-width: 60rem) {
@@ -113,4 +164,8 @@ footer li a { display: inline-block; padding: .5rem 0; }
   .groups { grid-template-columns: repeat(2, 1fr); }
   .columns { grid-template-columns: repeat(3, 1fr); }
   .pairs { gap: 2rem 4rem; }
+  .guide { grid-template-columns: 17rem minmax(0, 1fr); }
+  .toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  .toc a { padding: .35rem 0; }
 }
+@media print { .toc, header, footer, .skip { display: none; } .guide { display: block; } }

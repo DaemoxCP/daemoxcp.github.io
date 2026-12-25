@@ -1,0 +1,7 @@
+┌──────┤Select Installation Type├───────┐
+│ Would you like to install the base    │
+│ system using legacy distribution sets │
+│ or packages?                          │
+├───────────────────────────────────────┤
+│[»Distribution Sets«] [    Packages     ]│
+└───────────────────────────────────────┘

@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""Writes the site into docs/ from texts/en.py and texts/it.py, and its pictures from the two panels' screenshots.
+"""Writes the site into docs/ from texts/ (en.py and it.py, the guides, the installer's screens), and its pictures from the two
+panels' screenshots.
 
     python3 build.py <folder of DaemoxCP-web's docs> <folder of DaemoxCP-mail's docs>
 
-Every page exists in English and in Italian, with the same shape: a text missing in one of them stops the build.
+Every page exists in English and in Italian, with the same shape: a text missing in one of them, or a command that differs, stops
+the build.
 Created by Pietro Giuseppe D'Amico.
 """
-import html, json, pathlib, runpy, shutil, subprocess, sys
+import html, json, pathlib, re, runpy, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT, SITE = HERE / "docs", "https://daemoxcp.github.io"
 LANGS = {"en": "", "it": "it/"}
-PAGES = {"home": "", "web": "web/", "mail": "mail/", "install": "install/"}
+PAGES = {"home": "", "web": "web/", "mail": "mail/", "install": "install/",
+         "install-freebsd": "install/freebsd/", "install-web": "install/web/", "install-mail": "install/mail/"}
+MENU = ["home", "web", "mail", "install"]
+GUIDES = ["freebsd", "web", "mail"]
 TEXTS = {l: runpy.run_path(str(HERE / "texts" / (l + ".py"))) for l in LANGS}
-SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "php", "databases", "updates"],
+SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "php", "databases", "updates", "terminal-menu"],
          "mail": ["home", "home-dark", "domains", "mailboxes", "dns", "security", "updates"]}
 SIZES = {}
 
@@ -79,10 +84,131 @@ def pairs(rows, tag="h3"): return "".join(f"<div><{tag}>{a}</{tag}><p>{b}</p></d
 def steps(rows): return "<ol class=\"steps\">" + "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in rows) + "</ol>"
 
 
+def logo(panel, cls="logo"):
+    """The panel's logo, in the reader's own theme."""
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="/images/{panel}-logo-dark.svg">'
+            f'<img class="{cls}" src="/images/{panel}-logo-light.svg" width="360" height="96" alt="DaemoxCP {panel.capitalize()}"></picture>')
+
+
+# ---- the guides: a small part of Markdown, only what they use ----
+
+def blocks(lines):
+    """The text's blocks: (kind, content). A list's item is made of blocks again."""
+    out, i = [], 0
+    while i < len(lines):
+        l = lines[i]
+        if not l.strip(): i += 1; continue
+        if l.startswith("```"):
+            end = lines.index("```", i + 1)
+            out.append(("code", "\n".join(lines[i + 1:end]))); i = end + 1; continue
+        if m := re.match(r"(##+) (.+?) \{#([a-z0-9-]+)\}$", l): out.append(("h%d" % len(m[1]), (m[2], m[3]))); i += 1; continue
+        if m := re.match(r"!(note|warn) (.+)$", l): out.append((m[1], m[2])); i += 1; continue
+        if m := re.match(r"@(screen|image) (\S+) \| (.+)$", l): out.append((m[1], (m[2], m[3]))); i += 1; continue
+        if l.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([x.strip() for x in lines[i].strip().strip("|").split("|")]); i += 1
+            assert all(len(r) == len(rows[0]) for r in rows), ("a table with rows of different lengths", rows)
+            out.append(("table", [rows[0]] + rows[2:])); continue
+        if m := re.match(r"(\d+\. |- )", l):
+            kind, items = ("ol" if m[1][0].isdigit() else "ul"), []
+            while i < len(lines) and (m := re.match(r"(\d+\. )" if kind == "ol" else r"(- )", lines[i])):
+                w = len(m[1]); item = [lines[i][w:]]; i += 1
+                while i < len(lines) and (lines[i].startswith(" " * w) or not lines[i].strip()):
+                    item.append(lines[i][w:]); i += 1
+                items.append(blocks(item))
+            out.append((kind, items)); continue
+        assert not re.match(r"[#!@>]", l), ("not understood", l)
+        out.append(("p", l)); i += 1
+    return out
+
+
+def skeleton(bs):
+    """What must be the same in every language: the blocks, the commands, the screens, the size of the tables."""
+    out = []
+    for kind, x in bs:
+        if kind in ("ol", "ul"): out.append((kind, [skeleton(i) for i in x]))
+        elif kind == "code": out.append((kind, re.sub(r"--lang (en|it)", "--lang", x)))
+        elif kind == "table": out.append((kind, len(x), len(x[0])))
+        elif kind.startswith("h"): out.append((kind, x[1]))
+        elif kind in ("screen", "image"): out.append((kind, x[0]))
+        else: out.append((kind, len(re.findall(r"`[^`]+`", x)), sorted(re.findall(r"\]\(([^)]+)\)", x.replace(".it.md", ".md")))))
+    return out
+
+
+def inline(s, lang):
+    kept = []
+    def keep(m): kept.append(f"<code>{html.escape(m[1])}</code>"); return f"\0{len(kept) - 1}\0"
+    s = html.escape(re.sub(r"`([^`]+)`", keep, s), quote=False)
+    def link(m):
+        to = m[2]
+        if to.startswith("page:"): to = url(lang, to[5:])
+        return f'<a href="{html.escape(to)}">{m[1]}</a>'
+    s = re.sub(r"\[([^]]+)\]\(([^)]+)\)", link, s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+    assert "**" not in s and "`" not in s, s
+    return re.sub("\0(\\d+)\0", lambda m: kept[int(m[1])], s)
+
+
+def installer_screen(name, alt):
+    """A window of FreeBSD's installer, as it is on the console: » and « enclose what is lit."""
+    text = html.escape((HERE / "texts" / "screens" / (name + ".txt")).read_text().rstrip("\n"))
+    return f'<div class="console"><pre role="img" aria-label="{html.escape(alt)}">{text.replace("»", "<b>").replace("«", "</b>")}</pre></div>'
+
+
+def render(bs, lang):
+    out = []
+    for kind, x in bs:
+        if kind == "p": out.append(f"<p>{inline(x, lang)}</p>")
+        elif kind in ("h2", "h3"): out.append(f'<{kind} id="{x[1]}">{inline(x[0], lang)}</{kind}>')
+        elif kind == "code": out.append(f'<pre class="command" tabindex="0"><code>{html.escape(x)}</code></pre>')
+        elif kind in ("note", "warn"): out.append(f'<p class="{kind}">{inline(x, lang)}</p>')
+        elif kind == "screen": out.append(installer_screen(*x))
+        elif kind == "image":
+            panel, name = x[0].split("-", 1)
+            out.append(f'<div class="screen">{shot(panel, name, lang, x[1])}</div>')
+        elif kind == "table":
+            # On a narrow screen each row becomes a card (site.css): the roles keep it a table for who listens to it.
+            head, rows = x[0], x[1:]
+            plain = [html.escape(re.sub("[*`]", "", h)) for h in head]
+            th = "".join(f'<th role="columnheader" scope="col">{inline(h, lang)}</th>' if h else '<td role="cell"></td>' for h in head)
+            cell = lambda n, v: f'<td role="cell" data-label="{plain[n]}">{inline(v, lang)}</td>' if v else '<td role="cell" class="none"></td>'
+            body = "".join('<tr role="row">' + f'<th role="rowheader" scope="row">{inline(r[0], lang)}</th>' + "".join(cell(n, v) for n, v in enumerate(r) if n) + "</tr>" for r in rows)
+            out.append(f'<div class="table c{len(head)}"><table role="table"><thead role="rowgroup"><tr role="row">{th}</tr></thead><tbody role="rowgroup">{body}</tbody></table></div>')
+        else:
+            items = "".join("<li>" + (inline(i[0][1], lang) if len(i) == 1 and i[0][0] == "p" else render(i, lang)) + "</li>" for i in x)
+            out.append(f"<{kind}>{items}</{kind}>")
+    return "".join(out)
+
+
+def read_guide(name, lang):
+    head, text = (HERE / "texts" / "guides" / f"{name}.{lang}.md").read_text().split("\n\n", 1)
+    g = dict(l.split(": ", 1) for l in head.split("\n"))
+    lines = text.rstrip("\n").split("\n")
+    assert lines[0].startswith("# ") and lines[2].startswith("> ")
+    return g | {"h1": lines[0][2:], "lead": lines[2][2:], "blocks": blocks(lines[3:])}
+
+
+def guide_page(lang, c, name):
+    g = GUIDE[lang][name]
+    toc = "".join(f'<li><a href="#{x[1]}">{inline(x[0], lang)}</a></li>' for k, x in g["blocks"] if k == "h2")
+    mark = logo(name) if name != "freebsd" else ""
+    return f'''<section class="first"><div class="wide">
+<p class="crumb"><a href="{url(lang, "install")}">{c["install"]}</a></p>
+{mark}<h1>{g["h1"]}</h1>
+<p class="lead">{g["lead"]}</p>
+</div></section>
+<div class="wide guide">
+<nav class="toc" aria-label="{c["toc"]}"><h2>{c["toc"]}</h2><ul>{toc}</ul></nav>
+<article class="text">{render(g["blocks"], lang)}</article>
+</div>'''
+
+
 def home(lang, t, c):
     p = t["HOME"]
     server = lambda panel, rows, go: f'''<article class="server">
-<h3><span class="host">{panel}1.example.net</span> {c[panel]}</h3>
+<h3><span class="host">{panel}1.example.net</span> <img class="logo" src="/images/{panel}-logo-dark.svg" width="360" height="96" alt="{c[panel]}"></h3>
 {services(rows)}
 <p><a class="go" href="{url(lang, panel)}">{go}</a></p>
 </article>'''
@@ -115,13 +241,14 @@ def home(lang, t, c):
 
 def panel_page(lang, t, c, panel):
     p, repo = t[panel.upper() + "_PAGE"], t[panel.upper()]
-    guide = repo + ("/blob/main/README.it.md#installazione" if lang == "it" else "#installation")
+    readme = repo + ("/blob/main/README.it.md" if lang == "it" else "#readme")
     groups = "".join(f"<div><h2>{a}</h2><ul>" + "".join(f"<li>{x}</li>" for x in b) + "</ul></div>" for a, b in p["groups"])
     gallery = "".join(f"<figure>{img}<figcaption>{cap}</figcaption></figure>" for n, cap in p["shots"] if (img := shot(panel, n, lang, cap)))
     return f'''<section class="first"><div class="wide">
+{logo(panel, "logo big")}
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<p class="actions"><a class="button" href="{guide}">{c["readme"]}</a> <a href="{repo}/releases/latest">{c["releases"]}</a> <a href="{repo}">{c["source"]}</a></p>
+<p class="actions"><a class="button" href="{url(lang, "install-" + panel)}">{c["how_install"]}</a> <a href="{repo}/releases/latest">{c["releases"]}</a> <a href="{readme}">{c["readme"]}</a> <a href="{repo}">{c["source"]}</a></p>
 <div class="screen">{home_shot(panel, lang, p["alt"], True)}</div>
 </div></section>
 <section><div class="wide groups">{groups}</div></section>
@@ -130,36 +257,38 @@ def panel_page(lang, t, c, panel):
 <div class="gallery">{gallery}</div>
 </div></section>
 <section><div class="wide two">
-<div><h2>{c["runs"]}</h2>{facts(p["runs_rows"], c["runs_what"], c["runs_who"], c["runs"])}</div>
+<div><h2>{c["runs"]}</h2>{facts(p["runs_rows"], c["runs_what"], c["runs_who"], c["runs"])}<p class="under">{p["runs_note"]}</p></div>
 <div><h2>{c["needs"]}</h2>{facts(p["needs_rows"], c["needs_what"], c["needs_how"], c["needs"])}</div>
 </div></section>'''
 
 
 def install(lang, t, c):
     p = t["INSTALL"]
-    at = lambda repo: repo + ("/blob/main/README.it.md#installazione" if lang == "it" else "#installation")
+    card = lambda key, title, text: f'''<li><h3><a href="{url(lang, key)}">{title}</a></h3><p>{text}</p></li>'''
     return f'''<section class="first"><div class="wide">
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<p class="actions"><a class="button" href="{at(t["WEB"])}">{p["web_guide"]}</a> <a class="button" href="{at(t["MAIL"])}">{p["mail_guide"]}</a></p>
+<h2>{p["guides"]}</h2>
+<ul class="cards">{"".join(card(*x) for x in p["guide_items"])}</ul>
 </div></section>
-<section><div class="wide">
+<section class="tinted"><div class="wide">
 <h2>{p["before"]}</h2>
 <div class="pairs">{pairs(p["before_items"])}</div>
 </div></section>
-<section class="tinted"><div class="wide">
+<section><div class="wide">
 <h2>{p["way"]}</h2>
 {facts(p["way_rows"], p["way_who"], p["way_what"], p["way"])}
+<p class="under">{p["way_note"]}</p>
 </div></section>
-<section><div class="wide">
+<section class="tinted"><div class="wide">
 <h2>{p["steps"]}</h2>
 {steps(p["steps_items"])}
 </div></section>
-<section class="tinted"><div class="wide">
+<section><div class="wide">
 <h2>{p["wrong"]}</h2>
 <p>{p["wrong_text"]}</p>
-<pre tabindex="0"><code>cd /home/panel && java -jar daemoxcp-web.jar --check
-cd /home/panel && java -jar daemoxcp-mail.jar --check</code></pre>
+<pre class="command" tabindex="0"><code>cd /home/panel &amp;&amp; java -jar daemoxcp-web.jar --check --lang {lang}</code></pre>
+<pre class="command" tabindex="0"><code>cd /home/panel &amp;&amp; java -jar daemoxcp-mail.jar --check --lang {lang}</code></pre>
 </div></section>'''
 
 
@@ -174,10 +303,11 @@ def software(lang, t, panel):
 def page(lang, name, body, title, description, data=None, missing=False):
     t, other = TEXTS[lang], "it" if lang == "en" else "en"
     c = t["COMMON"]
-    nav = "".join(f'<li><a href="{url(lang, k)}"' + (' aria-current="page"' if k == name else "") + f">{c[k]}</a></li>" for k in PAGES)
+    nav = "".join(f'<li><a href="{url(lang, k)}"' + (' aria-current="page"' if k == name else ' aria-current="true"' if k == "install" and name.startswith("install-") else "") + f">{c[k]}</a></li>" for k in MENU)
+    pages = "".join(f'<li><a href="{url(lang, k)}">{c[k]}</a></li>' for k in MENU) + "".join(f'<li><a href="{url(lang, "install-" + g)}">{GUIDE[lang][g]["name"]}</a></li>' for g in GUIDES)
     links = "" if missing else f'<link rel="canonical" href="{SITE}{url(lang, name)}">\n' + "".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE}{url(l, name)}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", name)}">\n'
-    share = f"{SITE}/images/{'mail' if name == 'mail' else 'web'}-share.png"
+    share = f"{SITE}/images/{'mail' if name in ('mail', 'install-mail') else 'web'}-share.png"
     to_other = url(other, name if not missing else "home")
     ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n' for d in (data or []))
     e = html.escape
@@ -215,7 +345,7 @@ def page(lang, name, body, title, description, data=None, missing=False):
 </main>
 <footer><div class="wide">
 <div class="columns">
-<div><h2>{c["footer_pages"]}</h2><ul>{nav.replace(' aria-current="page"', '')}</ul></div>
+<div><h2>{c["footer_pages"]}</h2><ul>{pages}</ul></div>
 <div><h2>{c["footer_code"]}</h2><ul>
 <li><a href="{t["WEB"]}">DaemoxCP-web</a></li><li><a href="{t["MAIL"]}">DaemoxCP-mail</a></li>
 <li><a href="{t["WEB"]}/issues">{c["issues"]}: Web</a></li><li><a href="{t["MAIL"]}/issues">{c["issues"]}: Mail</a></li></ul></div>
@@ -232,6 +362,17 @@ def page(lang, name, body, title, description, data=None, missing=False):
 '''
 
 
+def crumbs(lang, name):
+    """Where the page stands, for the search engines: the installation, then this guide."""
+    c = TEXTS[lang]["COMMON"]
+    at = [("DaemoxCP", "home"), (c["install"], "install"), (GUIDE[lang][name]["name"], "install-" + name)]
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": a, "item": SITE + url(lang, k)} for n, (a, k) in enumerate(at)]}
+
+
+GUIDE = {l: {g: read_guide(g, l) for g in GUIDES} for l in LANGS}
+
+
 def missing_page():
     en, it = TEXTS["en"]["COMMON"], TEXTS["it"]["COMMON"]
     body = f'<section class="first"><div class="wide"><h1>{en["missing_title"]}</h1><p class="lead">{en["missing"]}</p><p class="lead" lang="it">{it["missing"]}</p></div></section>'
@@ -240,6 +381,10 @@ def missing_page():
 
 def main():
     assert shape({k: v for k, v in TEXTS["en"].items() if k.isupper()}) == shape({k: v for k, v in TEXTS["it"].items() if k.isupper()}), "the two languages differ in shape"
+    for g in GUIDES:
+        a, b = (skeleton(GUIDE[l][g]["blocks"]) for l in LANGS)
+        for x, y in zip(a, b): assert x == y, ("the two languages differ in the guide " + g, x, y)
+        assert len(a) == len(b), ("the two languages differ in length", g)
     (OUT / "images").mkdir(parents=True, exist_ok=True)
     if len(sys.argv) == 3: pictures(pathlib.Path(sys.argv[1]).expanduser(), pathlib.Path(sys.argv[2]).expanduser())
     for lang, t in TEXTS.items():
@@ -248,6 +393,7 @@ def main():
                 "web": (panel_page(lang, t, c, "web"), t["WEB_PAGE"], [software(lang, t, "web")]),
                 "mail": (panel_page(lang, t, c, "mail"), t["MAIL_PAGE"], [software(lang, t, "mail")]),
                 "install": (install(lang, t, c), t["INSTALL"], None)}
+        for g in GUIDES: made["install-" + g] = (guide_page(lang, c, g), GUIDE[lang][g], [crumbs(lang, g)])
         for name, (body, p, data) in made.items():
             f = OUT / LANGS[lang] / PAGES[name] / "index.html"
             f.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,199 @@
+title: Install DaemoxCP Web on FreeBSD, step by step
+description: The complete installation of DaemoxCP Web on a clean FreeBSD: name, certificate, firewall, commands to copy, the menu's questions and the first site. With Cloudflare or without.
+name: DaemoxCP Web, step by step
+
+# Install DaemoxCP Web
+
+> From a clean FreeBSD to web hosting run from the browser: nginx, PHP in jails, MySQL and the panel, which comes back by itself after every restart.
+
+Take the steps in this order: each rests on those before it. On the server it takes about half an hour, almost all of it downloads. In the examples the panel is `web1.example.net`, the server is `203.0.113.10` and you come from `198.51.100.7`: put yours.
+
+## What you need {#needs}
+
+- **A server** with FreeBSD 15.1 or later on ZFS, clean. If you do not have one: [FreeBSD 15.2 from zero](page:install-freebsd).
+- **A domain name** for the panel. Signing in with a passkey needs a name, not an address.
+- **Your user on the server**, with its SSH key, and root's password for `su -`.
+
+## 1. With Cloudflare or without? {#cloudflare}
+
+**Cloudflare is not required.** It is the way we recommend, and the free plan is enough. Here is what really changes:
+
+| | With Cloudflare | Without |
+|---|---|---|
+| Who sees the panel | only your addresses, with a rule at Cloudflare | only your addresses, with a rule in your provider's firewall |
+| The panel's certificate | a free one from Cloudflare, valid for up to 15 years | one of yours, from an authority the browser trusts: when it expires you change it |
+| The sites' DNS records | the panel can write them | you write them |
+| The sites' certificates | Let's Encrypt, asked for and renewed by the panel | one of yours for each site: when it expires you change it |
+| `http://` that leads to `https://` | Cloudflare does it | the server does it: turn on *Port 80* in *Settings* |
+
+Keep for the panel a domain, or at least a name, that is not a site's.
+
+## 2. The panel's name and certificate {#name}
+
+### With Cloudflare {#name-cloudflare}
+
+1. In your domain, *DNS*: add an **A** record, name `web1`, content `203.0.113.10`, proxy status **Proxied** (orange cloud).
+2. *SSL/TLS*: the encryption mode **Full (strict)**.
+3. *SSL/TLS* › *Origin Server* › *Create Certificate*: the name is `web1.example.net`, the rest is fine as it is. Cloudflare shows the certificate and its key **only once**: save them in two files. You will paste them into the menu, in step 6.
+
+### Without Cloudflare {#name-direct}
+
+1. Where you keep the DNS, an **A** record, name `web1`, content `203.0.113.10`.
+2. A certificate for `web1.example.net`, with its key and its chain, from an authority browsers trust.
+
+If you do not have the certificate yet you can go on: the panel makes one by itself. But the browser warns, and until you put a trusted one passkeys do not work: you sign in with a code taken from the server.
+
+## 3. The provider's firewall {#firewall}
+
+If your provider has a firewall, these are the **inbound** rules. Leave the outbound ones as they are.
+
+| What | TCP port | From where |
+|---|---|---|
+| SSH | 22 | **only your address**, `198.51.100.7` |
+| The sites | 443 | everyone, IPv4 and IPv6 |
+| The panel, with Cloudflare | 2096 | **only Cloudflare's addresses**: [IPv4](https://www.cloudflare.com/ips-v4), [IPv6](https://www.cloudflare.com/ips-v6) |
+| The panel, without Cloudflare | 2096 | **only your address**, `198.51.100.7` |
+| Only if you turn on *Port 80* | 80 | everyone, IPv4 and IPv6 |
+
+Of the panel's two lines put only one, that of your way. On the server the panel then turns on FreeBSD's own firewall too, pf.
+
+## 4. FreeBSD up to date, and Java {#java}
+
+Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From here on the commands are given this way.
+
+1. **Update FreeBSD.** It shows the list of the files it changes: press `q` to go on.
+
+   ```
+   freebsd-update fetch install
+   ```
+
+   If it installed something, restart with `shutdown -r now` and come back in. If it says "No updates are available", it is already fine.
+
+2. **The packages.** The first time `pkg` asks to install itself: answer `y`.
+
+   ```
+   pkg update && pkg upgrade
+   ```
+
+3. **Java**, the panel's language:
+
+   ```
+   pkg install openjdk25
+   ```
+
+4. **`/proc`**, which Java needs. The first command adds it for the next restarts, the second turns it on now:
+
+   ```
+   grep -q '^proc' /etc/fstab || echo 'proc /proc procfs rw 0 0' >> /etc/fstab
+   ```
+
+   ```
+   mount | grep -q ' on /proc ' || mount /proc
+   ```
+
+5. **Try it.** It must say `25`:
+
+   ```
+   java -version
+   ```
+
+## 5. The panel {#panel}
+
+1. **A folder for the files:**
+
+   ```
+   install -d -m 700 /root/panel-release && cd /root/panel-release
+   ```
+
+2. **Download the latest version**, four files:
+
+   ```
+   fetch https://github.com/DaemoxCP/DaemoxCP-web/releases/latest/download/daemoxcp-web.jar https://github.com/DaemoxCP/DaemoxCP-web/releases/latest/download/daemoxcp-web-release.txt https://github.com/DaemoxCP/DaemoxCP-web/releases/latest/download/daemoxcp-web-release.txt.sig https://github.com/DaemoxCP/DaemoxCP-web/releases/latest/download/daemoxcp-web-update.sh
+   ```
+
+3. **Check the program that installs.** The number must be the one written for `daemoxcp-web-update.sh` in the [notes of the latest version](https://github.com/DaemoxCP/DaemoxCP-web/releases/latest):
+
+   ```
+   sha256 daemoxcp-web-update.sh
+   ```
+
+4. **Install.** The panel goes into `/home/panel`, and only if its signature is the project's:
+
+   ```
+   sh daemoxcp-web-update.sh install --source /root/panel-release
+   ```
+
+!note GitHub has no IPv6 addresses. On a server that has **only** IPv6 download the four files on your computer, copy them into `/root/panel-release`, and go on from point 3.
+
+## 6. The menu {#menu}
+
+```
+cd /home/panel && java -jar daemoxcp-web.jar --lang en
+```
+
+@image web-terminal-menu | The menu of DaemoxCP Web in the terminal, with options 1 to 9
+
+**Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
+
+1. **1) Time zone and DNS.** Confirm or write the time zone, for example `Europe/London`. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
+2. **2) The panel's data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
+3. **3) nginx and PHP**, then **4) MySQL.** A few minutes of downloads each.
+4. **5) Kafka** only if you know you need it: otherwise skip it.
+5. **7) Access code.** It creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
+6. **8) Start the panel.** It stays on in this window: leave it open.
+
+If the connection drops halfway through an installation, come back in and choose the same option again.
+
+## 7. The first sign-in {#sign-in}
+
+1. In the browser open `https://web1.example.net:2096`. Choose **Code from the server console** and type the code.
+2. In **Account** register a passkey: your fingerprint, your face, the device's PIN or a hardware key. Better two, on two devices.
+3. On the **Server** page, box **Panel autostart**: press **Install**, then **Install and enable**. It asks you to confirm who you are first.
+4. Go back to the terminal, press Enter to stop the panel, leave the menu and start it as a service:
+
+   ```
+   service daemoxcp_web start
+   ```
+
+Sign in to the panel again. From now on it comes back by itself after every restart: try it with `shutdown -r now`, and after a minute or two it answers again.
+
+## 8. The panel only for you {#door}
+
+**With Cloudflare**, a rule shows the panel only to your addresses: everyone else finds Cloudflare's block page. The panel writes it:
+
+1. *Settings* › **Who can open this panel**: your address is there already, add the others you work from.
+2. Copy the rule and paste it at Cloudflare, where the page says.
+3. Press **Check from outside**: it says what someone who is not in the list finds.
+
+**Without Cloudflare** you have already done it in step 3, with your provider's firewall.
+
+!warn If your home address changes, you will be left out too. You update it in Cloudflare's list, or in your provider's firewall: you reach their pages from anywhere.
+
+## 9. The first site {#site}
+
+1. **With Cloudflare**, if you want the panel to write the DNS and ask for the certificates: *Cloudflare* page, add your account with an **API token**. The page says how to make it: *Edit zone DNS* template, permissions **Zone › DNS › Edit** and **Zone › Zone › Read**, only for your sites' domains.
+2. **Virtual hosts** page: create the site with its name, its PHP version and its certificate. Everything is checked before anything is made.
+3. You upload the site's files from the panel's *Files* page.
+
+**Without Cloudflare** first make the site's **A** record, where you keep the DNS, and have its certificate ready.
+
+## 10. Check everything {#check}
+
+Option **9)** of the menu, or this command, goes through everything from the beginning and changes nothing. For each thing that is not right it says why and what to do:
+
+```
+cd /home/panel && java -jar daemoxcp-web.jar --check --lang en
+```
+
+## If something is not right {#wrong}
+
+| What you see | What to do |
+|---|---|
+| The panel does not open | run the check of step 10: it says at which point it stops |
+| Cloudflare's error 521 or 522 | the panel is stopped, or your provider's firewall does not let Cloudflare in on 2096 |
+| Cloudflare's error 525 or 526 | the certificate given to the panel is not for its name, or has expired: do option 2 of the menu again |
+| Cloudflare's block page, and it is you | the address written on that page is not in the list: add it. If it is IPv6 add your network, which ends in `::/64` |
+| The code has expired, or you lost the passkey | on the server: `cd /home/panel && java -jar daemoxcp-web.jar --access-code` |
+| Not even SSH answers any more | after too many wrong sign-ins your address is blocked on every port for an hour: enter from another connection, or from your provider's console |
+
+Every detail, and the emergencies, are in the [complete guide on GitHub](https://github.com/DaemoxCP/DaemoxCP-web/blob/main/README.md).

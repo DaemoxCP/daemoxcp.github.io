@@ -1,0 +1,11 @@
+┌─────────────────┤Partitioning├──────────────────┐
+│ How would you like to partition your disk?      │
+│ ┌─────────────────────────────────────────────┐ │
+│ │»Auto (ZFS)« »Guided Root-on-ZFS«                │ │
+│ │Auto (UFS) Guided UFS Disk Setup             │ │
+│ │Manual     Manual Disk Setup (experts)       │ │
+│ │Shell      Open a shell and partition by hand│ │
+│ └─────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────┤
+│              [»  OK  «]     [Cancel]              │
+└─────────────────────────────────────────────────┘

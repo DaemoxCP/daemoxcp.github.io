@@ -1,0 +1,9 @@
+┌───────┤Network Configuration├──────┐
+│ Please select a network interface  │
+│ and configuration mode:            │
+│ ┌────────────────────────────────┐ │
+│ │»vtnet0« »VirtIO Networking Adapter«│ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│   [» Auto «]   [Manual]   [Cancel]   │
+└────────────────────────────────────┘

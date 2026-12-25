@@ -1,0 +1,19 @@
+┌───────────────────┤ZFS Configuration├───────────────────┐
+│ Configure Options:                                      │
+│ ┌─────────────────────────────────────────────────────┐ │
+│ │ »>>> Install«         »Proceed with Installation«       │ │
+│ │ T Pool Type/Disks:  stripe: 0 disks                 │ │
+│ │ - Rescan Devices    *                               │ │
+│ │ - Disk Info         *                               │ │
+│ │ N Pool Name         zroot                           │ │
+│ │ 4 Force 4K Sectors? YES                             │ │
+│ │ E Encrypt Disks?    NO                              │ │
+│ │ P Partition Scheme  GPT (UEFI)                      │ │
+│ │ S Swap Size         2g                              │ │
+│ │ M Mirror Swap?      NO                              │ │
+│ │ W Encrypt Swap?     NO                              │ │
+│ │ O ZFS Pool Options  -O compression=on -O atime=off  │ │
+│ └─────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────┤
+│                  [»Select«]     [Cancel]                  │
+└───── Use alnum, arrows, punctuation, TAB or ENTER ──────┘

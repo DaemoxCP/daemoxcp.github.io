@@ -1,0 +1,9 @@
+┌───────────────┤ZFS Configuration├──────────────┐
+│ »Last« »Chance!« Are you sure you want to »destroy«  │
+│ the current contents of the following disks:   │
+│                                                │
+│  vtbd0                                         │
+│                                                │
+├────────────────────────────────────────────────┤
+│              [» YES  «]     [  NO  ]             │
+└────────── Press arrows, TAB or ENTER ──────────┘

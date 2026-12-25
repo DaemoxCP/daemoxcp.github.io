@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install FreeBSD 15.2 from zero, step by step</title>
+<meta name="description" content="A clean installation of FreeBSD 15.2 for a web or mail server: which file to download, every screen of the installer with the answer to give, and the first sign-in with an SSH key.">
+
+<link rel="canonical" href="https://daemoxcp.github.io/install/freebsd/">
+<link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/install/freebsd/">
+<link rel="alternate" hreflang="it" href="https://daemoxcp.github.io/it/install/freebsd/">
+<link rel="alternate" hreflang="x-default" href="https://daemoxcp.github.io/install/freebsd/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DaemoxCP">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Install FreeBSD 15.2 from zero, step by step">
+<meta property="og:description" content="A clean installation of FreeBSD 15.2 for a web or mail server: which file to download, every screen of the installer with the answer to give, and the first sign-in with an SSH key.">
+<meta property="og:url" content="https://daemoxcp.github.io/install/freebsd/">
+<meta property="og:image" content="https://daemoxcp.github.io/images/web-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DaemoxCP", "item": "https://daemoxcp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Installation", "item": "https://daemoxcp.github.io/install/"}, {"@type": "ListItem", "position": 3, "name": "FreeBSD 15.2 from zero", "item": "https://daemoxcp.github.io/install/freebsd/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header><div class="wide">
+<a class="name" href="/">Daemox<span>CP</span></a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/" aria-current="true">Installation</a></li></ul></nav>
+<a class="lang" href="/it/install/freebsd/" hreflang="it" lang="it" title="Questa pagina in italiano">Italiano</a>
+</div></header>
+<main id="content" tabindex="-1">
+<section class="first"><div class="wide">
+<p class="crumb"><a href="/install/">Installation</a></p>
+<h1>Install FreeBSD 15.2 from zero</h1>
+<p class="lead">From an empty machine to a clean FreeBSD, ready for DaemoxCP: every screen of the installer, with the answer to give.</p>
+</div></section>
+<div class="wide guide">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#needs">What you need</a></li><li><a href="#get">1. Get the installer</a></li><li><a href="#start">2. Start the machine from the installer</a></li><li><a href="#installer">3. The installer, screen by screen</a></li><li><a href="#ssh">4. Enter with your key</a></li><li><a href="#check">5. Check</a></li><li><a href="#ipv6">IPv6 at Hetzner Cloud</a></li><li><a href="#next">Now the panel</a></li></ul></nav>
+<article class="text"><p>The screens below come from a real installation of FreeBSD 15.2, made on a virtual machine in UTM to write this guide. Do you already have a server with FreeBSD 15.1 or later, on ZFS, with nothing on it? Then you do not need this page: go to the guide of <a href="/install/web/">DaemoxCP Web</a> or of <a href="/install/mail/">DaemoxCP Mail</a>.</p><h2 id="needs">What you need</h2><div class="table c2"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">What</th><th role="columnheader" scope="col">How much</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">The version of FreeBSD</th><td role="cell" data-label="How much"><strong>15.2-RELEASE</strong>, the latest, out on 15 December 2026. DaemoxCP wants 15.1 or a later one, and only "RELEASE" versions</td></tr><tr role="row"><th role="rowheader" scope="row">A server</th><td role="cell" data-label="How much">physical or virtual, amd64 (Intel or AMD) or arm64. A real server needs a public address; to try it, a virtual machine on your computer is enough</td></tr><tr role="row"><th role="rowheader" scope="row">Memory</th><td role="cell" data-label="How much">at least 2 GB for DaemoxCP Web, 4 GB for DaemoxCP Mail</td></tr><tr role="row"><th role="rowheader" scope="row">Disk</th><td role="cell" data-label="How much">20 GB to begin with, plus your sites or your mail</td></tr><tr role="row"><th role="rowheader" scope="row">Your computer</th><td role="cell" data-label="How much">Mac, Linux or Windows, with the <code>ssh</code> program, which all three already have</td></tr></tbody></table></div><p>One server for each panel: DaemoxCP Web and DaemoxCP Mail do not live on the same machine.</p><p class="note">Hetzner, UTM and Cloudflare appear in these pages because DaemoxCP is tested on virtual machines in <a href="https://mac.getutm.app">UTM</a>, which is open source, and its author runs it on servers at Hetzner behind Cloudflare. <strong>You need none of them</strong>: any provider, any virtual machine and any DNS service is fine.</p><h2 id="get">1. Get the installer</h2><div class="table c3"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">The processor</th><th role="columnheader" scope="col">The file</th><th role="columnheader" scope="col">Where</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Intel or AMD</th><td role="cell" data-label="The file"><code>FreeBSD-15.2-RELEASE-amd64-disc1.iso</code></td><td role="cell" data-label="Where"><a href="https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/15.2/">download.freebsd.org, amd64</a></td></tr><tr role="row"><th role="rowheader" scope="row">64-bit ARM, Macs with Apple Silicon included</th><td role="cell" data-label="The file"><code>FreeBSD-15.2-RELEASE-arm64-aarch64-disc1.iso</code></td><td role="cell" data-label="Where"><a href="https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.2/">download.freebsd.org, arm64</a></td></tr></tbody></table></div><ul><li><strong>For a USB stick</strong> take, from the same page, the file that ends in <code>memstick.img</code>.</li><li><strong>At Hetzner Cloud</strong> you download nothing: you choose the file from their list, in step 2.</li></ul><p>When the file has arrived, check that it is whole. The number you get must be the one written next to your file's name, on the same page, inside the file that begins with <code>CHECKSUM.SHA256-FreeBSD</code>. On Mac and Linux:</p><pre class="command" tabindex="0"><code>shasum -a 256 FreeBSD-15.2-RELEASE-*-disc1.iso</code></pre><p>On Windows, with your file's name:</p><pre class="command" tabindex="0"><code>certutil -hashfile FreeBSD-15.2-RELEASE-amd64-disc1.iso SHA256</code></pre><h2 id="start">2. Start the machine from the installer</h2><p>Choose your case: one of the three is enough.</p><h3 id="utm">A virtual machine with UTM, on a Mac</h3><ol><li>Open UTM and create a new virtual machine, with the <strong>+</strong> button.</li><li>Choose <strong>Virtualize</strong>, then <strong>Other</strong> as the operating system.</li><li>To boot, choose the <strong>ISO image</strong> and, with <strong>Browse…</strong>, the file of step 1.</li><li><strong>Hardware</strong>: 4096 MB of memory. Leave the cores as they are.</li><li><strong>Storage</strong>: 64 GB. On the Mac the disk takes only what is really used.</li><li><strong>Shared Directory</strong>: nothing. At the end <strong>Save</strong>.</li><li>Start the machine.</li></ol><p>With the shared network, the one UTM proposes, only your Mac can reach the machine: right for trying, not for a real server.</p><h3 id="hetzner">Hetzner Cloud</h3><ol><li>Create a server with any system: it will be erased. Note whether the type you choose is <strong>x86</strong> (amd64) or <strong>Arm64</strong>.</li><li>In the server's menu open <strong>ISO Images</strong> and mount the newest FreeBSD 15 of the list, for the same kind of processor. If 15.2 is not there, 15.1 is fine: you move to 15.2 later, from the panel's <em>Updates</em> page.</li><li>Restart the server and open its console, with the button at the top right of the server's page.</li></ol><p>If the list has no FreeBSD 15, ask their support to add it, with the link to the file of step 1.</p><h3 id="other">Another provider, or a computer of yours</h3><p>Attach the ISO file to the machine from the provider's panel, or write <code>memstick.img</code> on a USB stick, and start the machine from there.</p><h2 id="installer">3. The installer, screen by screen</h2><p>The installer speaks English. You move like this: <strong>arrows</strong> to choose a line, <strong>Tab</strong> to go to the buttons at the bottom, <strong>Space</strong> to put or take a tick, <strong>Enter</strong> to confirm.</p><ol><li><strong>The boot menu.</strong> Touch nothing: it starts by itself after a few seconds.</li><li><strong>Welcome.</strong> Choose <strong>Install</strong>.</li><li><strong>Keymap Selection</strong>, the keyboard. Go down to yours, for example <em>United Kingdom</em>, and press Enter; then go back to the first line, <code>&gt;&gt;&gt; Continue with … keymap</code>, and press Enter. With a US keyboard, just the first line.</li><li><strong>Set Hostname</strong>, the server's name. For a mail server the mail name, for example <code>mail.example.com</code>; for a web server a name of yours, for example <code>web1.example.net</code>.</li><li><p><strong>Select Installation Type.</strong> Choose <strong>Distribution Sets</strong>.</p><div class="console"><pre role="img" aria-label="The window Select Installation Type, with Distribution Sets selected">┌──────┤Select Installation Type├───────┐
+│ Would you like to install the base    │
+│ system using legacy distribution sets │
+│ or packages?                          │
+├───────────────────────────────────────┤
+│[<b>Distribution Sets</b>] [    Packages     ]│
+└───────────────────────────────────────┘</pre></div><p class="warn"><strong>This is the most important choice of all.</strong> With some files <em>Packages</em> is already selected: move with Tab before you press Enter. With <em>Packages</em> DaemoxCP works, but FreeBSD's updates would be yours to install.</p></li><li><p><strong>Distribution Select.</strong> Leave the ticks as they are: Enter.</p><div class="console"><pre role="img" aria-label="The list of components, with kernel-dbg and lib32 already chosen">┌────────────────────┤Distribution Select├───────────────────┐
+│ Choose optional system components to install:              │
+│ ┌────────────────────────────────────────────────────────┐ │
+│ │<b>[ ]</b> <b>base-dbg</b>   <b>Base system debug info</b>                   │ │
+│ │[X] kernel-dbg Kernel debug info                        │ │
+│ │[ ] lib32-dbg  32-bit compatibility libraries debug info│ │
+│ │[X] lib32      32-bit compatibility libraries           │ │
+│ │[ ] ports      Ports tree                               │ │
+│ │[ ] src        System source tree                       │ │
+│ │[ ] tests      Test suite                               │ │
+│ └────────────────────────────────────────────────────────┘ │
+├────────────────────────────────────────────────────────────┤
+│                          [<b>  OK  </b>]                          │
+└────────────────────────────────────────────────────────────┘</pre></div></li><li><p><strong>Network.</strong> Choose the network card and <strong>Auto</strong>. With some files this screen comes here, with others after the password: the answer is the same.</p><div class="console"><pre role="img" aria-label="The choice of the network card, with Auto selected">┌───────┤Network Configuration├──────┐
+│ Please select a network interface  │
+│ and configuration mode:            │
+│ ┌────────────────────────────────┐ │
+│ │<b>vtnet0</b> <b>VirtIO Networking Adapter</b>│ │
+│ └────────────────────────────────┘ │
+├────────────────────────────────────┤
+│   [<b> Auto </b>]   [Manual]   [Cancel]   │
+└────────────────────────────────────┘</pre></div></li><li><p><strong>Partitioning.</strong> Choose <strong>Auto (ZFS)</strong>. DaemoxCP uses ZFS to go back from an update.</p><div class="console"><pre role="img" aria-label="The window Partitioning, with Auto (ZFS) selected">┌─────────────────┤Partitioning├──────────────────┐
+│ How would you like to partition your disk?      │
+│ ┌─────────────────────────────────────────────┐ │
+│ │<b>Auto (ZFS)</b> <b>Guided Root-on-ZFS</b>                │ │
+│ │Auto (UFS) Guided UFS Disk Setup             │ │
+│ │Manual     Manual Disk Setup (experts)       │ │
+│ │Shell      Open a shell and partition by hand│ │
+│ └─────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────┤
+│              [<b>  OK  </b>]     [Cancel]              │
+└─────────────────────────────────────────────────┘</pre></div></li><li><p><strong>ZFS Configuration.</strong> Leave everything as it is: <code>&gt;&gt;&gt; Install</code>, Enter.</p><div class="console"><pre role="img" aria-label="The options of ZFS, with the Install line selected">┌───────────────────┤ZFS Configuration├───────────────────┐
+│ Configure Options:                                      │
+│ ┌─────────────────────────────────────────────────────┐ │
+│ │ <b>&gt;&gt;&gt; Install</b>         <b>Proceed with Installation</b>       │ │
+│ │ T Pool Type/Disks:  stripe: 0 disks                 │ │
+│ │ - Rescan Devices    *                               │ │
+│ │ - Disk Info         *                               │ │
+│ │ N Pool Name         zroot                           │ │
+│ │ 4 Force 4K Sectors? YES                             │ │
+│ │ E Encrypt Disks?    NO                              │ │
+│ │ P Partition Scheme  GPT (UEFI)                      │ │
+│ │ S Swap Size         2g                              │ │
+│ │ M Mirror Swap?      NO                              │ │
+│ │ W Encrypt Swap?     NO                              │ │
+│ │ O ZFS Pool Options  -O compression=on -O atime=off  │ │
+│ └─────────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────────┤
+│                  [<b>Select</b>]     [Cancel]                  │
+└───── Use alnum, arrows, punctuation, TAB or ENTER ──────┘</pre></div></li><li><strong>Select Virtual Device type.</strong> With one disk: <strong>stripe</strong>, Enter. With two equal disks <em>mirror</em> keeps each a copy of the other.</li><li><p><strong>The disk.</strong> Press <strong>Space</strong> to put the tick on the disk, then Enter. Without the tick you cannot go on.</p><div class="console"><pre role="img" aria-label="The list of disks, with the tick on the chosen one">┌────────────────┤ZFS Configuration├────────────────┐
+│ Please select one or more disks to create a pool: │
+│ ┌───────────────────────────────────────────────┐ │
+│ │         <b>[X]</b> <b>vtbd0</b> <b>VirtIO Block Device</b>         │ │
+│ └───────────────────────────────────────────────┘ │
+├───────────────────────────────────────────────────┤
+│               [<b>  OK  </b>]     [ Back ]               │
+└───────── Use arrows, SPACE, TAB or ENTER ─────────┘</pre></div></li><li><p><strong>Last Chance!</strong> Everything on that disk is <strong>erased</strong>. If it is the right disk: Tab to <strong>YES</strong>, then Enter.</p><div class="console"><pre role="img" aria-label="The last question before the disk is erased, with YES selected">┌───────────────┤ZFS Configuration├──────────────┐
+│ <b>Last</b> <b>Chance!</b> Are you sure you want to <b>destroy</b>  │
+│ the current contents of the following disks:   │
+│                                                │
+│  vtbd0                                         │
+│                                                │
+├────────────────────────────────────────────────┤
+│              [<b> YES  </b>]     [  NO  ]             │
+└────────── Press arrows, TAB or ENTER ──────────┘</pre></div></li><li><strong>Mirror Selection.</strong> It appears only if the files must be downloaded: the first line, <em>Main Site</em>, is fine. Then the installer downloads, checks and copies the system: a few minutes.</li><li><p><strong>Set root password.</strong> Root's password, written twice: Tab takes you to the second line, and from there to <strong>OK</strong>. While you type you see nothing, or asterisks. Make it long, of letters and digits only: in a provider's console the symbols may be on other keys. Keep it in your password manager.</p><div class="console"><pre role="img" aria-label="The window of root&#x27;s password, with its two lines">┌─────────────────┤Set root password├─────────────────┐
+│ Please select a password for the system management  │
+│ account (root)                                      │
+│                                                     │
+│ ┌─────────────────────────────────────────────────┐ │
+│ │Password                                         │ │
+│ │Repeat password  <b>                                </b>│ │
+│ └─────────────────────────────────────────────────┘ │
+├─────────────────────────────────────────────────────┤
+│                [<b>  OK  </b>]     [ Skip ]                │
+└─────────────────────────────────────────────────────┘</pre></div></li><li><strong>Time Zone Selector.</strong> The region, then the country: for the United Kingdom <em>Europe</em>, then <em>United Kingdom</em>, and confirm.</li><li><strong>Time &amp; Date.</strong> Two windows, the date and the time: <strong>Skip</strong> to both. DaemoxCP's menu sets the clock right.</li><li><p><strong>The services to start.</strong> Leave <strong>sshd</strong> ticked, and the rest as it is: Enter.</p><div class="console"><pre role="img" aria-label="The list of services, with sshd and dumpdev already chosen">┌───────────────────────────┤System Configuration├───────────────────────────┐
+│ Choose the services you would like to be started at boot:                  │
+│ ┌────────────────────────────────────────────────────────────────────────┐ │
+│ │<b>[X]</b> <b>sshd</b>               <b>Secure shell daemon</b>                              │ │
+│ │[ ] ntpd               Synchronize system and network time              │ │
+│ │[ ] ntpd_sync_on_start Sync time on ntpd startup, even if offset is high│ │
+│ │[ ] local_unbound      Local caching validating resolver                │ │
+│ │[ ] powerd             Adjust CPU frequency dynamically if supported    │ │
+│ │[ ] moused             PS/2 mouse pointer on console                    │ │
+│ │[ ] virtual_oss        Sound server                                     │ │
+│ │[X] dumpdev            Enable kernel crash dumps to /var/crash          │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                  [<b>  OK  </b>]                                  │
+└────────────────────────────────────────────────────────────────────────────┘</pre></div></li><li><strong>System Hardening.</strong> Leave everything empty: Enter. DaemoxCP is tested this way.</li><li><strong>Firmware.</strong> It goes on by itself; if it waits, Enter.</li><li><p><strong>Add User Accounts.</strong> Answer <strong>Yes</strong>: it is the user you will enter the server with. The questions come one at a time:</p><div class="table c2"><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Question</th><th role="columnheader" scope="col">Answer</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Username</th><td role="cell" data-label="Answer">a name of yours in lowercase, for example <code>anna</code></td></tr><tr role="row"><th role="rowheader" scope="row">Full name, Uid, Login group</th><td role="cell" data-label="Answer">just Enter</td></tr><tr role="row"><th role="rowheader" scope="row">Invite … into other groups?</th><td role="cell" data-label="Answer"><code>wheel</code>: the group of those who may become root</td></tr><tr role="row"><th role="rowheader" scope="row">Login class, Shell, Home directory, the two questions after</th><td role="cell" data-label="Answer">just Enter</td></tr><tr role="row"><th role="rowheader" scope="row">Use password-based authentication?</th><td role="cell" data-label="Answer">Enter (yes)</td></tr><tr role="row"><th role="rowheader" scope="row">Use an empty password?</th><td role="cell" data-label="Answer">Enter (no)</td></tr><tr role="row"><th role="rowheader" scope="row">Use a random password?</th><td role="cell" data-label="Answer">Enter (no), then write this user's password twice</td></tr><tr role="row"><th role="rowheader" scope="row">Lock out the account after creation?</th><td role="cell" data-label="Answer">Enter (no)</td></tr><tr role="row"><th role="rowheader" scope="row">OK?</th><td role="cell" data-label="Answer"><code>yes</code></td></tr><tr role="row"><th role="rowheader" scope="row">Add another user?</th><td role="cell" data-label="Answer">Enter (no)</td></tr></tbody></table></div></li><li><strong>Final Configuration.</strong> <strong>Finish</strong>, Enter.</li><li><strong>Manual Configuration.</strong> <strong>No</strong>.</li><li><strong>Complete.</strong> Choose <strong>Shutdown</strong>: the machine turns off. Now take the installer away, or it starts again from the beginning: in UTM clear the machine's CD/DVD drive, at Hetzner unmount the ISO from <em>ISO Images</em>, elsewhere take the USB stick out. Then turn it on again.</li></ol><p class="note"><strong>Two more questions</strong>, only if the disk already held a FreeBSD: if it says that the name <code>zroot</code> is already taken, press Enter; if it says that "FreeBSD" boot entries already exist, answer <strong>Yes</strong>.</p><h2 id="ssh">4. Enter with your key</h2><p>In the examples the server is <code>203.0.113.10</code> and the user is <code>anna</code>: put yours.</p><p>First of all, if your provider has a firewall, let port 22 in <strong>only from your address</strong>: nobody else can then even try.</p><ol><li><p><strong>The server's address.</strong> A provider shows it on its page. In UTM sign in, in the machine's window, with your user and its password, and write:</p><pre class="command" tabindex="0"><code>ifconfig | grep &quot;inet &quot;</code></pre><p>It is the one that does not begin with <code>127</code>.</p></li><li><p><strong>Your key.</strong> On your computer, only if you do not have one already:</p><pre class="command" tabindex="0"><code>ssh-keygen -t ed25519</code></pre></li><li><p><strong>Put it on the server.</strong> It asks for the user's password, for the last time. From Mac and Linux:</p><pre class="command" tabindex="0"><code>ssh-copy-id anna@203.0.113.10</code></pre><p>From Windows, in PowerShell:</p><pre class="command" tabindex="0"><code>Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | ssh anna@203.0.113.10 &quot;mkdir -p .ssh &amp;&amp; cat &gt;&gt; .ssh/authorized_keys&quot;</code></pre></li><li><p><strong>Enter.</strong> Now it no longer asks for the server's password:</p><pre class="command" tabindex="0"><code>ssh anna@203.0.113.10</code></pre></li><li><p><strong>Become root</strong>, with root's password. The command line now ends with <code>#</code>:</p><pre class="command" tabindex="0"><code>su -</code></pre></li><li><p><strong>Turn passwords off in SSH</strong>, so that only the key opens it. As root:</p><pre class="command" tabindex="0"><code>echo &#x27;KbdInteractiveAuthentication no&#x27; &gt;&gt; /etc/ssh/sshd_config</code></pre><pre class="command" tabindex="0"><code>sshd -t &amp;&amp; service sshd reload</code></pre><p>Keep this window open, and try to enter from another one with the command of point 4. If it works, you are done.</p></li></ol><p>Root never enters directly from outside: it is how FreeBSD comes, and the safest way. You enter with your user, then <code>su -</code>. Every command in the panels' guides is given as root, this way.</p><h2 id="check">5. Check</h2><p>As root:</p><pre class="command" tabindex="0"><code>freebsd-version -ku</code></pre><pre class="command" tabindex="0"><code>bectl list</code></pre><pre class="command" tabindex="0"><code>ping -c 2 freebsd.org</code></pre><p>The first says <code>15.2-RELEASE</code> twice, the second shows a line <code>default</code> with <code>NR</code>, and the third gets two answers. If <code>bectl</code> gives an error the system is not on ZFS: install again, with point 8.</p><h2 id="ipv6">IPv6 at Hetzner Cloud</h2><p>Optional. The IPv4 address comes by itself; the IPv6 one does not. As root, with your address in place of the example (Hetzner gives you a network that ends in <code>::/64</code>: use it with <code>::1</code> at the end):</p><pre class="command" tabindex="0"><code>sysrc ifconfig_vtnet0_ipv6=&quot;inet6 2001:db8:1:2::1 prefixlen 64&quot;</code></pre><pre class="command" tabindex="0"><code>sysrc ipv6_defaultrouter=&quot;fe80::1%vtnet0&quot;</code></pre><p>Then restart, <code>shutdown -r now</code>, and try:</p><pre class="command" tabindex="0"><code>ping6 -c 2 freebsd.org</code></pre><h2 id="next">Now the panel</h2><p>The server is ready. Choose what it must do:</p><ul><li><strong>Sites</strong>: <a href="/install/web/">install DaemoxCP Web, step by step</a></li><li><strong>Mail</strong>: <a href="/install/mail/">install DaemoxCP Mail, step by step</a></li></ul></article>
+</div>
+</main>
+<footer><div class="wide">
+<div class="columns">
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li><li><a href="/install/freebsd/">FreeBSD 15.2 from zero</a></li><li><a href="/install/web/">DaemoxCP Web, step by step</a></li><li><a href="/install/mail/">DaemoxCP Mail, step by step</a></li></ul></div>
+<div><h2>Code</h2><ul>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bugs and requests: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bugs and requests: Mail</a></li></ul></div>
+<div><h2>Support</h2><p>I accept donations, through these links:</p><ul>
+<li><a href="https://buymeacoffee.com/pietrogdamico">Buy me a coffee</a></li>
+<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+</div>
+<p>Free software: GNU AGPL, version 3 only. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
+<p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP is not affiliated with, sponsored or endorsed by The FreeBSD Foundation. Other names belong to their owners: <a href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/TRADEMARKS.md">the full list of trademarks</a>.</p>
+</div></footer>
+</body>
+</html>

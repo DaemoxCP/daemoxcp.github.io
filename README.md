@@ -4,6 +4,9 @@ The pages at <https://daemoxcp.github.io>, in English and in Italian: what [Daem
 and [DaemoxCP Mail](https://github.com/DaemoxCP/DaemoxCP-mail) do, how they look and how they are installed.
 
 - `texts/en.py`, `texts/it.py`: the words, with the same shape in the two languages.
+- `texts/guides/`: the installation guides, step by step, one file for each language; a command that differs between the two
+  stops the build.
+- `texts/screens/`: the windows of FreeBSD 15.2's installer, taken from a real installation.
 - `build.py`: writes the pages, `sitemap.xml` and `robots.txt` into `docs/`, which GitHub Pages serves.
 - `docs/assets/site.css`: the style. No scripts, and nothing loaded from other sites.
 

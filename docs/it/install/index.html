@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Come installare DaemoxCP su FreeBSD</title>
-<meta name="description" content="Che cosa preparare e che cosa succede, passo per passo, quando installi DaemoxCP Web o DaemoxCP Mail su un server FreeBSD 15.1, e come capire che cosa non va.">
+<meta name="description" content="Tre guide passo per passo: l&#x27;installazione pulita di FreeBSD 15.2, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
 
 <link rel="canonical" href="https://daemoxcp.github.io/it/install/">
 <link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/install/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="DaemoxCP">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Come installare DaemoxCP su FreeBSD">
-<meta property="og:description" content="Che cosa preparare e che cosa succede, passo per passo, quando installi DaemoxCP Web o DaemoxCP Mail su un server FreeBSD 15.1, e come capire che cosa non va.">
+<meta property="og:description" content="Tre guide passo per passo: l&#x27;installazione pulita di FreeBSD 15.2, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
 <meta property="og:url" content="https://daemoxcp.github.io/it/install/">
 <meta property="og:image" content="https://daemoxcp.github.io/images/web-share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,31 +34,33 @@
 <main id="content" tabindex="-1">
 <section class="first"><div class="wide">
 <h1>Installare DaemoxCP</h1>
-<p class="lead">Da un server FreeBSD appena creato a un pannello che torna da solo dopo ogni riavvio. La guida di ogni pannello ha tutti i comandi; qui c'è che cosa succede, e che cosa preparare.</p>
-<p class="actions"><a class="button" href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/README.it.md#installazione">Installa DaemoxCP Web</a> <a class="button" href="https://github.com/DaemoxCP/DaemoxCP-mail/blob/main/README.it.md#installazione">Installa DaemoxCP Mail</a></p>
-</div></section>
-<section><div class="wide">
-<h2>Prima di cominciare</h2>
-<div class="pairs"><div><h3>Un server per ogni pannello</h3><p>FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Ti serve root via SSH, con una chiave.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Tienine uno separato da quelli dei siti e della posta. Una sola regola su Cloudflare lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall del tuo provider</h3><p>SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare. Nella guida c'è la tabella da copiare.</p></div></div>
+<p class="lead">Da una macchina vuota a un pannello che torna da solo dopo ogni riavvio. In ogni guida ci sono tutti i comandi da copiare, tutte le domande che ti vengono fatte e la risposta da dare.</p>
+<h2>Le guide</h2>
+<ul class="cards"><li><h3><a href="/it/install/freebsd/">Prima: FreeBSD 15.2 da zero</a></h3><p>Quale file scaricare, ogni schermata dell'installatore, e il primo accesso con la tua chiave. Se hai già un server pulito, saltala.</p></li><li><h3><a href="/it/install/web/">Poi, per i siti: DaemoxCP Web</a></h3><p>nginx, PHP in jail, MySQL e il pannello, fino al primo sito.</p></li><li><h3><a href="/it/install/mail/">Oppure, per la posta: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail e il pannello, fino al primo messaggio spedito e ricevuto.</p></li></ul>
 </div></section>
 <section class="tinted"><div class="wide">
-<h2>Chi arriva al pannello</h2>
-<table><caption class="hidden">Chi arriva al pannello</caption><thead><tr><th scope="col">Chi</th><th scope="col">Che cosa succede</th></tr></thead><tbody><tr><th scope="row">Tu, da uno dei tuoi indirizzi</th><td>Cloudflare, poi il firewall del provider, poi il pannello</td></tr><tr><th scope="row">Chiunque altro, col nome del pannello</th><td>fermato da Cloudflare: non vede nemmeno la pagina di accesso</td></tr><tr><th scope="row">Chiunque, con l'indirizzo del server</th><td>fermato dal firewall del provider: nessuna risposta</td></tr></tbody></table>
+<h2>Prima di cominciare</h2>
+<div class="pairs"><div><h3>Un server per ogni pannello</h3><p>FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Va bene qualunque fornitore, o una macchina virtuale per provare.</p></div><div><h3>Cloudflare: consigliato, non obbligatorio</h3><p>Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall del tuo fornitore</h3><p>SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare o dai tuoi. La tabella da copiare è in ogni guida.</p></div></div>
 </div></section>
 <section><div class="wide">
-<h2>I passi</h2>
+<h2>Chi arriva al pannello, con la strada che consigliamo</h2>
+<table><caption class="hidden">Chi arriva al pannello, con la strada che consigliamo</caption><thead><tr><th scope="col">Chi</th><th scope="col">Che cosa succede</th></tr></thead><tbody><tr><th scope="row">Tu, da uno dei tuoi indirizzi</th><td>Cloudflare, poi il firewall del fornitore, poi il pannello</td></tr><tr><th scope="row">Chiunque altro, col nome del pannello</th><td>fermato da Cloudflare: non vede nemmeno la pagina di accesso</td></tr><tr><th scope="row">Chiunque, con l'indirizzo del server</th><td>fermato dal firewall del fornitore: nessuna risposta</td></tr></tbody></table>
+<p class="under">Senza Cloudflare fa tutto il firewall del fornitore: la porta del pannello si apre solo ai tuoi indirizzi, e gli altri non ricevono nessuna risposta.</p>
+</div></section>
+<section class="tinted"><div class="wide">
+<h2>Che cosa succede, in breve</h2>
 <ol class="steps"><li><h3>Java e il pannello</h3><p>Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta.</p></li><li><h3>Il menu del terminale</h3><p>Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. La prima riga dice sempre il passo successivo.</p></li><li><h3>Il primo accesso</h3><p>Con un codice dalla console del server, una volta sola. Poi registri una passkey.</p></li><li><h3>L'avvio insieme al server</h3><p>Un pulsante, e il pannello torna da solo dopo ogni riavvio.</p></li></ol>
 </div></section>
-<section class="tinted"><div class="wide">
+<section><div class="wide">
 <h2>Se qualcosa non va</h2>
-<p>Lancia il controllo: dal menu del terminale, dal pannello, o col comando qui sotto. Guarda il server, il nome del pannello, il certificato, Cloudflare, il firewall, i servizi e l'accesso, e dice che cosa fare per ogni cosa che non va. Non cambia niente.</p>
-<pre tabindex="0"><code>cd /home/panel && java -jar daemoxcp-web.jar --check
-cd /home/panel && java -jar daemoxcp-mail.jar --check</code></pre>
+<p>Lancia il controllo: dal menu del terminale, dal pannello, o col comando del tuo pannello. Guarda il server, il nome del pannello, il certificato, il firewall, i servizi e l'accesso, e dice che cosa fare per ogni cosa che non va. Non cambia niente.</p>
+<pre class="command" tabindex="0"><code>cd /home/panel &amp;&amp; java -jar daemoxcp-web.jar --check --lang it</code></pre>
+<pre class="command" tabindex="0"><code>cd /home/panel &amp;&amp; java -jar daemoxcp-mail.jar --check --lang it</code></pre>
 </div></section>
 </main>
 <footer><div class="wide">
 <div class="columns">
-<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li></ul></div>
+<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li><li><a href="/it/install/freebsd/">FreeBSD 15.2 da zero</a></li><li><a href="/it/install/web/">DaemoxCP Web, passo per passo</a></li><li><a href="/it/install/mail/">DaemoxCP Mail, passo per passo</a></li></ul></div>
 <div><h2>Codice</h2><ul>
 <li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
 <li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bug e richieste: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bug e richieste: Mail</a></li></ul></div>

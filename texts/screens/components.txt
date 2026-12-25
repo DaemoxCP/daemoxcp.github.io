@@ -1,0 +1,14 @@
+┌────────────────────┤Distribution Select├───────────────────┐
+│ Choose optional system components to install:              │
+│ ┌────────────────────────────────────────────────────────┐ │
+│ │»[ ]« »base-dbg«   »Base system debug info«                   │ │
+│ │[X] kernel-dbg Kernel debug info                        │ │
+│ │[ ] lib32-dbg  32-bit compatibility libraries debug info│ │
+│ │[X] lib32      32-bit compatibility libraries           │ │
+│ │[ ] ports      Ports tree                               │ │
+│ │[ ] src        System source tree                       │ │
+│ │[ ] tests      Test suite                               │ │
+│ └────────────────────────────────────────────────────────┘ │
+├────────────────────────────────────────────────────────────┤
+│                          [»  OK  «]                          │
+└────────────────────────────────────────────────────────────┘

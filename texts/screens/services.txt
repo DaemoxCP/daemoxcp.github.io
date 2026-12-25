@@ -1,0 +1,15 @@
+┌───────────────────────────┤System Configuration├───────────────────────────┐
+│ Choose the services you would like to be started at boot:                  │
+│ ┌────────────────────────────────────────────────────────────────────────┐ │
+│ │»[X]« »sshd«               »Secure shell daemon«                              │ │
+│ │[ ] ntpd               Synchronize system and network time              │ │
+│ │[ ] ntpd_sync_on_start Sync time on ntpd startup, even if offset is high│ │
+│ │[ ] local_unbound      Local caching validating resolver                │ │
+│ │[ ] powerd             Adjust CPU frequency dynamically if supported    │ │
+│ │[ ] moused             PS/2 mouse pointer on console                    │ │
+│ │[ ] virtual_oss        Sound server                                     │ │
+│ │[X] dumpdev            Enable kernel crash dumps to /var/crash          │ │
+│ └────────────────────────────────────────────────────────────────────────┘ │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                  [»  OK  «]                                  │
+└────────────────────────────────────────────────────────────────────────────┘
