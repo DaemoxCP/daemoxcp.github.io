@@ -68,6 +68,7 @@ h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.012em; }
 h3 { font-size: 1.12rem; }
 p { margin: 0 0 1em; max-width: 68ch; }
 .lead { font-size: clamp(1.12rem, 2.2vw, 1.3rem); line-height: 1.5; color: var(--soft); max-width: 58ch; margin-bottom: 1.6em; }
+.dates { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; color: var(--soft); font-size: 1rem; margin: 0 0 1.6em; }
 .first h2 { margin-top: 2.2rem; }
 .hero img { width: 7rem; height: auto; margin-left: -1rem; }
 .hero { display: flex; flex-direction: column-reverse; }
