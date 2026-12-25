@@ -18,7 +18,7 @@ The screens below come from a real installation of FreeBSD 15.2, made on a virtu
 | Disk | 20 GB to begin with, plus your sites or your mail |
 | Your computer | Mac, Linux or Windows, with the `ssh` program, which all three already have |
 
-One server for each panel: DaemoxCP Web and DaemoxCP Mail do not live on the same machine.
+One server is enough for the panel you want. Only if you want both do you need two, virtual ones included: DaemoxCP Web and DaemoxCP Mail do not live on the same machine.
 
 !note Hetzner, UTM and Cloudflare appear in these pages because DaemoxCP is tested on virtual machines in [UTM](https://mac.getutm.app), which is open source, and its author runs it on servers at Hetzner behind Cloudflare. **You need none of them**: any provider, any virtual machine and any DNS service is fine.
 

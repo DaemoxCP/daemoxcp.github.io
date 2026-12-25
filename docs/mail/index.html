@@ -17,28 +17,34 @@
 <meta property="og:description" content="A free mail server for FreeBSD, run from a panel: Postfix, Dovecot, Rspamd, ClamAV and Roundcube, with the DNS records written on Cloudflare or ready to copy elsewhere.">
 <meta property="og:url" content="https://daemoxcp.github.io/mail/">
 <meta property="og:image" content="https://daemoxcp.github.io/images/mail-share.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DaemoxCP Mail", "description": "A free mail server for FreeBSD, run from a panel: Postfix, Dovecot, Rspamd, ClamAV and Roundcube, with the DNS records written on Cloudflare or ready to copy elsewhere.", "url": "https://daemoxcp.github.io/mail/", "applicationCategory": "DeveloperApplication", "operatingSystem": "FreeBSD 15.1 or later", "license": "https://www.gnu.org/licenses/agpl-3.0.html", "downloadUrl": "https://github.com/DaemoxCP/DaemoxCP-mail/releases/latest", "inLanguage": ["en", "it"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
 <header><div class="wide">
-<a class="name" href="/">Daemox<span>CP</span></a>
-<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/" aria-current="page">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li></ul></nav>
+<a class="name" href="/"><img src="/images/daemoxcp-mark.svg" width="64" height="64" alt=""><b>Daemox<span>CP</span></b></a>
+<nav aria-label="Main"><ul><li class="long"><a href="/">Home</a></li><li><a href="/web/"><span class="long">DaemoxCP </span>Web</a></li><li><a href="/mail/" aria-current="page"><span class="long">DaemoxCP </span>Mail</a></li><li><a href="/install/">Installation</a></li><li><a href="#donations">Donations</a></li></ul></nav>
+<a class="hub" href="https://github.com/DaemoxCP">GitHub</a>
+<button type="button" class="theme" data-dark="Switch to the dark theme" data-light="Switch to the light theme" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-on="light" d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/><g data-on="dark"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></g></svg></button>
 <a class="lang" href="/it/mail/" hreflang="it" lang="it" title="Questa pagina in italiano">Italiano</a>
 </div></header>
 <main id="content" tabindex="-1">
 <section class="first"><div class="wide">
-<picture><source media="(prefers-color-scheme: dark)" srcset="/images/mail-logo-dark.svg"><img class="logo big" src="/images/mail-logo-light.svg" width="360" height="96" alt="DaemoxCP Mail"></picture>
+<img data-on="light" class="logo big" src="/images/mail-logo-light.svg" width="360" height="96" alt="DaemoxCP Mail"><img data-on="dark" class="logo big" src="/images/mail-logo-dark.svg" width="360" height="96" alt="DaemoxCP Mail">
 <h1>DaemoxCP Mail, a complete mail server for FreeBSD</h1>
 <p class="lead">It makes a complete mail server of a new FreeBSD server, from Postfix to the webmail, and keeps it in order: DNS records, certificates, spam, quotas, sending limits and updates.</p>
-<p class="actions"><a class="button" href="/install/mail/">Install it, step by step</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail/releases/latest">Download</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail#readme">Everything it does, on GitHub</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail">Source code on GitHub</a></p>
-<div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/mail-home-dark-en.webp"><img src="/images/mail-home-en.webp" width="1600" height="1000" alt="The home page of DaemoxCP Mail: the DNS records the mail server needs, with their current and expected values" fetchpriority="high"></picture></div>
+<p class="actions"><a class="button" href="/install/mail/">Install it, step by step</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail/releases/latest">Download 1.0.8</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail#readme">Everything it does, on GitHub</a> <a href="https://github.com/DaemoxCP/DaemoxCP-mail">Source code on GitHub</a></p>
+<div class="screen"><img data-on="light" src="/images/mail-home-en.webp" width="1600" height="1000" alt="The home page of DaemoxCP Mail: the DNS records the mail server needs, with their current and expected values" loading="lazy"><img data-on="dark" src="/images/mail-home-dark-en.webp" width="1600" height="1000" alt="The home page of DaemoxCP Mail: the DNS records the mail server needs, with their current and expected values" loading="lazy"></div>
 </div></section>
 <section><div class="wide groups"><div><h2>Mailboxes</h2><ul><li>Domains, mailboxes, aliases, forwarding and catch-all addresses.</li><li>Quotas checked before a message is accepted: with a full mailbox the sender keeps it and tries again.</li><li>Filters and vacation replies, checked by the server before they are saved.</li><li>A mailbox sends only from its own addresses, within the limits you choose: messages per hour, per day, recipients per message.</li></ul></div><div><h2>Mail that arrives</h2><ul><li>With the DNS on Cloudflare, one button writes DKIM, SPF, DMARC, MTA-STS and the records mail programs look for. Elsewhere the panel shows each record with the value to copy; only MTA-STS, which is optional, is not set up there. An SPF, DKIM or DMARC record that is already there is never overwritten.</li><li>The panel compares each record with what it should be, and says what to change.</li><li>Delivery over TLS to the servers that offer it, checked with DANE where they publish it.</li></ul></div><div><h2>Spam and viruses</h2><ul><li>Rspamd and ClamAV. What is marked as spam goes to the mailbox's Junk folder.</li><li>Rspamd learns from what people move in and out of Junk, from any mail program.</li><li>Junk and Trash emptied by themselves, only if you ask for it.</li></ul></div><div><h2>Webmail</h2><ul><li>Roundcube, on a name of its own, where people also change their password.</li><li>The settings for mail programs found by themselves where the program supports it.</li></ul></div><div><h2>The server</h2><ul><li>Package updates simulated before they run, and every update with a way back.</li><li>A check of the whole server, with what to do about each thing that is not right.</li><li>Firewall, bans, statistics, the mail queue and a periodic report by email.</li></ul></div></div></section>
 <section class="tinted"><div class="wide">
@@ -50,16 +56,21 @@
 <div><h2>What it needs</h2><table><caption class="hidden">What it needs</caption><thead><tr><th scope="col">What</th><th scope="col">Needed</th></tr></thead><tbody><tr><th scope="row">System</th><td>FreeBSD 15.1-RELEASE or later, amd64 or arm64, on ZFS, installed with <em>Distribution Sets</em></td></tr><tr><th scope="row">Java</th><td>OpenJDK 25, from FreeBSD's packages</td></tr><tr><th scope="row">Memory</th><td>4 GB</td></tr><tr><th scope="row">Disk</th><td>20 GB to begin with, plus the mail</td></tr><tr><th scope="row">Network</th><td>a public address. For your mail to be accepted by the others: its reverse DNS set, and outgoing port 25 open</td></tr><tr><th scope="row">Cloudflare</th><td>recommended, not required</td></tr><tr><th scope="row">Names</th><td>three: one for the mail, one for the webmail, one for the panel</td></tr><tr><th scope="row">Access</th><td>root, from a user of yours with an SSH key</td></tr></tbody></table></div>
 </div></section>
 </main>
+<section class="donations" id="donations" tabindex="-1"><div class="wide">
+<h2>Donations</h2>
+<p>I accept donations, through these links:</p>
+<ul><li><a class="button" href="https://buymeacoffee.com/pietrogdamico">Buy me a coffee</a></li>
+<li><a class="button" href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a class="button" href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul>
+</div></section>
 <footer><div class="wide">
 <div class="columns">
 <div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li><li><a href="/install/freebsd/">FreeBSD 15.2 from zero</a></li><li><a href="/install/web/">DaemoxCP Web, step by step</a></li><li><a href="/install/mail/">DaemoxCP Mail, step by step</a></li></ul></div>
 <div><h2>Code</h2><ul>
-<li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li>
-<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bugs and requests: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bugs and requests: Mail</a></li></ul></div>
-<div><h2>Support</h2><p>I accept donations, through these links:</p><ul>
-<li><a href="https://buymeacoffee.com/pietrogdamico">Buy me a coffee</a></li>
-<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
-<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+<li><a href="https://github.com/DaemoxCP">DaemoxCP</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li></ul></div>
+<div><h2>Help and news</h2><ul>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/issues">Bugs and requests: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/issues">Bugs and requests: Mail</a></li>
+<li><a href="https://github.com/DaemoxCP/DaemoxCP-web/releases">Versions: Web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail/releases">Versions: Mail</a></li></ul></div>
 </div>
 <p>Free software: GNU AGPL, version 3 only. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
 <p class="small">FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP is not affiliated with, sponsored or endorsed by The FreeBSD Foundation. Other names belong to their owners: <a href="https://github.com/DaemoxCP/DaemoxCP-web/blob/main/TRADEMARKS.md">the full list of trademarks</a>.</p>

@@ -2,10 +2,10 @@
 WEB, MAIL = "https://github.com/DaemoxCP/DaemoxCP-web", "https://github.com/DaemoxCP/DaemoxCP-mail"
 
 COMMON = dict(
-    skip="Vai al contenuto", menu="Principale", home="Home", web="DaemoxCP Web", mail="DaemoxCP Mail", install="Installazione",
-    other="English", other_title="This page in English", source="Codice sorgente su GitHub", releases="Scarica",
+    skip="Vai al contenuto", menu="Principale", home="Home", logo="Il logo di DaemoxCP: un server rosso con le corna", web="DaemoxCP Web", mail="DaemoxCP Mail", install="Installazione",
+    other="English", other_title="This page in English", support="Donazioni", version="Versione", to_dark="Passa al tema scuro", to_light="Passa al tema chiaro", footer_help="Aiuto e novità", changes="Le versioni", source="Codice sorgente su GitHub", releases="Scarica",
     screenshots="Com'è fatto", runs="Che cosa gira, e con quale utente", runs_what="Che cosa", runs_who="Gira come", needs="Che cosa serve",
-    needs_what="Che cosa", needs_how="Quanto serve", readme="Tutto quello che fa, su GitHub", how_install="Installalo, passo per passo", toc="In questa pagina", footer_code="Codice", footer_pages="Pagine", footer_support="Sostegno",
+    needs_what="Che cosa", needs_how="Quanto serve", readme="Tutto quello che fa, su GitHub", how_install="Installalo, passo per passo", toc="In questa pagina", footer_code="Codice", footer_pages="Pagine",
     donations="Accetto donazioni, da questi link:", coffee="Offrimi un caffè", licence="Software libero: GNU AGPL, solo versione 3",
     marks="FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP non è affiliato alla FreeBSD Foundation, né da essa sponsorizzato o approvato. Gli altri nomi appartengono ai loro titolari:",
     marks_link="l'elenco completo dei marchi", issues="Bug e richieste", missing_title="Pagina non trovata",
@@ -17,13 +17,21 @@ HOME = dict(
     description="Pannelli di controllo liberi per FreeBSD 15.1 o successivo. DaemoxCP Web gestisce un hosting con nginx, PHP in jail e MySQL; DaemoxCP Mail un server di posta completo.",
     h1="Pannelli di controllo per server FreeBSD",
     lead="DaemoxCP trasforma un server FreeBSD in un hosting web, o in un server di posta, e poi lo gestisce dal browser. Lavora coi pacchetti e gli strumenti di FreeBSD: niente Docker, niente strato Linux.",
-    servers="Due server, un pannello ciascuno",
-    servers_lead="I siti e la posta stanno su due server. Ognuno ha il suo pannello, fatto allo stesso modo.",
+    servers="Per i siti, per la posta, o per tutti e due",
+    servers_lead="Sono due pannelli indipendenti: installi solo quello che ti serve. Se ti servono tutti e due, si usano allo stesso modo.",
     web_services=[("nginx", "i siti, sulla 443"), ("php_fpm", "una jail per versione di PHP, un utente per sito"), ("mysql", "i database"),
                   ("kafka", "solo se ti serve, con Debezium"), ("pf, fail2ban", "il firewall e i ban")],
     mail_services=[("postfix", "la posta che parte e che arriva"), ("dovecot", "le caselle, le quote, i filtri"), ("rspamd, clamav", "spam e virus"),
                    ("roundcube", "la webmail"), ("pf, fail2ban", "il firewall e i ban")],
-    web_go="Guarda DaemoxCP Web", mail_go="Guarda DaemoxCP Mail",
+    web_go="Guarda DaemoxCP Web", mail_go="Guarda DaemoxCP Mail", install_go="Installa", start="Installa DaemoxCP",
+    quick="Come si installa",
+    quick_items=[
+        "<strong>Un FreeBSD pulito.</strong> Se non ce l'hai, la guida lo installa da zero, una schermata alla volta.",
+        "<strong>Il pannello.</strong> Pochi comandi da copiare. Si installa solo se la firma è quella del progetto.",
+        "<strong>Il menu.</strong> Chiede una cosa alla volta, controlla subito la risposta e dice sempre qual è il passo dopo.",
+        "<strong>Il browser.</strong> Entri con un codice preso dal server, registri una passkey, e da lì gestisci tutto.",
+    ],
+    quick_go="Apri le guide, passo per passo",
     how="Come lavorano",
     how_items=[
         ("I pacchetti di FreeBSD", "Ogni servizio arriva dai pacchetti di FreeBSD, è avviato da <code>rc.d</code> e tiene la configurazione in <code>/usr/local/etc</code>. Solo Debezium, che è facoltativo, non è fra quei pacchetti. Chi conosce FreeBSD non trova niente di strano sulla macchina."),
@@ -44,7 +52,7 @@ HOME = dict(
     faq="Domande",
     faq_items=[
         ("DaemoxCP gira su Linux?", "No. È costruito attorno al sistema base di FreeBSD, e gira solo su FreeBSD 15.1 o successivo."),
-        ("Posso tenere i siti e la posta sullo stesso server?", "No. Servono due server: ogni pannello si occupa di tutta la macchina su cui sta."),
+        ("Devo installarli tutti e due?", "No. Per i siti basta DaemoxCP Web, per la posta basta DaemoxCP Mail: nessuno dei due ha bisogno dell'altro. Se ti servono i siti e anche la posta li usi tutti e due, ognuno su una macchina sua, anche virtuale: ogni pannello si occupa di tutto il server su cui sta."),
         ("Quanto costa?", "Niente. DaemoxCP è software libero, con la GNU Affero General Public License, versione 3."),
         ("Mi serve Cloudflare?", "No. È la strada che consigliamo, e basta il piano gratuito, ma tutti e due i pannelli funzionano anche senza. Con Cloudflare il pannello scrive i record DNS, prende i certificati dei siti da Let's Encrypt e si fa vedere solo dai tuoi indirizzi. Senza, i record li scrivi tu dove tieni il DNS, e porti certificati tuoi per i siti, per il pannello e per la webmail. Quello del server di posta arriva da Let's Encrypt in tutti e due i casi."),
         ("Dov'è stato provato?", "Su macchine virtuali in <a href=\"https://mac.getutm.app\">UTM</a>, che è open source. L'autore lo usa su server di Hetzner, dietro Cloudflare. Non serve nessuna delle tre cose: va bene qualunque server o macchina virtuale con FreeBSD 15.1 o successivo su ZFS."),
@@ -54,6 +62,7 @@ HOME = dict(
 )
 
 WEB_PAGE = dict(
+    menu_alt="Il menu di DaemoxCP Web nel terminale, con le opzioni da 1 a 9",
     title="DaemoxCP Web: pannello di controllo hosting per FreeBSD",
     description="Un pannello hosting libero per FreeBSD: siti su nginx, una versione di PHP per ogni sito nella sua jail, MySQL, Let's Encrypt, file, copie e aggiornamenti reversibili.",
     h1="DaemoxCP Web, un pannello di controllo hosting per FreeBSD",
@@ -136,7 +145,7 @@ INSTALL = dict(
     ],
     before="Prima di cominciare",
     before_items=[
-        ("Un server per ogni pannello", "FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Va bene qualunque fornitore, o una macchina virtuale per provare."),
+        ("Un server pulito", "FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Va bene qualunque fornitore, o una macchina virtuale per provare. Uno basta: due servono solo a chi vuole tutti e due i pannelli."),
         ("Cloudflare: consigliato, non obbligatorio", "Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza."),
         ("Un dominio solo per i pannelli", "Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio."),
         ("Il firewall del tuo fornitore", "SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare o dai tuoi. La tabella da copiare è in ogni guida."),

@@ -16,6 +16,8 @@ LANGS = {"en": "", "it": "it/"}
 PAGES = {"home": "", "web": "web/", "mail": "mail/", "install": "install/",
          "install-freebsd": "install/freebsd/", "install-web": "install/web/", "install-mail": "install/mail/"}
 MENU = ["home", "web", "mail", "install"]
+REPOS = {"web": "https://github.com/DaemoxCP/DaemoxCP-web", "mail": "https://github.com/DaemoxCP/DaemoxCP-mail"}
+VERSIONS = HERE / "texts" / "versions.json"
 GUIDES = ["freebsd", "web", "mail"]
 TEXTS = {l: runpy.run_path(str(HERE / "texts" / (l + ".py"))) for l in LANGS}
 SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "php", "databases", "updates", "terminal-menu"],
@@ -41,9 +43,6 @@ def pictures(web, mail):
                 subprocess.run(["cwebp", "-quiet", "-near_lossless", "60", str(src), "-o", str(to)], check=True)
         for tone in ("light", "dark"):
             shutil.copyfile(root / "images" / f"daemoxcp-{panel}-logo-{tone}.svg", OUT / "images" / f"{panel}-logo-{tone}.svg")
-    # The picture shown when a page is shared: a PNG, because not every program that shows it reads WebP.
-    for panel, root in (("web", web), ("mail", mail)):
-        shutil.copyfile(root / "screenshots" / "en" / "home.png", OUT / "images" / f"{panel}-share.png")
 
 
 def size(name):
@@ -53,18 +52,21 @@ def size(name):
     return SIZES[name]
 
 
-def shot(panel, name, lang, alt, eager=False):
+def shot(panel, name, lang, alt):
     f = f"{panel}-{name}-{lang}.webp"
     if not (OUT / "images" / f).exists(): return ""
     w, h = size(f)
-    return f'<img src="/images/{f}" width="{w}" height="{h}" alt="{html.escape(alt)}"' + (' fetchpriority="high">' if eager else ' loading="lazy">')
+    return f'<img src="/images/{f}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy">'
 
 
-def home_shot(panel, lang, alt, eager=False):
+def themed(light, dark):
+    """Two pictures, one for each theme: the style shows the right one, and the browser loads only that one."""
+    return light.replace("<img ", '<img data-on="light" ', 1) + dark.replace("<img ", '<img data-on="dark" ', 1)
+
+
+def home_shot(panel, lang, alt):
     """The home page's picture, in the reader's own theme."""
-    dark = OUT / "images" / f"{panel}-home-dark-{lang}.webp"
-    img = shot(panel, "home", lang, alt, eager)
-    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="/images/{dark.name}">{img}</picture>' if dark.exists() else img
+    return themed(shot(panel, "home", lang, alt), shot(panel, "home-dark", lang, alt))
 
 
 def url(lang, page): return "/" + LANGS[lang] + PAGES[page]
@@ -86,8 +88,8 @@ def steps(rows): return "<ol class=\"steps\">" + "".join(f"<li><h3>{a}</h3><p>{b
 
 def logo(panel, cls="logo"):
     """The panel's logo, in the reader's own theme."""
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="/images/{panel}-logo-dark.svg">'
-            f'<img class="{cls}" src="/images/{panel}-logo-light.svg" width="360" height="96" alt="DaemoxCP {panel.capitalize()}"></picture>')
+    one = lambda tone: f'<img class="{cls}" src="/images/{panel}-logo-{tone}.svg" width="360" height="96" alt="DaemoxCP {panel.capitalize()}">'
+    return themed(one("light"), one("dark"))
 
 
 # ---- the guides: a small part of Markdown, only what they use ----
@@ -210,30 +212,37 @@ def home(lang, t, c):
     server = lambda panel, rows, go: f'''<article class="server">
 <h3><span class="host">{panel}1.example.net</span> <img class="logo" src="/images/{panel}-logo-dark.svg" width="360" height="96" alt="{c[panel]}"></h3>
 {services(rows)}
-<p><a class="go" href="{url(lang, panel)}">{go}</a></p>
+<p class="ends"><a class="go" href="{url(lang, panel)}">{go}</a> <a class="go" href="{url(lang, "install-" + panel)}">{p["install_go"]} {c[panel]}</a> <a class="version" href="{REPOS[panel]}/releases/latest">{c["version"]} {VERSION[panel]}</a></p>
 </article>'''
     look = "".join(f'<figure>{home_shot(panel, lang, t[panel.upper() + "_PAGE"]["alt"])}<figcaption>{c[panel]}</figcaption></figure>' for panel in ("web", "mail"))
     return f'''<section class="first"><div class="wide">
-<h1>{p["h1"]}</h1>
+<div class="hero"><div><h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
+<p class="actions"><a class="button" href="{url(lang, "install")}">{p["start"]}</a> <a href="#look">{c["screenshots"]}</a> <a href="https://github.com/DaemoxCP">{c["source"]}</a></p></div><img src="/images/daemoxcp-mark.svg" width="64" height="64" alt="{c["logo"]}"></div>
 <h2>{p["servers"]}</h2>
 <p>{p["servers_lead"]}</p>
 <div class="rack">{server("web", p["web_services"], p["web_go"])}{server("mail", p["mail_services"], p["mail_go"])}</div>
 </div></section>
-<section class="tinted"><div class="wide">
+<section class="tinted" id="look"><div class="wide">
 <h2>{c["screenshots"]}</h2>
 <div class="gallery">{look}</div>
 </div></section>
-<section><div class="wide">
+<section><div class="wide beside">
+<div><h2>{p["quick"]}</h2>
+<ol class="plain">{"".join(f"<li>{x}</li>" for x in p["quick_items"])}</ol>
+<p class="actions"><a class="button" href="{url(lang, "install")}">{p["quick_go"]}</a></p></div>
+<div class="screen">{shot("web", "terminal-menu", lang, t["WEB_PAGE"]["menu_alt"])}</div>
+</div></section>
+<section class="tinted"><div class="wide">
 <h2>{p["how"]}</h2>
 <div class="pairs">{pairs(p["how_items"])}</div>
 </div></section>
-<section class="tinted"><div class="wide">
+<section><div class="wide">
 <h2>{p["update"]}</h2>
 <p>{p["update_lead"]}</p>
 {steps(p["update_steps"])}
 </div></section>
-<section><div class="wide">
+<section class="tinted"><div class="wide">
 <h2>{p["faq"]}</h2>
 <div class="pairs">{pairs(p["faq_items"])}</div>
 </div></section>'''
@@ -248,8 +257,8 @@ def panel_page(lang, t, c, panel):
 {logo(panel, "logo big")}
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
-<p class="actions"><a class="button" href="{url(lang, "install-" + panel)}">{c["how_install"]}</a> <a href="{repo}/releases/latest">{c["releases"]}</a> <a href="{readme}">{c["readme"]}</a> <a href="{repo}">{c["source"]}</a></p>
-<div class="screen">{home_shot(panel, lang, p["alt"], True)}</div>
+<p class="actions"><a class="button" href="{url(lang, "install-" + panel)}">{c["how_install"]}</a> <a href="{repo}/releases/latest">{c["releases"]} {VERSION[panel]}</a> <a href="{readme}">{c["readme"]}</a> <a href="{repo}">{c["source"]}</a></p>
+<div class="screen">{home_shot(panel, lang, p["alt"])}</div>
 </div></section>
 <section><div class="wide groups">{groups}</div></section>
 <section class="tinted"><div class="wide">
@@ -300,14 +309,21 @@ def software(lang, t, panel):
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}
 
 
+def project():
+    """The project and its logo, for the search engines."""
+    return {"@context": "https://schema.org", "@type": "Organization", "name": "DaemoxCP", "url": SITE + "/", "logo": SITE + "/images/daemoxcp-icon.png",
+            "sameAs": ["https://github.com/DaemoxCP"], "founder": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}
+
+
 def page(lang, name, body, title, description, data=None, missing=False):
     t, other = TEXTS[lang], "it" if lang == "en" else "en"
     c = t["COMMON"]
-    nav = "".join(f'<li><a href="{url(lang, k)}"' + (' aria-current="page"' if k == name else ' aria-current="true"' if k == "install" and name.startswith("install-") else "") + f">{c[k]}</a></li>" for k in MENU)
+    nav = "".join(('<li class="long">' if k == "home" else "<li>") + f'<a href="{url(lang, k)}"' + (' aria-current="page"' if k == name else ' aria-current="true"' if k == "install" and name.startswith("install-") else "") + f">{label(c, k)}</a></li>" for k in MENU) + f'<li><a href="#donations">{c["support"]}</a></li>'
     pages = "".join(f'<li><a href="{url(lang, k)}">{c[k]}</a></li>' for k in MENU) + "".join(f'<li><a href="{url(lang, "install-" + g)}">{GUIDE[lang][g]["name"]}</a></li>' for g in GUIDES)
     links = "" if missing else f'<link rel="canonical" href="{SITE}{url(lang, name)}">\n' + "".join(
         f'<link rel="alternate" hreflang="{l}" href="{SITE}{url(l, name)}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", name)}">\n'
-    share = f"{SITE}/images/{'mail' if name in ('mail', 'install-mail') else 'web'}-share.png"
+    # The picture shown when a page is shared: a PNG, because not every program that shows it reads WebP or SVG.
+    share = f"{SITE}/images/{name.removeprefix('install-') if name.endswith(('web', 'mail')) else 'daemoxcp'}-share.png"
     to_other = url(other, name if not missing else "home")
     ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n' for d in (data or []))
     e = html.escape
@@ -326,33 +342,44 @@ def page(lang, name, body, title, description, data=None, missing=False):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{SITE}{url(lang, name)}">
 <meta property="og:image" content="{share}">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
 <link rel="stylesheet" href="/assets/site.css">
 {ld}</head>
 <body>
 <a class="skip" href="#content">{c["skip"]}</a>
 <header><div class="wide">
-<a class="name" href="{url(lang, 'home')}">Daemox<span>CP</span></a>
+<a class="name" href="{url(lang, 'home')}"><img src="/images/daemoxcp-mark.svg" width="64" height="64" alt=""><b>Daemox<span>CP</span></b></a>
 <nav aria-label="{c["menu"]}"><ul>{nav}</ul></nav>
+<a class="hub" href="https://github.com/DaemoxCP">GitHub</a>
+<button type="button" class="theme" data-dark="{c["to_dark"]}" data-light="{c["to_light"]}" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-on="light" d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/><g data-on="dark"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></g></svg></button>
 <a class="lang" href="{to_other}" hreflang="{other}" lang="{other}" title="{c["other_title"]}">{c["other"]}</a>
 </div></header>
 <main id="content" tabindex="-1">
 {body}
 </main>
+<section class="donations" id="donations" tabindex="-1"><div class="wide">
+<h2>{c["support"]}</h2>
+<p>{c["donations"]}</p>
+<ul><li><a class="button" href="https://buymeacoffee.com/pietrogdamico">{c["coffee"]}</a></li>
+<li><a class="button" href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
+<li><a class="button" href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul>
+</div></section>
 <footer><div class="wide">
 <div class="columns">
 <div><h2>{c["footer_pages"]}</h2><ul>{pages}</ul></div>
 <div><h2>{c["footer_code"]}</h2><ul>
-<li><a href="{t["WEB"]}">DaemoxCP-web</a></li><li><a href="{t["MAIL"]}">DaemoxCP-mail</a></li>
-<li><a href="{t["WEB"]}/issues">{c["issues"]}: Web</a></li><li><a href="{t["MAIL"]}/issues">{c["issues"]}: Mail</a></li></ul></div>
-<div><h2>{c["footer_support"]}</h2><p>{c["donations"]}</p><ul>
-<li><a href="https://buymeacoffee.com/pietrogdamico">{c["coffee"]}</a></li>
-<li><a href="https://www.paypal.com/paypalme/pietrogdamico28">PayPal</a></li>
-<li><a href="https://www.patreon.com/cw/pietrogdamico">Patreon</a></li></ul></div>
+<li><a href="https://github.com/DaemoxCP">DaemoxCP</a></li><li><a href="{t["WEB"]}">DaemoxCP-web</a></li><li><a href="{t["MAIL"]}">DaemoxCP-mail</a></li></ul></div>
+<div><h2>{c["footer_help"]}</h2><ul>
+<li><a href="{t["WEB"]}/issues">{c["issues"]}: Web</a></li><li><a href="{t["MAIL"]}/issues">{c["issues"]}: Mail</a></li>
+<li><a href="{t["WEB"]}/releases">{c["changes"]}: Web</a></li><li><a href="{t["MAIL"]}/releases">{c["changes"]}: Mail</a></li></ul></div>
 </div>
 <p>{c["licence"]}. <strong>Created by Pietro Giuseppe D'Amico.</strong></p>
 <p class="small">{c["marks"]} <a href="{t["WEB"]}/blob/main/TRADEMARKS.md">{c["marks_link"]}</a>.</p>
@@ -360,6 +387,11 @@ def page(lang, name, body, title, description, data=None, missing=False):
 </body>
 </html>
 '''
+
+
+def label(c, k):
+    """A menu's name: on a phone "Web" and "Mail" are enough, next to the project's own name."""
+    return c[k].replace("DaemoxCP ", '<span class="long">DaemoxCP </span>')
 
 
 def crumbs(lang, name):
@@ -370,6 +402,7 @@ def crumbs(lang, name):
             "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": a, "item": SITE + url(lang, k)} for n, (a, k) in enumerate(at)]}
 
 
+VERSION = json.loads(VERSIONS.read_text()) if VERSIONS.exists() else {}
 GUIDE = {l: {g: read_guide(g, l) for g in GUIDES} for l in LANGS}
 
 
@@ -386,10 +419,14 @@ def main():
         for x, y in zip(a, b): assert x == y, ("the two languages differ in the guide " + g, x, y)
         assert len(a) == len(b), ("the two languages differ in length", g)
     (OUT / "images").mkdir(parents=True, exist_ok=True)
-    if len(sys.argv) == 3: pictures(pathlib.Path(sys.argv[1]).expanduser(), pathlib.Path(sys.argv[2]).expanduser())
+    if len(sys.argv) == 3:
+        docs = [pathlib.Path(a).expanduser() for a in sys.argv[1:]]
+        pictures(*docs)
+        VERSION.update({p: re.search(r"<artifactId>daemoxcp-\w+</artifactId>.*?<version>([\d.]+)</version>", (d.parent / "pom.xml").read_text(), re.S)[1] for p, d in zip(REPOS, docs)})
+        VERSIONS.write_text(json.dumps(VERSION) + "\n")
     for lang, t in TEXTS.items():
         c = t["COMMON"]
-        made = {"home": (home(lang, t, c), t["HOME"], [software(lang, t, "web"), software(lang, t, "mail")]),
+        made = {"home": (home(lang, t, c), t["HOME"], [project(), software(lang, t, "web"), software(lang, t, "mail")]),
                 "web": (panel_page(lang, t, c, "web"), t["WEB_PAGE"], [software(lang, t, "web")]),
                 "mail": (panel_page(lang, t, c, "mail"), t["MAIL_PAGE"], [software(lang, t, "mail")]),
                 "install": (install(lang, t, c), t["INSTALL"], None)}

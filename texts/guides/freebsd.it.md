@@ -18,7 +18,7 @@ Le schermate qui sotto vengono da un'installazione vera di FreeBSD 15.2, fatta s
 | Disco | 20 GB per cominciare, più i tuoi siti o la tua posta |
 | Il tuo computer | Mac, Linux o Windows, col programma `ssh`, che c'è già su tutti e tre |
 
-Un server per ogni pannello: DaemoxCP Web e DaemoxCP Mail non stanno sulla stessa macchina.
+Ti basta un server per il pannello che vuoi. Solo se li vuoi tutti e due te ne servono due, anche virtuali: DaemoxCP Web e DaemoxCP Mail non stanno sulla stessa macchina.
 
 !note Hetzner, UTM e Cloudflare compaiono in queste pagine perché DaemoxCP viene provato su macchine virtuali in [UTM](https://mac.getutm.app), che è open source, e il suo autore lo usa su server di Hetzner dietro Cloudflare. **Non te ne serve nessuno**: va bene qualunque fornitore, qualunque macchina virtuale e qualunque gestore del DNS.
 
