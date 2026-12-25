@@ -65,8 +65,15 @@ Queste sono le regole **in ingresso**. Quelle in uscita lasciale come sono.
 | Il pannello, senza Cloudflare | 2096 | **solo il tuo indirizzo**, `198.51.100.7` |
 | La webmail, senza Cloudflare | 8443 | tutti, IPv4 e IPv6 |
 | Solo se accendi POP3 | 110, 995 | tutti, IPv4 e IPv6 |
+| Il ping, consigliato | nessuna: il protocollo è ICMP | tutti, IPv4 e IPv6 |
 
 Per pannello e webmail metti solo le righe della tua strada.
+
+Su Hetzner Cloud si fa così:
+
+1. Nel menu a sinistra apri **Firewalls** e premi **Create Firewall**.
+2. Sotto **Inbound** scrivi una regola per ogni riga della tabella; **Add rule** ne aggiunge un'altra. «Tutti» lì si scrive **Any IPv4** e **Any IPv6**.
+3. In **Resources**, con **Apply to**, scegli il tuo server. Quando accanto al nome del firewall c'è **Fully applied**, le regole sono accese.
 
 ### Se il fornitore non ha un firewall {#no-firewall}
 

@@ -65,8 +65,15 @@ These are the **inbound** rules. Leave the outbound ones as they are.
 | The panel, with Cloudflare | 2096 | **only Cloudflare's addresses**: [IPv4](https://www.cloudflare.com/ips-v4), [IPv6](https://www.cloudflare.com/ips-v6) |
 | The panel, without Cloudflare | 2096 | **only your address**, `198.51.100.7` |
 | Only if you turn on *Port 80* | 80 | everyone, IPv4 and IPv6 |
+| Ping, recommended | none: the protocol is ICMP | everyone, IPv4 and IPv6 |
 
 Of the panel's two lines put only one, that of your way.
+
+On Hetzner Cloud it goes like this:
+
+1. In the menu on the left open **Firewalls** and press **Create Firewall**.
+2. Under **Inbound** write one rule for each line of the table; **Add rule** adds another. "Everyone" is written there as **Any IPv4** and **Any IPv6**.
+3. In **Resources**, with **Apply to**, choose your server. When **Fully applied** shows next to the firewall's name, the rules are on.
 
 ### If the provider has no firewall {#no-firewall}
 

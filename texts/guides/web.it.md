@@ -65,8 +65,15 @@ Queste sono le regole **in ingresso**. Quelle in uscita lasciale come sono.
 | Il pannello, con Cloudflare | 2096 | **solo gli indirizzi di Cloudflare**: [IPv4](https://www.cloudflare.com/ips-v4), [IPv6](https://www.cloudflare.com/ips-v6) |
 | Il pannello, senza Cloudflare | 2096 | **solo il tuo indirizzo**, `198.51.100.7` |
 | Solo se accendi *Porta 80* | 80 | tutti, IPv4 e IPv6 |
+| Il ping, consigliato | nessuna: il protocollo è ICMP | tutti, IPv4 e IPv6 |
 
 Delle due righe del pannello mettine una sola, quella della tua strada.
+
+Su Hetzner Cloud si fa così:
+
+1. Nel menu a sinistra apri **Firewalls** e premi **Create Firewall**.
+2. Sotto **Inbound** scrivi una regola per ogni riga della tabella; **Add rule** ne aggiunge un'altra. «Tutti» lì si scrive **Any IPv4** e **Any IPv6**.
+3. In **Resources**, con **Apply to**, scegli il tuo server. Quando accanto al nome del firewall c'è **Fully applied**, le regole sono accese.
 
 ### Se il fornitore non ha un firewall {#no-firewall}
 
