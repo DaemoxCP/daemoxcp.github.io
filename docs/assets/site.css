@@ -121,7 +121,9 @@ pre { background: var(--server); color: var(--server-ink); padding: 1.1rem 1.25r
 .text li::marker { color: var(--red); font-weight: 700; }
 .text li > ul { margin-top: .5rem; }
 .text :not(pre) > code { background: var(--tint); border-radius: 4px; padding: .1em .35em; overflow-wrap: anywhere; }
-.command { margin: .5rem 0 1.1rem; }
+/* The whole command is on screen, also a long one: copied, it is still one line. */
+.command { margin: .5rem 0 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.text .screen { margin: .75rem 0 1.4rem; }
 .command code { -webkit-user-select: all; user-select: all; }
 .note, .warn { padding: .9rem 1.1rem; border-radius: 6px; background: var(--tint); border-left: 5px solid var(--link); max-width: 70ch; }
 .warn { border-left-color: var(--red); }
