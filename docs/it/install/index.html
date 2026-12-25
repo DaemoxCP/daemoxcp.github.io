@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Come installare DaemoxCP su FreeBSD</title>
-<meta name="description" content="Tre guide passo per passo: l&#x27;installazione pulita di FreeBSD 15.2, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
+<meta name="description" content="Tre guide passo per passo: FreeBSD 15.2 sul tuo server, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
 
 <link rel="canonical" href="https://daemoxcp.github.io/it/install/">
 <link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/install/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="DaemoxCP">
 <meta property="og:locale" content="it_IT">
 <meta property="og:title" content="Come installare DaemoxCP su FreeBSD">
-<meta property="og:description" content="Tre guide passo per passo: l&#x27;installazione pulita di FreeBSD 15.2, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
+<meta property="og:description" content="Tre guide passo per passo: FreeBSD 15.2 sul tuo server, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.">
 <meta property="og:url" content="https://daemoxcp.github.io/it/install/">
 <meta property="og:image" content="https://daemoxcp.github.io/images/daemoxcp-share.png">
 <meta property="og:image:width" content="1280">
@@ -42,16 +42,16 @@
 <h1>Installare DaemoxCP</h1>
 <p class="lead">Da una macchina vuota a un pannello che torna da solo dopo ogni riavvio. In ogni guida ci sono tutti i comandi da copiare, tutte le domande che ti vengono fatte e la risposta da dare.</p>
 <h2>Le guide</h2>
-<ul class="cards"><li><h3><a href="/it/install/freebsd/">Prima: FreeBSD 15.2 da zero</a></h3><p>Quale file scaricare, ogni schermata dell'installatore, e il primo accesso con la tua chiave. Se hai già un server pulito, saltala.</p></li><li><h3><a href="/it/install/web/">Poi, per i siti: DaemoxCP Web</a></h3><p>nginx, PHP in jail, MySQL e il pannello, fino al primo sito.</p></li><li><h3><a href="/it/install/mail/">Oppure, per la posta: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail e il pannello, fino al primo messaggio spedito e ricevuto.</p></li></ul>
+<ul class="cards"><li><h3><a href="/it/install/freebsd/">Prima: FreeBSD 15.2 sul tuo server</a></h3><p>Solo se sul tuo server non c'è ancora. Come si fa partire l'installatore dipende dal tuo fornitore; le schermate, e le risposte da dare, sono le stesse ovunque. Se il server ha già FreeBSD e nient'altro sopra, passa alla guida dopo.</p></li><li><h3><a href="/it/install/web/">Poi, per i siti: DaemoxCP Web</a></h3><p>nginx, PHP in jail, MySQL e il pannello, fino al primo sito.</p></li><li><h3><a href="/it/install/mail/">Oppure, per la posta: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail e il pannello, fino al primo messaggio spedito e ricevuto.</p></li></ul>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Prima di cominciare</h2>
-<div class="pairs"><div><h3>Un server pulito</h3><p>FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Va bene qualunque fornitore, o una macchina virtuale per provare. Uno basta: due servono solo a chi vuole tutti e due i pannelli.</p></div><div><h3>Cloudflare: consigliato, non obbligatorio</h3><p>Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall del tuo fornitore</h3><p>SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare o dai tuoi. La tabella da copiare è in ogni guida.</p></div></div>
+<div class="pairs"><div><h3>Un server pulito</h3><p>Lo prendi dal fornitore che vuoi, oppure usi una macchina virtuale per provare. Deve avere FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato. Uno basta: due servono solo a chi vuole tutti e due i pannelli.</p></div><div><h3>Cloudflare: consigliato, non obbligatorio</h3><p>Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall</h3><p>Alcuni fornitori ne hanno uno loro, che ferma le richieste prima che arrivino al server: se c'è, usalo, con la tabella che trovi in ogni guida. Se non c'è, ci pensa pf, il firewall di FreeBSD, che il pannello tiene in ordine da solo.</p></div></div>
 </div></section>
 <section><div class="wide">
 <h2>Chi arriva al pannello, con la strada che consigliamo</h2>
-<table><caption class="hidden">Chi arriva al pannello, con la strada che consigliamo</caption><thead><tr><th scope="col">Chi</th><th scope="col">Che cosa succede</th></tr></thead><tbody><tr><th scope="row">Tu, da uno dei tuoi indirizzi</th><td>Cloudflare, poi il firewall del fornitore, poi il pannello</td></tr><tr><th scope="row">Chiunque altro, col nome del pannello</th><td>fermato da Cloudflare: non vede nemmeno la pagina di accesso</td></tr><tr><th scope="row">Chiunque, con l'indirizzo del server</th><td>fermato dal firewall del fornitore: nessuna risposta</td></tr></tbody></table>
-<p class="under">Senza Cloudflare fa tutto il firewall del fornitore: la porta del pannello si apre solo ai tuoi indirizzi, e gli altri non ricevono nessuna risposta.</p>
+<table><caption class="hidden">Chi arriva al pannello, con la strada che consigliamo</caption><thead><tr><th scope="col">Chi</th><th scope="col">Che cosa succede</th></tr></thead><tbody><tr><th scope="row">Tu, da uno dei tuoi indirizzi</th><td>Cloudflare, poi il firewall, poi il pannello</td></tr><tr><th scope="row">Chiunque altro, col nome del pannello</th><td>fermato da Cloudflare: non vede nemmeno la pagina di accesso</td></tr><tr><th scope="row">Chiunque, con l'indirizzo del server</th><td>fermato dal firewall, quello del fornitore se ce l'ha o quello del server: nessuna risposta</td></tr></tbody></table>
+<p class="under">Senza Cloudflare ci vuole il firewall del fornitore: la porta del pannello si apre solo ai tuoi indirizzi, e gli altri non ricevono nessuna risposta. Se non hai né l'uno né l'altro, la pagina di accesso la vedono tutti, ma senza la tua passkey o un codice non entra nessuno.</p>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Che cosa succede, in breve</h2>
@@ -73,7 +73,7 @@
 </div></section>
 <footer><div class="wide">
 <div class="columns">
-<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li><li><a href="/it/install/freebsd/">FreeBSD 15.2 da zero</a></li><li><a href="/it/install/web/">DaemoxCP Web, passo per passo</a></li><li><a href="/it/install/mail/">DaemoxCP Mail, passo per passo</a></li></ul></div>
+<div><h2>Pagine</h2><ul><li><a href="/it/">Home</a></li><li><a href="/it/web/">DaemoxCP Web</a></li><li><a href="/it/mail/">DaemoxCP Mail</a></li><li><a href="/it/install/">Installazione</a></li><li><a href="/it/install/freebsd/">FreeBSD 15.2 sul tuo server</a></li><li><a href="/it/install/web/">DaemoxCP Web, passo per passo</a></li><li><a href="/it/install/mail/">DaemoxCP Mail, passo per passo</a></li></ul></div>
 <div><h2>Codice</h2><ul>
 <li><a href="https://github.com/DaemoxCP">DaemoxCP</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li></ul></div>
 <div><h2>Aiuto e novità</h2><ul>

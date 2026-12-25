@@ -10,7 +10,7 @@ Take the steps in this order: each rests on those before it. On the server it ta
 
 ## What you need {#needs}
 
-- **A server** with FreeBSD 15.1 or later on ZFS, clean. If you do not have one: [FreeBSD 15.2 from zero](page:install-freebsd).
+- **A server**, from the provider you like. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed: if FreeBSD is not on it yet, here is [how to install it](page:install-freebsd).
 - **A domain name** for the panel. Signing in with a passkey needs a name, not an address.
 - **Your user on the server**, with its SSH key, and root's password for `su -`.
 
@@ -43,9 +43,20 @@ Keep for the panel a domain, or at least a name, that is not a site's.
 
 If you do not have the certificate yet you can go on: the panel makes one by itself. But the browser warns, and until you put a trusted one passkeys do not work: you sign in with a code taken from the server.
 
-## 3. The provider's firewall {#firewall}
+## 3. The firewall {#firewall}
 
-If your provider has a firewall, these are the **inbound** rules. Leave the outbound ones as they are.
+There are two places where whoever must not come in can be stopped, and they are not the same thing:
+
+| Firewall | Where it stops the requests | Who has it |
+|---|---|---|
+| The provider's | **before** they reach the server | it depends: Hetzner Cloud has one (*Firewalls*), other providers do not |
+| The server's own, pf | **on** the server: the request arrives, and is dropped there | everyone: it is inside FreeBSD. The panel turns it on, and keeps its rules in order by itself |
+
+If the provider has one, use both. If it does not, the panel works all the same.
+
+### If the provider has a firewall {#provider-firewall}
+
+These are the **inbound** rules. Leave the outbound ones as they are.
 
 | What | TCP port | From where |
 |---|---|---|
@@ -55,7 +66,15 @@ If your provider has a firewall, these are the **inbound** rules. Leave the outb
 | The panel, without Cloudflare | 2096 | **only your address**, `198.51.100.7` |
 | Only if you turn on *Port 80* | 80 | everyone, IPv4 and IPv6 |
 
-Of the panel's two lines put only one, that of your way. On the server the panel then turns on FreeBSD's own firewall too, pf.
+Of the panel's two lines put only one, that of your way.
+
+### If the provider has no firewall {#no-firewall}
+
+You do not have to write any rule: go on, pf takes care of it. But know this:
+
+- **The panel, with Cloudflare.** pf lets only Cloudflare's addresses in on 2096: whoever tries with the server's address gets no answer.
+- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody, put the panel's name behind Cloudflare: the free plan is enough.
+- **SSH.** Everyone sees port 22: that is why you must get in [only with the key](page:install-freebsd#ssh), with passwords turned off.
 
 ## 4. FreeBSD up to date, and Java {#java}
 
@@ -165,7 +184,7 @@ Sign in to the panel again. From now on it comes back by itself after every rest
 2. Copy the rule and paste it at Cloudflare, where the page says.
 3. Press **Check from outside**: it says what someone who is not in the list finds.
 
-**Without Cloudflare** you have already done it in step 3, with your provider's firewall.
+**Without Cloudflare** you have already done it in step 3, with your provider's firewall. If the provider has none, everyone sees the sign-in page, but only whoever has the passkey or a code gets in.
 
 !warn If your home address changes, you will be left out too. You update it in Cloudflare's list, or in your provider's firewall: you reach their pages from anywhere.
 

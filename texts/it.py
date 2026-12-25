@@ -26,7 +26,7 @@ HOME = dict(
     web_go="Guarda DaemoxCP Web", mail_go="Guarda DaemoxCP Mail", install_go="Installa", start="Installa DaemoxCP",
     quick="Come si installa",
     quick_items=[
-        "<strong>Un FreeBSD pulito.</strong> Se non ce l'hai, la guida lo installa da zero, una schermata alla volta.",
+        "<strong>Un server.</strong> Lo prendi dal fornitore che vuoi, con FreeBSD 15.1 o successivo e nient'altro installato. Se FreeBSD non c'è ancora, una guida spiega come metterlo.",
         "<strong>Il pannello.</strong> Pochi comandi da copiare. Si installa solo se la firma è quella del progetto.",
         "<strong>Il menu.</strong> Chiede una cosa alla volta, controlla subito la risposta e dice sempre qual è il passo dopo.",
         "<strong>Il browser.</strong> Entri con un codice preso dal server, registri una passkey, e da lì gestisci tutto.",
@@ -134,27 +134,27 @@ MAIL_PAGE = dict(
 
 INSTALL = dict(
     title="Come installare DaemoxCP su FreeBSD",
-    description="Tre guide passo per passo: l'installazione pulita di FreeBSD 15.2, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.",
+    description="Tre guide passo per passo: FreeBSD 15.2 sul tuo server, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.",
     h1="Installare DaemoxCP",
     lead="Da una macchina vuota a un pannello che torna da solo dopo ogni riavvio. In ogni guida ci sono tutti i comandi da copiare, tutte le domande che ti vengono fatte e la risposta da dare.",
     guides="Le guide",
     guide_items=[
-        ("install-freebsd", "Prima: FreeBSD 15.2 da zero", "Quale file scaricare, ogni schermata dell'installatore, e il primo accesso con la tua chiave. Se hai già un server pulito, saltala."),
+        ("install-freebsd", "Prima: FreeBSD 15.2 sul tuo server", "Solo se sul tuo server non c'è ancora. Come si fa partire l'installatore dipende dal tuo fornitore; le schermate, e le risposte da dare, sono le stesse ovunque. Se il server ha già FreeBSD e nient'altro sopra, passa alla guida dopo."),
         ("install-web", "Poi, per i siti: DaemoxCP Web", "nginx, PHP in jail, MySQL e il pannello, fino al primo sito."),
         ("install-mail", "Oppure, per la posta: DaemoxCP Mail", "Postfix, Dovecot, antispam, webmail e il pannello, fino al primo messaggio spedito e ricevuto."),
     ],
     before="Prima di cominciare",
     before_items=[
-        ("Un server pulito", "FreeBSD 15.1 o successivo, su ZFS, senza nient'altro sopra. Va bene qualunque fornitore, o una macchina virtuale per provare. Uno basta: due servono solo a chi vuole tutti e due i pannelli."),
+        ("Un server pulito", "Lo prendi dal fornitore che vuoi, oppure usi una macchina virtuale per provare. Deve avere FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato. Uno basta: due servono solo a chi vuole tutti e due i pannelli."),
         ("Cloudflare: consigliato, non obbligatorio", "Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza."),
         ("Un dominio solo per i pannelli", "Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio."),
-        ("Il firewall del tuo fornitore", "SSH solo dal tuo indirizzo, la porta del pannello solo dagli indirizzi di Cloudflare o dai tuoi. La tabella da copiare è in ogni guida."),
+        ("Il firewall", "Alcuni fornitori ne hanno uno loro, che ferma le richieste prima che arrivino al server: se c'è, usalo, con la tabella che trovi in ogni guida. Se non c'è, ci pensa pf, il firewall di FreeBSD, che il pannello tiene in ordine da solo."),
     ],
     way="Chi arriva al pannello, con la strada che consigliamo",
-    way_rows=[("Tu, da uno dei tuoi indirizzi", "Cloudflare, poi il firewall del fornitore, poi il pannello"), ("Chiunque altro, col nome del pannello", "fermato da Cloudflare: non vede nemmeno la pagina di accesso"),
-              ("Chiunque, con l'indirizzo del server", "fermato dal firewall del fornitore: nessuna risposta")],
+    way_rows=[("Tu, da uno dei tuoi indirizzi", "Cloudflare, poi il firewall, poi il pannello"), ("Chiunque altro, col nome del pannello", "fermato da Cloudflare: non vede nemmeno la pagina di accesso"),
+              ("Chiunque, con l'indirizzo del server", "fermato dal firewall, quello del fornitore se ce l'ha o quello del server: nessuna risposta")],
     way_who="Chi", way_what="Che cosa succede",
-    way_note="Senza Cloudflare fa tutto il firewall del fornitore: la porta del pannello si apre solo ai tuoi indirizzi, e gli altri non ricevono nessuna risposta.",
+    way_note="Senza Cloudflare ci vuole il firewall del fornitore: la porta del pannello si apre solo ai tuoi indirizzi, e gli altri non ricevono nessuna risposta. Se non hai né l'uno né l'altro, la pagina di accesso la vedono tutti, ma senza la tua passkey o un codice non entra nessuno.",
     steps="Che cosa succede, in breve",
     steps_items=[
         ("Java e il pannello", "Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta."),

@@ -1,12 +1,12 @@
-title: Installare FreeBSD 15.2 da zero, passo per passo
-description: Installazione pulita di FreeBSD 15.2 per un server web o di posta: quale file scaricare, ogni schermata dell'installatore con la risposta da dare, e il primo accesso con la chiave SSH.
-name: FreeBSD 15.2 da zero
+title: Installare FreeBSD 15.2 sul tuo server, passo per passo
+description: Come mettere FreeBSD 15.2 su un server web o di posta: quale file scaricare, ogni schermata dell'installatore con la risposta da dare, e il primo accesso con la chiave SSH.
+name: FreeBSD 15.2 sul tuo server
 
-# Installare FreeBSD 15.2 da zero
+# Installare FreeBSD 15.2 sul tuo server
 
-> Da una macchina vuota a un FreeBSD pulito, pronto per DaemoxCP: ogni schermata dell'installatore, con la risposta da dare.
+> Il server lo prendi dal fornitore che vuoi. Alcuni danno FreeBSD già pronto; se il tuo non lo fa, qui c'è come installarlo: ogni schermata, con la risposta da dare.
 
-Le schermate qui sotto vengono da un'installazione vera di FreeBSD 15.2, fatta su una macchina virtuale in UTM per scrivere questa guida. Hai già un server con FreeBSD 15.1 o successivo, su ZFS, con niente sopra? Allora questa pagina non ti serve: vai alla guida di [DaemoxCP Web](page:install-web) o di [DaemoxCP Mail](page:install-mail).
+Le schermate qui sotto vengono da un'installazione vera di FreeBSD 15.2, fatta su una macchina virtuale in UTM per scrivere questa guida. Il tuo server ha già FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato? Allora questa pagina non ti serve: vai alla guida di [DaemoxCP Web](page:install-web) o di [DaemoxCP Mail](page:install-mail).
 
 ## Che cosa serve {#needs}
 
@@ -23,6 +23,8 @@ Ti basta un server per il pannello che vuoi. Solo se li vuoi tutti e due te ne s
 !note Hetzner, UTM e Cloudflare compaiono in queste pagine perché DaemoxCP viene provato su macchine virtuali in [UTM](https://mac.getutm.app), che è open source, e il suo autore lo usa su server di Hetzner dietro Cloudflare. **Non te ne serve nessuno**: va bene qualunque fornitore, qualunque macchina virtuale e qualunque gestore del DNS.
 
 ## 1. Prendi l'installatore {#get}
+
+Se il tuo fornitore ha già FreeBSD fra i sistemi da scegliere, o ha i file ISO nel suo elenco, non scarichi niente: vai al [passo 2](#start).
 
 | Il processore | Il file | Da dove |
 |---|---|---|
@@ -46,9 +48,29 @@ certutil -hashfile FreeBSD-15.2-RELEASE-amd64-disc1.iso SHA256
 
 ## 2. Fai partire la macchina dall'installatore {#start}
 
-Scegli il caso tuo: basta uno dei tre.
+**Questo è il passo che cambia da un fornitore all'altro**: ognuno ha le sue pagine e i suoi nomi. Dal passo 3 in poi, invece, le schermate sono uguali dappertutto. Leggi solo il caso tuo.
 
-### Una macchina virtuale con UTM, sul Mac {#utm}
+### Dal tuo fornitore {#other}
+
+Guarda che cosa ti dà, nelle sue pagine o nella sua guida:
+
+- **Ha FreeBSD fra i sistemi da scegliere.** Crea il server con la 15.1 o una successiva. Poi entra e controlla con `freebsd-version`, che dice la versione, e con `zpool list`, che con ZFS mostra il disco. Se tutti e due vanno bene, hai finito: passa alla guida del tuo pannello. Se `zpool list` risponde `no pools available`, il server non è su ZFS: va installato da capo, con uno dei modi qui sotto.
+- **Fa montare un file ISO.** Scegli quello del passo 1 dal suo elenco, oppure caricalo, poi riavvia il server e apri la sua console: il passo 3 comincia lì.
+- **Nessuna delle due.** Chiedi al supporto come si installa FreeBSD da loro. Se non si può, serve un altro fornitore.
+
+### Un esempio: Hetzner Cloud {#hetzner}
+
+1. Crea un server con un sistema qualsiasi: verrà cancellato. Segnati se il tipo che scegli è **x86** (amd64) o **Arm64**.
+2. Nel menu del server apri **ISO Images** e monta il FreeBSD 15 più nuovo dell'elenco, per lo stesso tipo di processore. Se la 15.2 non c'è, la 15.1 va bene: alla 15.2 passi dopo, dalla pagina *Aggiornamenti* del pannello.
+3. Riavvia il server e apri la sua console, dal pulsante in alto a destra nella pagina del server.
+
+Se nell'elenco non c'è nessun FreeBSD 15, chiedi al loro supporto di aggiungerlo, col collegamento al file del passo 1.
+
+### Un computer tuo {#own}
+
+Scrivi `memstick.img` su una chiavetta e fai partire il computer da lì.
+
+### Per provare: una macchina virtuale con UTM, sul Mac {#utm}
 
 1. Apri UTM e crea una nuova macchina virtuale, col pulsante **+**.
 2. Scegli **Virtualizza**, poi **Altro** come sistema operativo.
@@ -59,18 +81,6 @@ Scegli il caso tuo: basta uno dei tre.
 7. Avvia la macchina.
 
 Con la rete condivisa, quella che UTM propone, la macchina è raggiungibile solo dal tuo Mac: giusto per provare, non per un server vero.
-
-### Hetzner Cloud {#hetzner}
-
-1. Crea un server con un sistema qualsiasi: verrà cancellato. Segnati se il tipo che scegli è **x86** (amd64) o **Arm64**.
-2. Nel menu del server apri **ISO Images** e monta il FreeBSD 15 più nuovo dell'elenco, per lo stesso tipo di processore. Se la 15.2 non c'è, la 15.1 va bene: alla 15.2 passi dopo, dalla pagina *Aggiornamenti* del pannello.
-3. Riavvia il server e apri la sua console, dal pulsante in alto a destra nella pagina del server.
-
-Se nell'elenco non c'è nessun FreeBSD 15, chiedi al loro supporto di aggiungerlo, col collegamento al file del passo 1.
-
-### Un altro fornitore, o un computer tuo {#other}
-
-Collega il file ISO alla macchina dal pannello del fornitore, oppure scrivi `memstick.img` su una chiavetta, e fai partire la macchina da lì.
 
 ## 3. L'installatore, schermata per schermata {#installer}
 

@@ -144,7 +144,7 @@ def inline(s, lang):
     s = html.escape(re.sub(r"`([^`]+)`", keep, s), quote=False)
     def link(m):
         to = m[2]
-        if to.startswith("page:"): to = url(lang, to[5:])
+        if to.startswith("page:"): page, mark, part = to[5:].partition("#"); to = url(lang, page) + mark + part
         return f'<a href="{html.escape(to)}">{m[1]}</a>'
     s = re.sub(r"\[([^]]+)\]\(([^)]+)\)", link, s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)

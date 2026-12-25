@@ -26,7 +26,7 @@ HOME = dict(
     web_go="Look at DaemoxCP Web", mail_go="Look at DaemoxCP Mail", install_go="Install", start="Install DaemoxCP",
     quick="How it is installed",
     quick_items=[
-        "<strong>A clean FreeBSD.</strong> If you do not have one, the guide installs it from zero, one screen at a time.",
+        "<strong>A server.</strong> From the provider you like, with FreeBSD 15.1 or later and nothing else installed on it. If FreeBSD is not on it yet, a guide shows how to install it.",
         "<strong>The panel.</strong> A few commands to copy. It installs only if the signature is the project's.",
         "<strong>The menu.</strong> It asks one thing at a time, checks the answer at once and always says the next step.",
         "<strong>The browser.</strong> You sign in with a code taken from the server, register a passkey, and run everything from there.",
@@ -134,27 +134,27 @@ MAIL_PAGE = dict(
 
 INSTALL = dict(
     title="How to install DaemoxCP on FreeBSD",
-    description="Three step-by-step guides: a clean installation of FreeBSD 15.2, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.",
+    description="Three step-by-step guides: FreeBSD 15.2 on your server, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.",
     h1="Installing DaemoxCP",
     lead="From an empty machine to a panel that comes back by itself after every restart. Each guide has every command to copy, every question you will be asked and the answer to give.",
     guides="The guides",
     guide_items=[
-        ("install-freebsd", "First: FreeBSD 15.2 from zero", "Which file to download, every screen of the installer, and the first sign-in with your key. If you already have a clean server, skip it."),
+        ("install-freebsd", "First: FreeBSD 15.2 on your server", "Only if your server does not have it yet. How the installer is started depends on your provider; the screens, and the answers to give, are the same everywhere. If the server already has FreeBSD and nothing else on it, go on to the next guide."),
         ("install-web", "Then, for the sites: DaemoxCP Web", "nginx, PHP in jails, MySQL and the panel, up to the first site."),
         ("install-mail", "Or, for the mail: DaemoxCP Mail", "Postfix, Dovecot, antispam, webmail and the panel, up to the first message sent and received."),
     ],
     before="Before you start",
     before_items=[
-        ("A clean server", "FreeBSD 15.1 or later, on ZFS, with nothing else on it. Any provider will do, or a virtual machine to try it. One is enough: two are only for those who want both panels."),
+        ("A clean server", "You rent it from the provider you like, or use a virtual machine to try. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed. One is enough: two are only for those who want both panels."),
         ("Cloudflare: recommended, not required", "It saves work: DNS records, certificates, and a panel only you can see. Each guide shows the way with it and the way without."),
         ("A domain only for the panels", "Not compulsory, but safer: one rule closes it to everyone but you, and no site can be closed, nor a panel left open, by mistake."),
-        ("Your provider's firewall", "SSH only from your address, the panel's port only from Cloudflare's addresses or from yours. The table to copy is in each guide."),
+        ("The firewall", "Some providers have one of their own, which stops requests before they reach the server: if there is one, use it, with the table in each guide. If there is none, pf takes care of it: FreeBSD's own firewall, which the panel keeps in order by itself."),
     ],
     way="Who reaches the panel, the way we recommend",
-    way_rows=[("You, from one of your addresses", "Cloudflare, then your provider's firewall, then the panel"), ("Anyone else, by the panel's name", "stopped at Cloudflare: not even the sign-in page"),
-              ("Anyone, by the server's address", "stopped at your provider's firewall: no answer")],
+    way_rows=[("You, from one of your addresses", "Cloudflare, then the firewall, then the panel"), ("Anyone else, by the panel's name", "stopped at Cloudflare: not even the sign-in page"),
+              ("Anyone, by the server's address", "stopped at the firewall, your provider's if it has one or the server's: no answer")],
     way_who="Who", way_what="What happens",
-    way_note="Without Cloudflare your provider's firewall does it alone: the panel's port opens only to your addresses, and everyone else gets no answer.",
+    way_note="Without Cloudflare it takes your provider's firewall: the panel's port opens only to your addresses, and everyone else gets no answer. With neither, everyone sees the sign-in page, but without your passkey or a code nobody gets in.",
     steps="What happens, in short",
     steps_items=[
         ("Java and the panel", "Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right."),

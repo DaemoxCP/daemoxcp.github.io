@@ -10,7 +10,7 @@ Take the steps in this order: each rests on those before it. On the server it ta
 
 ## What you need {#needs}
 
-- **A server** with FreeBSD 15.1 or later on ZFS, clean, with 4 GB of memory and at least 20 GB of disk. If you do not have one: [FreeBSD 15.2 from zero](page:install-freebsd). If the server already holds mail, the installation erases it.
+- **A server**, from the provider you like, with 4 GB of memory and at least 20 GB of disk. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed: if FreeBSD is not on it yet, here is [how to install it](page:install-freebsd). If the server already holds mail, the installation erases it.
 - **A public address** whose reverse DNS you can set.
 - **Your user on the server**, with its SSH key, and root's password for `su -`.
 - **Three names**, each with its job:
@@ -42,18 +42,40 @@ The mail name must be different from the other two.
 
 2. **Outgoing ports 25 and 465.** Many providers keep them closed. Hetzner Cloud opens them on request, after the first invoice is paid: write to their support that it is a mail server. Until then mail arrives, but what you send stays in the queue.
 
-3. **The firewall.** If the provider has one, these are the **inbound** rules. Leave the outbound ones as they are.
+### The firewall {#firewall}
 
-   | What | TCP ports | From where |
-   |---|---|---|
-   | SSH | 22 | **only your address**, `198.51.100.7` |
-   | The mail | 25, 80, 143, 443, 465, 587, 993 | everyone, IPv4 and IPv6 |
-   | The panel and the webmail, with Cloudflare | 2096, 8443 | **only Cloudflare's addresses**: [IPv4](https://www.cloudflare.com/ips-v4), [IPv6](https://www.cloudflare.com/ips-v6) |
-   | The panel, without Cloudflare | 2096 | **only your address**, `198.51.100.7` |
-   | The webmail, without Cloudflare | 8443 | everyone, IPv4 and IPv6 |
-   | Only if you turn on POP3 | 110, 995 | everyone, IPv4 and IPv6 |
+There are two places where whoever must not come in can be stopped, and they are not the same thing:
 
-   For the panel and the webmail put only the lines of your way. On the server the installation then turns on FreeBSD's own firewall too, pf.
+| Firewall | Where it stops the requests | Who has it |
+|---|---|---|
+| The provider's | **before** they reach the server | it depends: Hetzner Cloud has one (*Firewalls*), other providers do not |
+| The server's own, pf | **on** the server: the request arrives, and is dropped there | everyone: it is inside FreeBSD. The panel turns it on, and keeps its rules in order by itself |
+
+If the provider has one, use both. If it does not, the panel works all the same.
+
+### If the provider has a firewall {#provider-firewall}
+
+These are the **inbound** rules. Leave the outbound ones as they are.
+
+| What | TCP ports | From where |
+|---|---|---|
+| SSH | 22 | **only your address**, `198.51.100.7` |
+| The mail | 25, 80, 143, 443, 465, 587, 993 | everyone, IPv4 and IPv6 |
+| The panel and the webmail, with Cloudflare | 2096, 8443 | **only Cloudflare's addresses**: [IPv4](https://www.cloudflare.com/ips-v4), [IPv6](https://www.cloudflare.com/ips-v6) |
+| The panel, without Cloudflare | 2096 | **only your address**, `198.51.100.7` |
+| The webmail, without Cloudflare | 8443 | everyone, IPv4 and IPv6 |
+| Only if you turn on POP3 | 110, 995 | everyone, IPv4 and IPv6 |
+
+For the panel and the webmail put only the lines of your way.
+
+### If the provider has no firewall {#no-firewall}
+
+You do not have to write any rule: go on, pf takes care of it. But know this:
+
+- **The panel, with Cloudflare.** pf lets only Cloudflare's addresses in on 2096: whoever tries with the server's address gets no answer.
+- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody, put the panel's name behind Cloudflare: the free plan is enough.
+- **The webmail.** It is open to everyone, so that the owners of the mailboxes can enter.
+- **SSH.** Everyone sees port 22: that is why you must get in [only with the key](page:install-freebsd#ssh), with passwords turned off.
 
 ## 3. The names and the certificates {#names}
 
@@ -190,7 +212,7 @@ If the domain already has an SPF, DKIM or DMARC record, the panel does not overw
 
 The webmail stays out of this rule: those who have a mailbox must be able to open it from anywhere.
 
-**Without Cloudflare** you have already done it in step 2, with your provider's firewall.
+**Without Cloudflare** you have already done it in step 2, with your provider's firewall. If the provider has none, everyone sees the sign-in page, but only whoever has the passkey or a code gets in.
 
 !warn If your home address changes, you will be left out too. You update it in Cloudflare's list, or in your provider's firewall: you reach their pages from anywhere.
 

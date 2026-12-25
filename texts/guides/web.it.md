@@ -10,7 +10,7 @@ Fai i passi in quest'ordine: ognuno si appoggia a quelli prima. Sul server ci vu
 
 ## Che cosa serve {#needs}
 
-- **Un server** con FreeBSD 15.1 o successivo su ZFS, pulito. Se non ce l'hai: [FreeBSD 15.2 da zero](page:install-freebsd).
+- **Un server**, dal fornitore che vuoi. Deve avere FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato: se FreeBSD non c'è ancora, ecco [come installarlo](page:install-freebsd).
 - **Un nome di dominio** per il pannello. L'accesso con una passkey vuole un nome, non un indirizzo.
 - **Il tuo utente sul server**, con la chiave SSH e la password di root per `su -`.
 
@@ -43,9 +43,20 @@ Tieni per il pannello un dominio, o almeno un nome, che non sia quello di un sit
 
 Se il certificato non ce l'hai ancora puoi andare avanti: il pannello se ne fa uno da solo. Il browser però avvisa, e finché non ne metti uno riconosciuto le passkey non funzionano: entri con un codice preso dal server.
 
-## 3. Il firewall del fornitore {#firewall}
+## 3. Il firewall {#firewall}
 
-Se il tuo fornitore ha un firewall, queste sono le regole **in ingresso**. Quelle in uscita lasciale come sono.
+Ci sono due posti dove fermare chi non deve entrare, e non sono la stessa cosa:
+
+| Firewall | Dove ferma le richieste | Chi ce l'ha |
+|---|---|---|
+| Del fornitore | **prima** che arrivino al server | dipende: Hetzner Cloud sì (*Firewalls*), altri fornitori no |
+| Del server, pf | **sul** server: la richiesta arriva, e viene scartata lì | tutti: è dentro FreeBSD. Lo accende il pannello, e tiene le regole in ordine da solo |
+
+Se il fornitore ne ha uno, usali tutti e due. Se non ce l'ha, il pannello funziona lo stesso.
+
+### Se il fornitore ha un firewall {#provider-firewall}
+
+Queste sono le regole **in ingresso**. Quelle in uscita lasciale come sono.
 
 | Che cosa | Porta TCP | Da dove |
 |---|---|---|
@@ -55,7 +66,15 @@ Se il tuo fornitore ha un firewall, queste sono le regole **in ingresso**. Quell
 | Il pannello, senza Cloudflare | 2096 | **solo il tuo indirizzo**, `198.51.100.7` |
 | Solo se accendi *Porta 80* | 80 | tutti, IPv4 e IPv6 |
 
-Delle due righe del pannello mettine una sola, quella della tua strada. Sul server il pannello accende poi anche il firewall di FreeBSD, pf.
+Delle due righe del pannello mettine una sola, quella della tua strada.
+
+### Se il fornitore non ha un firewall {#no-firewall}
+
+Non devi scrivere nessuna regola: vai avanti, ci pensa pf. Sappi però queste cose:
+
+- **Il pannello, con Cloudflare.** pf fa entrare sulla 2096 solo gli indirizzi di Cloudflare: chi prova con l'indirizzo del server non riceve risposta.
+- **Il pannello, senza Cloudflare.** La 2096 resta aperta a tutti: chiunque può vedere la pagina di accesso, ma senza la tua passkey, o un codice preso dal server, non entra. Per non farla vedere a nessuno, metti il nome del pannello dietro Cloudflare: basta il piano gratuito.
+- **SSH.** La porta 22 la vedono tutti: per questo si deve entrare [solo con la chiave](page:install-freebsd#ssh), con le password spente.
 
 ## 4. FreeBSD aggiornato e Java {#java}
 
@@ -165,7 +184,7 @@ Rientra nel pannello col browser. Da adesso torna da solo dopo ogni riavvio: pro
 2. Copia la regola e incollala su Cloudflare, dove dice la pagina.
 3. Premi **Controlla da fuori**: dice che cosa trova chi non è nell'elenco.
 
-**Senza Cloudflare** ci hai già pensato al passo 3, col firewall del fornitore.
+**Senza Cloudflare** ci hai già pensato al passo 3, col firewall del fornitore. Se il fornitore non ne ha uno, la pagina di accesso la vedono tutti, ma entra solo chi ha la passkey o un codice.
 
 !warn Se il tuo indirizzo di casa cambia, resterai fuori anche tu. Lo aggiorni nell'elenco di Cloudflare, o nel firewall del fornitore: le loro pagine le raggiungi da ovunque.
 

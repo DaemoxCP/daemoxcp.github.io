@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to install DaemoxCP on FreeBSD</title>
-<meta name="description" content="Three step-by-step guides: a clean installation of FreeBSD 15.2, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.">
+<meta name="description" content="Three step-by-step guides: FreeBSD 15.2 on your server, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.">
 
 <link rel="canonical" href="https://daemoxcp.github.io/install/">
 <link rel="alternate" hreflang="en" href="https://daemoxcp.github.io/install/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="DaemoxCP">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="How to install DaemoxCP on FreeBSD">
-<meta property="og:description" content="Three step-by-step guides: a clean installation of FreeBSD 15.2, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.">
+<meta property="og:description" content="Three step-by-step guides: FreeBSD 15.2 on your server, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.">
 <meta property="og:url" content="https://daemoxcp.github.io/install/">
 <meta property="og:image" content="https://daemoxcp.github.io/images/daemoxcp-share.png">
 <meta property="og:image:width" content="1280">
@@ -42,16 +42,16 @@
 <h1>Installing DaemoxCP</h1>
 <p class="lead">From an empty machine to a panel that comes back by itself after every restart. Each guide has every command to copy, every question you will be asked and the answer to give.</p>
 <h2>The guides</h2>
-<ul class="cards"><li><h3><a href="/install/freebsd/">First: FreeBSD 15.2 from zero</a></h3><p>Which file to download, every screen of the installer, and the first sign-in with your key. If you already have a clean server, skip it.</p></li><li><h3><a href="/install/web/">Then, for the sites: DaemoxCP Web</a></h3><p>nginx, PHP in jails, MySQL and the panel, up to the first site.</p></li><li><h3><a href="/install/mail/">Or, for the mail: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail and the panel, up to the first message sent and received.</p></li></ul>
+<ul class="cards"><li><h3><a href="/install/freebsd/">First: FreeBSD 15.2 on your server</a></h3><p>Only if your server does not have it yet. How the installer is started depends on your provider; the screens, and the answers to give, are the same everywhere. If the server already has FreeBSD and nothing else on it, go on to the next guide.</p></li><li><h3><a href="/install/web/">Then, for the sites: DaemoxCP Web</a></h3><p>nginx, PHP in jails, MySQL and the panel, up to the first site.</p></li><li><h3><a href="/install/mail/">Or, for the mail: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail and the panel, up to the first message sent and received.</p></li></ul>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Before you start</h2>
-<div class="pairs"><div><h3>A clean server</h3><p>FreeBSD 15.1 or later, on ZFS, with nothing else on it. Any provider will do, or a virtual machine to try it. One is enough: two are only for those who want both panels.</p></div><div><h3>Cloudflare: recommended, not required</h3><p>It saves work: DNS records, certificates, and a panel only you can see. Each guide shows the way with it and the way without.</p></div><div><h3>A domain only for the panels</h3><p>Not compulsory, but safer: one rule closes it to everyone but you, and no site can be closed, nor a panel left open, by mistake.</p></div><div><h3>Your provider's firewall</h3><p>SSH only from your address, the panel's port only from Cloudflare's addresses or from yours. The table to copy is in each guide.</p></div></div>
+<div class="pairs"><div><h3>A clean server</h3><p>You rent it from the provider you like, or use a virtual machine to try. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed. One is enough: two are only for those who want both panels.</p></div><div><h3>Cloudflare: recommended, not required</h3><p>It saves work: DNS records, certificates, and a panel only you can see. Each guide shows the way with it and the way without.</p></div><div><h3>A domain only for the panels</h3><p>Not compulsory, but safer: one rule closes it to everyone but you, and no site can be closed, nor a panel left open, by mistake.</p></div><div><h3>The firewall</h3><p>Some providers have one of their own, which stops requests before they reach the server: if there is one, use it, with the table in each guide. If there is none, pf takes care of it: FreeBSD's own firewall, which the panel keeps in order by itself.</p></div></div>
 </div></section>
 <section><div class="wide">
 <h2>Who reaches the panel, the way we recommend</h2>
-<table><caption class="hidden">Who reaches the panel, the way we recommend</caption><thead><tr><th scope="col">Who</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row">You, from one of your addresses</th><td>Cloudflare, then your provider's firewall, then the panel</td></tr><tr><th scope="row">Anyone else, by the panel's name</th><td>stopped at Cloudflare: not even the sign-in page</td></tr><tr><th scope="row">Anyone, by the server's address</th><td>stopped at your provider's firewall: no answer</td></tr></tbody></table>
-<p class="under">Without Cloudflare your provider's firewall does it alone: the panel's port opens only to your addresses, and everyone else gets no answer.</p>
+<table><caption class="hidden">Who reaches the panel, the way we recommend</caption><thead><tr><th scope="col">Who</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row">You, from one of your addresses</th><td>Cloudflare, then the firewall, then the panel</td></tr><tr><th scope="row">Anyone else, by the panel's name</th><td>stopped at Cloudflare: not even the sign-in page</td></tr><tr><th scope="row">Anyone, by the server's address</th><td>stopped at the firewall, your provider's if it has one or the server's: no answer</td></tr></tbody></table>
+<p class="under">Without Cloudflare it takes your provider's firewall: the panel's port opens only to your addresses, and everyone else gets no answer. With neither, everyone sees the sign-in page, but without your passkey or a code nobody gets in.</p>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>What happens, in short</h2>
@@ -73,7 +73,7 @@
 </div></section>
 <footer><div class="wide">
 <div class="columns">
-<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li><li><a href="/install/freebsd/">FreeBSD 15.2 from zero</a></li><li><a href="/install/web/">DaemoxCP Web, step by step</a></li><li><a href="/install/mail/">DaemoxCP Mail, step by step</a></li></ul></div>
+<div><h2>Pages</h2><ul><li><a href="/">Home</a></li><li><a href="/web/">DaemoxCP Web</a></li><li><a href="/mail/">DaemoxCP Mail</a></li><li><a href="/install/">Installation</a></li><li><a href="/install/freebsd/">FreeBSD 15.2 on your server</a></li><li><a href="/install/web/">DaemoxCP Web, step by step</a></li><li><a href="/install/mail/">DaemoxCP Mail, step by step</a></li></ul></div>
 <div><h2>Code</h2><ul>
 <li><a href="https://github.com/DaemoxCP">DaemoxCP</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-web">DaemoxCP-web</a></li><li><a href="https://github.com/DaemoxCP/DaemoxCP-mail">DaemoxCP-mail</a></li></ul></div>
 <div><h2>Help and news</h2><ul>
