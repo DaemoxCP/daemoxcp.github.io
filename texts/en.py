@@ -35,7 +35,7 @@ HOME = dict(
     how="How they work",
     how_items=[
         ("FreeBSD's own packages", "Each service comes from FreeBSD's packages, is started by <code>rc.d</code> and keeps its configuration in <code>/usr/local/etc</code>. Only Debezium, which is optional, is not among them. Who knows FreeBSD finds nothing unusual on the machine."),
-        ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
+        ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
         ("Root does as little as it can", "The part that answers the browser is not root. The part that is root talks only with the panel's other parts, and does only a closed list of operations."),
         ("SSH's settings are never changed", "Not its configuration, not its port. Only a ban by fail2ban concerns it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
@@ -82,7 +82,7 @@ WEB_PAGE = dict(
         ("Databases", ["MySQL databases and users, export and import, a certificate for each account.",
                    "Who reaches MySQL from outside is yours to choose: nobody, a list of addresses, or everyone. TLS can be made compulsory.",
                    "For the sites that need it, changes in MySQL sent to Kafka by Debezium."]),
-        ("The server", ["Updates of the panel, of the packages and of FreeBSD, each with a way back. One button brings FreeBSD's patches, the packages, the PHP jails and Java up to date together.",
+        ("The server", ["Updates of the panel, of the packages and of FreeBSD, each with a way back. One button brings FreeBSD's patches, the packages and the PHP jails up to date together.",
                    "A firewall the panel keeps by itself, bans, scheduled jobs and a periodic report by email.",
                    "The rule that lets only your addresses open the panel, ready to copy at Cloudflare."]),
     ],
@@ -108,7 +108,7 @@ MAIL_PAGE = dict(
     groups=[
         ("Mailboxes", ["Domains, mailboxes, aliases, forwarding and catch-all addresses.",
                    "Quotas checked before a message is accepted: with a full mailbox the sender keeps it and tries again.",
-                   "Filters and vacation replies, checked by the server before they are saved.",
+                   "Filters and vacation replies.",
                    "A mailbox sends only from its own addresses, within the limits you choose: messages per hour, per day, recipients per message."]),
         ("Mail that arrives", ["With the DNS on Cloudflare, one button writes DKIM, SPF, DMARC, MTA-STS and the records mail programs look for. Elsewhere the panel shows each record with the value to copy; only MTA-STS, which is optional, is not set up there. An SPF, DKIM or DMARC record that is already there is never overwritten.",
                    "The panel compares each record with what it should be, and says what to change.",

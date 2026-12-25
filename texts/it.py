@@ -35,7 +35,7 @@ HOME = dict(
     how="Come lavorano",
     how_items=[
         ("I pacchetti di FreeBSD", "Ogni servizio arriva dai pacchetti di FreeBSD, è avviato da <code>rc.d</code> e tiene la configurazione in <code>/usr/local/etc</code>. Solo Debezium, che è facoltativo, non è fra quei pacchetti. Chi conosce FreeBSD non trova niente di strano sulla macchina."),
-        ("Provato prima di essere usato", "Quello che un pannello scrive per nginx, per il firewall, per PHP e MySQL o per Postfix e Dovecot viene controllato dal programma che lo legge, e rimesso com'era se quel programma lo rifiuta."),
+        ("Provato prima di essere usato", "Quello che un pannello scrive per nginx, per il firewall, per PHP o per Postfix e Dovecot viene controllato dal programma che lo legge, e rimesso com'era se quel programma lo rifiuta."),
         ("Nessuna password per entrare", "Una passkey, un codice monouso via email, o un codice dalla console del server. Non c'è una password predefinita, perché non c'è nessuna password."),
         ("Root fa il meno possibile", "La parte che risponde al browser non è root. Quella che è root parla solo con le altre parti del pannello, e fa solo un elenco chiuso di operazioni."),
         ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Solo un ban di fail2ban lo riguarda: un indirizzo che sbaglia troppe volte l'accesso al pannello resta fuori da tutte le porte per un po', SSH compreso."),
@@ -82,7 +82,7 @@ WEB_PAGE = dict(
         ("Database", ["Database e utenti MySQL, esportazione e importazione, un certificato per ogni account.",
                   "Chi raggiunge MySQL da fuori lo scegli tu: nessuno, un elenco di indirizzi, o tutti. Il TLS si può rendere obbligatorio.",
                   "Per i siti che lo chiedono, le modifiche di MySQL mandate a Kafka da Debezium."]),
-        ("Il server", ["Aggiornamenti del pannello, dei pacchetti e di FreeBSD, ognuno con la strada per tornare indietro. Un pulsante solo aggiorna insieme le correzioni di FreeBSD, i pacchetti, le jail di PHP e Java.",
+        ("Il server", ["Aggiornamenti del pannello, dei pacchetti e di FreeBSD, ognuno con la strada per tornare indietro. Un pulsante solo aggiorna insieme le correzioni di FreeBSD, i pacchetti e le jail di PHP.",
                   "Un firewall che il pannello tiene in ordine da solo, ban, lavori programmati e un report periodico via email.",
                   "La regola che lascia aprire il pannello solo ai tuoi indirizzi, pronta da copiare su Cloudflare."]),
     ],
@@ -108,7 +108,7 @@ MAIL_PAGE = dict(
     groups=[
         ("Caselle", ["Domini, caselle, alias, inoltri e indirizzi catch-all.",
                   "Le quote si controllano prima di accettare un messaggio: con la casella piena il mittente lo tiene e riprova.",
-                  "Filtri e risposte automatiche, controllati dal server prima di essere salvati.",
+                  "Filtri e risposte automatiche.",
                   "Una casella spedisce solo dai suoi indirizzi, entro i limiti che scegli: messaggi all'ora, al giorno, destinatari per messaggio."]),
         ("La posta che arriva davvero", ["Col DNS su Cloudflare un pulsante scrive DKIM, SPF, DMARC, MTA-STS e i record che cercano i programmi di posta. Altrove il pannello mostra ogni record col valore da copiare; solo MTA-STS, che è facoltativo, lì non lo prepara. Un record SPF, DKIM o DMARC che c'è già non viene mai sovrascritto.",
                   "Il pannello confronta ogni record con come dovrebbe essere, e dice che cosa cambiare.",
