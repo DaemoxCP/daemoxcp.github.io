@@ -108,7 +108,7 @@ MAIL_PAGE = dict(
     groups=[
         ("Mailboxes", ["Domains, mailboxes, aliases, forwarding and catch-all addresses.",
                    "Quotas checked before a message is accepted: with a full mailbox the sender keeps it and tries again.",
-                   "Filters and vacation replies.",
+                   "Filters and vacation replies, checked by the server before they are saved.",
                    "A mailbox sends only from its own addresses, within the limits you choose: messages per hour, per day, recipients per message."]),
         ("Mail that arrives", ["With the DNS on Cloudflare, one button writes DKIM, SPF, DMARC, MTA-STS and the records mail programs look for. Elsewhere the panel shows each record with the value to copy; only MTA-STS, which is optional, is not set up there. An SPF, DKIM or DMARC record that is already there is never overwritten.",
                    "The panel compares each record with what it should be, and says what to change.",

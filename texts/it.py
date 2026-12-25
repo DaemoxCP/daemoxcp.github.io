@@ -108,7 +108,7 @@ MAIL_PAGE = dict(
     groups=[
         ("Caselle", ["Domini, caselle, alias, inoltri e indirizzi catch-all.",
                   "Le quote si controllano prima di accettare un messaggio: con la casella piena il mittente lo tiene e riprova.",
-                  "Filtri e risposte automatiche.",
+                  "Filtri e risposte automatiche, controllati dal server prima di essere salvati.",
                   "Una casella spedisce solo dai suoi indirizzi, entro i limiti che scegli: messaggi all'ora, al giorno, destinatari per messaggio."]),
         ("La posta che arriva davvero", ["Col DNS su Cloudflare un pulsante scrive DKIM, SPF, DMARC, MTA-STS e i record che cercano i programmi di posta. Altrove il pannello mostra ogni record col valore da copiare; solo MTA-STS, che è facoltativo, lì non lo prepara. Un record SPF, DKIM o DMARC che c'è già non viene mai sovrascritto.",
                   "Il pannello confronta ogni record con come dovrebbe essere, e dice che cosa cambiare.",
