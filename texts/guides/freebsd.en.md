@@ -55,7 +55,7 @@ Choose your case: one of the three is enough.
 3. To boot, choose the **ISO image** and, with **Browse…**, the file of step 1.
 4. **Hardware**: 4096 MB of memory. Leave the cores as they are.
 5. **Storage**: 64 GB. On the Mac the disk takes only what is really used.
-6. **Shared Directory**: nothing. At the end **Save**.
+6. If it asks for a **Shared Directory**, leave it empty. At the end **Save**.
 7. Start the machine.
 
 With the shared network, the one UTM proposes, only your Mac can reach the machine: right for trying, not for a real server.

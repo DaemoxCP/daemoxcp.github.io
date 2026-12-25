@@ -55,7 +55,7 @@ Scegli il caso tuo: basta uno dei tre.
 3. Per l'avvio scegli l'**immagine ISO** e, con **Scegli…**, il file del passo 1.
 4. **Hardware**: 4096 MB di memoria. I core lasciali come sono.
 5. **Archiviazione**: 64 GB. Sul Mac il disco occupa solo quello che viene usato davvero.
-6. **Cartella condivisa**: niente. Alla fine **Salva**.
+6. Se chiede una **Cartella condivisa**, lasciala vuota. Alla fine **Salva**.
 7. Avvia la macchina.
 
 Con la rete condivisa, quella che UTM propone, la macchina è raggiungibile solo dal tuo Mac: giusto per provare, non per un server vero.
