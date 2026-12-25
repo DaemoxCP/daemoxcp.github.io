@@ -26,8 +26,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script src="/assets/theme.js"></script>
+<script src="/assets/dates.js" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DaemoxCP", "item": "https://daemoxcp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Installation", "item": "https://daemoxcp.github.io/install/"}, {"@type": "ListItem", "position": 3, "name": "DaemoxCP Web, step by step", "item": "https://daemoxcp.github.io/install/web/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Install DaemoxCP Web on FreeBSD, step by step", "description": "The complete installation of DaemoxCP Web on a clean FreeBSD: name, certificate, firewall, commands to copy, the menu's questions and the first site. With Cloudflare or without.", "url": "https://daemoxcp.github.io/install/web/", "inLanguage": "en", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -43,6 +45,7 @@
 <p class="crumb"><a href="/install/">Installation</a></p>
 <img data-on="light" class="logo" src="/images/web-logo-light.svg" width="360" height="96" alt="DaemoxCP Web"><img data-on="dark" class="logo" src="/images/web-logo-dark.svg" width="360" height="96" alt="DaemoxCP Web"><h1>Install DaemoxCP Web</h1>
 <p class="lead">From a clean FreeBSD to web hosting run from the browser: nginx, PHP in jails, MySQL and the panel, which comes back by itself after every restart.</p>
+<p class="dates"><span>Written: <time datetime="2026-12-25">25 December 2026</time></span> <span>Last changed: <time datetime="2026-12-25" data-ago>25 December 2026</time></span></p>
 </div></section>
 <div class="wide guide">
 <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#needs">What you need</a></li><li><a href="#cloudflare">1. With Cloudflare or without?</a></li><li><a href="#name">2. The panel's name and certificate</a></li><li><a href="#firewall">3. The firewall</a></li><li><a href="#java">4. FreeBSD up to date, and Java</a></li><li><a href="#panel">5. The panel</a></li><li><a href="#menu">6. The menu</a></li><li><a href="#sign-in">7. The first sign-in</a></li><li><a href="#door">8. The panel only for you</a></li><li><a href="#site">9. The first site</a></li><li><a href="#check">10. Check everything</a></li><li><a href="#wrong">If something is not right</a></li></ul></nav>

@@ -1,0 +1,50 @@
+{
+ "install": {
+  "en": {
+   "changed": "2026-12-25",
+   "words": "397dcb257ebfdd05c4fe7efe24ac9903c40028c420b0c166bf98824446e35674",
+   "written": "2026-12-23"
+  },
+  "it": {
+   "changed": "2026-12-25",
+   "words": "fd9ef82e78fb2cd7627a38f3462b96245aff87e9c23e36d5a9fc2038f02de567",
+   "written": "2026-12-23"
+  }
+ },
+ "install-freebsd": {
+  "en": {
+   "changed": "2026-12-25",
+   "words": "1ab8d9d64d332dfd78aa3874436320c105140ec724ce27ea5226beeb2e0b4f80",
+   "written": "2026-12-25"
+  },
+  "it": {
+   "changed": "2026-12-25",
+   "words": "013376ceaf74e861c6b08caa51640282d54441ba17afb5a75bf95233ec07b81d",
+   "written": "2026-12-25"
+  }
+ },
+ "install-mail": {
+  "en": {
+   "changed": "2026-12-25",
+   "words": "f168ec26cb68d885da624df7eedc9d985e150d8885550499cb6c19bc078c9aea",
+   "written": "2026-12-25"
+  },
+  "it": {
+   "changed": "2026-12-25",
+   "words": "28121e5e741b2d416ebdcf231556e07de8d00f5a1d56b8b9d9edae73e31bc55a",
+   "written": "2026-12-25"
+  }
+ },
+ "install-web": {
+  "en": {
+   "changed": "2026-12-25",
+   "words": "74bbbdae40b3767fc4e661d22f0d3b28e27f09d806e4349140ca41cb93bf3e1d",
+   "written": "2026-12-25"
+  },
+  "it": {
+   "changed": "2026-12-25",
+   "words": "b73e363e25768991310a53ce74a5a844278e89c7a2e3ed84465c18644e4eb7c4",
+   "written": "2026-12-25"
+  }
+ }
+}

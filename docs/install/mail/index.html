@@ -26,8 +26,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script src="/assets/theme.js"></script>
+<script src="/assets/dates.js" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DaemoxCP", "item": "https://daemoxcp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Installation", "item": "https://daemoxcp.github.io/install/"}, {"@type": "ListItem", "position": 3, "name": "DaemoxCP Mail, step by step", "item": "https://daemoxcp.github.io/install/mail/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Install DaemoxCP Mail on FreeBSD, step by step", "description": "A complete mail server on a clean FreeBSD: reverse DNS, port 25, records, certificates, firewall, commands to copy, the menu and the first mailbox. With Cloudflare or without.", "url": "https://daemoxcp.github.io/install/mail/", "inLanguage": "en", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -43,6 +45,7 @@
 <p class="crumb"><a href="/install/">Installation</a></p>
 <img data-on="light" class="logo" src="/images/mail-logo-light.svg" width="360" height="96" alt="DaemoxCP Mail"><img data-on="dark" class="logo" src="/images/mail-logo-dark.svg" width="360" height="96" alt="DaemoxCP Mail"><h1>Install DaemoxCP Mail</h1>
 <p class="lead">From a clean FreeBSD to a complete mail server, with webmail, antispam and a panel to run it.</p>
+<p class="dates"><span>Written: <time datetime="2026-12-25">25 December 2026</time></span> <span>Last changed: <time datetime="2026-12-25" data-ago>25 December 2026</time></span></p>
 </div></section>
 <div class="wide guide">
 <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#needs">What you need</a></li><li><a href="#cloudflare">1. With Cloudflare or without?</a></li><li><a href="#provider">2. At your provider</a></li><li><a href="#names">3. The names and the certificates</a></li><li><a href="#java">4. FreeBSD up to date, and Java</a></li><li><a href="#panel">5. The panel</a></li><li><a href="#menu">6. The menu</a></li><li><a href="#sign-in">7. The first sign-in</a></li><li><a href="#domains">8. The domains and the certificates</a></li><li><a href="#door">9. The panel only for you</a></li><li><a href="#mailbox">10. The first mailbox</a></li><li><a href="#check">11. Check everything</a></li><li><a href="#wrong">If something is not right</a></li></ul></nav>

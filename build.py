@@ -8,7 +8,7 @@ Every page exists in English and in Italian, with the same shape: a text missing
 the build.
 Created by Pietro Giuseppe D'Amico.
 """
-import html, json, pathlib, re, runpy, shutil, subprocess, sys
+import datetime, hashlib, html, json, pathlib, re, runpy, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT, SITE = HERE / "docs", "https://daemoxcp.github.io"
@@ -19,6 +19,9 @@ MENU = ["home", "web", "mail", "install"]
 REPOS = {"web": "https://github.com/DaemoxCP/DaemoxCP-web", "mail": "https://github.com/DaemoxCP/DaemoxCP-mail"}
 VERSIONS = HERE / "texts" / "versions.json"
 GUIDES = ["freebsd", "web", "mail"]
+DATES = HERE / "texts" / "dates.json"
+MONTHS = {"en": "January February March April May June July August September October November December".split(),
+          "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()}
 TEXTS = {l: runpy.run_path(str(HERE / "texts" / (l + ".py"))) for l in LANGS}
 SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "php", "databases", "updates", "terminal-menu"],
          "mail": ["home", "home-dark", "domains", "mailboxes", "dns", "security", "updates"]}
@@ -192,6 +195,47 @@ def read_guide(name, lang):
     return g | {"h1": lines[0][2:], "lead": lines[2][2:], "blocks": blocks(lines[3:])}
 
 
+# ---- when each guide was written, and when its words last changed ----
+
+def dates_kept(today=None):
+    """texts/dates.json, brought up to date: a guide whose words are not the ones of the last time was changed today. The date is
+    never written by hand, so it cannot be forgotten; a new guide was written today."""
+    today = today or datetime.date.today().isoformat()
+    kept = json.loads(DATES.read_text()) if DATES.exists() else {}
+    for l in LANGS:
+        words = {"install-" + g: (HERE / "texts" / "guides" / f"{g}.{l}.md").read_text() for g in GUIDES}
+        # The installer's windows are words of the guide that shows them.
+        for page, text in words.items():
+            words[page] = text + "".join((HERE / "texts" / "screens" / (n + ".txt")).read_text() for n in re.findall(r"(?m)^\s*@screen (\S+)", text))
+        words["install"] = json.dumps(TEXTS[l]["INSTALL"], ensure_ascii=False, sort_keys=True)
+        for page, text in words.items():
+            d = kept.setdefault(page, {}).setdefault(l, {"written": today, "changed": today, "words": ""})
+            now = hashlib.sha256(text.encode()).hexdigest()
+            if d["words"] and d["words"] != now: d["changed"] = today
+            d["words"] = now
+    DATES.write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n")
+    return kept
+
+
+def day(iso, lang):
+    d = datetime.date.fromisoformat(iso)
+    return f'{"1°" if d.day == 1 and lang == "it" else d.day} {MONTHS[lang][d.month - 1]} {d.year}'
+
+
+def dated(lang, c, name):
+    """Both dates, in words; how long ago the last change was is added by dates.js, on the reader's own clock."""
+    d = DATED[name][lang]
+    one = lambda k, more="": f'<span>{c[k]}: <time datetime="{d[k]}"{more}>{day(d[k], lang)}</time></span>'
+    return f'<p class="dates">{one("written")} {one("changed", " data-ago")}</p>'
+
+
+def article(lang, name, title, description):
+    """The same dates for the search engines."""
+    d = DATED[name][lang]
+    return {"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": description, "url": SITE + url(lang, name),
+            "inLanguage": lang, "datePublished": d["written"], "dateModified": d["changed"], "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}
+
+
 def guide_page(lang, c, name):
     g = GUIDE[lang][name]
     toc = "".join(f'<li><a href="#{x[1]}">{inline(x[0], lang)}</a></li>' for k, x in g["blocks"] if k == "h2")
@@ -200,6 +244,7 @@ def guide_page(lang, c, name):
 <p class="crumb"><a href="{url(lang, "install")}">{c["install"]}</a></p>
 {mark}<h1>{g["h1"]}</h1>
 <p class="lead">{g["lead"]}</p>
+{dated(lang, c, "install-" + name)}
 </div></section>
 <div class="wide guide">
 <nav class="toc" aria-label="{c["toc"]}"><h2>{c["toc"]}</h2><ul>{toc}</ul></nav>
@@ -277,6 +322,7 @@ def install(lang, t, c):
     return f'''<section class="first"><div class="wide">
 <h1>{p["h1"]}</h1>
 <p class="lead">{p["lead"]}</p>
+{dated(lang, c, "install")}
 <h2>{p["guides"]}</h2>
 <ul class="cards">{"".join(card(*x) for x in p["guide_items"])}</ul>
 </div></section>
@@ -350,7 +396,7 @@ def page(lang, name, body, title, description, data=None, missing=False):
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script src="/assets/theme.js"></script>
+<script src="/assets/theme.js"></script>{chr(10) + '<script src="/assets/dates.js" defer></script>' if name in DATED and not missing else ''}
 <link rel="stylesheet" href="/assets/site.css">
 {ld}</head>
 <body>
@@ -406,6 +452,9 @@ VERSION = json.loads(VERSIONS.read_text()) if VERSIONS.exists() else {}
 GUIDE = {l: {g: read_guide(g, l) for g in GUIDES} for l in LANGS}
 
 
+DATED = dates_kept()
+
+
 def missing_page():
     en, it = TEXTS["en"]["COMMON"], TEXTS["it"]["COMMON"]
     body = f'<section class="first"><div class="wide"><h1>{en["missing_title"]}</h1><p class="lead">{en["missing"]}</p><p class="lead" lang="it">{it["missing"]}</p></div></section>'
@@ -429,14 +478,15 @@ def main():
         made = {"home": (home(lang, t, c), t["HOME"], [project(), software(lang, t, "web"), software(lang, t, "mail")]),
                 "web": (panel_page(lang, t, c, "web"), t["WEB_PAGE"], [software(lang, t, "web")]),
                 "mail": (panel_page(lang, t, c, "mail"), t["MAIL_PAGE"], [software(lang, t, "mail")]),
-                "install": (install(lang, t, c), t["INSTALL"], None)}
-        for g in GUIDES: made["install-" + g] = (guide_page(lang, c, g), GUIDE[lang][g], [crumbs(lang, g)])
+                "install": (install(lang, t, c), t["INSTALL"], [article(lang, "install", t["INSTALL"]["title"], t["INSTALL"]["description"])])}
+        for g in GUIDES: made["install-" + g] = (guide_page(lang, c, g), GUIDE[lang][g], [crumbs(lang, g), article(lang, "install-" + g, GUIDE[lang][g]["title"], GUIDE[lang][g]["description"])])
         for name, (body, p, data) in made.items():
             f = OUT / LANGS[lang] / PAGES[name] / "index.html"
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(page(lang, name, body, p["title"], p["description"], data))
     (OUT / "404.html").write_text(missing_page())
-    urls = "".join("<url><loc>%s</loc>%s</url>\n" % (SITE + url(l, p), "".join(f'<xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{url(o, p)}"/>' for o in LANGS)) for p in PAGES for l in LANGS)
+    last = lambda p, l: f'<lastmod>{DATED[p][l]["changed"]}</lastmod>' if p in DATED else ""
+    urls = "".join("<url><loc>%s</loc>%s%s</url>\n" % (SITE + url(l, p), last(p, l), "".join(f'<xhtml:link rel="alternate" hreflang="{o}" href="{SITE}{url(o, p)}"/>' for o in LANGS)) for p in PAGES for l in LANGS)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")

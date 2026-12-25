@@ -8,7 +8,10 @@ and [DaemoxCP Mail](https://github.com/DaemoxCP/DaemoxCP-mail) do, how they look
   stops the build.
 - `texts/screens/`: the windows of FreeBSD 15.2's installer, taken from a real installation.
 - `build.py`: writes the pages, `sitemap.xml` and `robots.txt` into `docs/`, which GitHub Pages serves.
-- `docs/assets/site.css`: the style. No scripts, and nothing loaded from other sites.
+- `texts/dates.json`: when each guide was written and when its words last changed. `build.py` keeps it: a guide whose words are
+  not the ones of the last time takes today's date, in its own language. Never written by hand.
+- `docs/assets/`: the style and two small scripts, the choice between light and dark and how long ago a guide was changed. Nothing
+  is loaded from other sites.
 
 ```
 python3 build.py                                                  # the pages alone

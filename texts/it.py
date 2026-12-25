@@ -5,7 +5,7 @@ COMMON = dict(
     skip="Vai al contenuto", menu="Principale", home="Home", logo="Il logo di DaemoxCP: un server rosso con le corna", web="DaemoxCP Web", mail="DaemoxCP Mail", install="Installazione",
     other="English", other_title="This page in English", support="Donazioni", version="Versione", to_dark="Passa al tema scuro", to_light="Passa al tema chiaro", footer_help="Aiuto e novità", changes="Le versioni", source="Codice sorgente su GitHub", releases="Scarica",
     screenshots="Com'è fatto", runs="Che cosa gira, e con quale utente", runs_what="Che cosa", runs_who="Gira come", needs="Che cosa serve",
-    needs_what="Che cosa", needs_how="Quanto serve", readme="Tutto quello che fa, su GitHub", how_install="Installalo, passo per passo", toc="In questa pagina", footer_code="Codice", footer_pages="Pagine",
+    needs_what="Che cosa", needs_how="Quanto serve", readme="Tutto quello che fa, su GitHub", how_install="Installalo, passo per passo", written="Scritta", changed="Ultima modifica", toc="In questa pagina", footer_code="Codice", footer_pages="Pagine",
     donations="Accetto donazioni, da questi link:", coffee="Offrimi un caffè", licence="Software libero: GNU AGPL, solo versione 3",
     marks="FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP non è affiliato alla FreeBSD Foundation, né da essa sponsorizzato o approvato. Gli altri nomi appartengono ai loro titolari:",
     marks_link="l'elenco completo dei marchi", issues="Bug e richieste", missing_title="Pagina non trovata",
