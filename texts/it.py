@@ -56,7 +56,7 @@ HOME = dict(
         ("Quanto costa?", "Niente. DaemoxCP è software libero, con la GNU Affero General Public License, versione 3."),
         ("Mi serve Cloudflare?", "No. È la strada che consigliamo, e basta il piano gratuito, ma tutti e due i pannelli funzionano anche senza. Con Cloudflare il pannello scrive i record DNS, prende i certificati dei siti da Let's Encrypt e si fa vedere solo dai tuoi indirizzi. Senza, i record li scrivi tu dove tieni il DNS, e porti certificati tuoi per i siti, per il pannello e per la webmail. Quello del server di posta arriva da Let's Encrypt in tutti e due i casi."),
         ("Dov'è stato provato?", "Su macchine virtuali in <a href=\"https://mac.getutm.app\">UTM</a>, che è open source. L'autore lo usa su server di Hetzner, dietro Cloudflare. Non serve nessuna delle tre cose: va bene qualunque server o macchina virtuale con FreeBSD 15.1 o successivo su ZFS."),
-        ("Quali lingue parla il pannello?", "Italiano e inglese. Ogni amministratore sceglie la sua."),
+        ("Quali lingue parla il pannello?", "Per ora italiano e inglese: ogni amministratore sceglie la sua. I due pannelli sono costruiti per più lingue (i18n): i testi stanno in un file per ogni lingua, così se ne possono aggiungere altre."),
         ("Mi serve ZFS?", "Sì. Le jail di PHP e la strada per tornare indietro da ogni aggiornamento si fanno con quello. Nell'installatore di FreeBSD si chiama <em>Auto (ZFS)</em>."),
     ],
 )
