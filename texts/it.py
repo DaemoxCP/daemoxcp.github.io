@@ -38,7 +38,7 @@ HOME = dict(
         ("Provato prima di essere usato", "Quello che un pannello scrive per nginx, per il firewall, per PHP e MySQL o per Postfix e Dovecot viene controllato dal programma che lo legge, e rimesso com'era se quel programma lo rifiuta."),
         ("Nessuna password per entrare", "Una passkey, un codice monouso via email, o un codice dalla console del server. Non c'è una password predefinita, perché non c'è nessuna password."),
         ("Root fa il meno possibile", "La parte che risponde al browser non è root. Quella che è root parla solo con le altre parti del pannello, e fa solo un elenco chiuso di operazioni."),
-        ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Solo un ban lo riguarda: un indirizzo che sbaglia troppe volte l'accesso al pannello resta fuori da tutte le porte per un po', SSH compreso."),
+        ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Solo un ban di fail2ban lo riguarda: un indirizzo che sbaglia troppe volte l'accesso al pannello resta fuori da tutte le porte per un po', SSH compreso."),
         ("Un controllo di tutta l'installazione", "Il pannello guarda sé stesso e dice, punto per punto, che cosa va, che cosa non va e che cosa fare. Non cambia niente."),
     ],
     update="Come va un aggiornamento",

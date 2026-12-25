@@ -38,7 +38,7 @@ HOME = dict(
         ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
         ("Root does as little as it can", "The part that answers the browser is not root. The part that is root talks only with the panel's other parts, and does only a closed list of operations."),
-        ("SSH's settings are never changed", "Not its configuration, not its port. Only a ban concerns it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
+        ("SSH's settings are never changed", "Not its configuration, not its port. Only a ban by fail2ban concerns it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
         ("A check of the whole installation", "The panel looks at itself and says, one by one, what is right, what is not, and what to do about it. It changes nothing."),
     ],
     update="How an update goes",
