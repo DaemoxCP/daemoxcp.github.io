@@ -20,7 +20,7 @@ REPOS = {"web": "https://github.com/DaemoxCP/DaemoxCP-web", "mail": "https://git
 VERSIONS = HERE / "texts" / "versions.json"
 GUIDES = ["freebsd", "web", "mail"]
 TEXTS = {l: runpy.run_path(str(HERE / "texts" / (l + ".py"))) for l in LANGS}
-SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "php", "databases", "updates", "terminal-menu"],
+SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "ftp", "php", "databases", "updates", "server", "terminal-menu"],
          "mail": ["home", "home-dark", "domains", "mailboxes", "dns", "security", "updates"]}
 SIZES = {}
 
