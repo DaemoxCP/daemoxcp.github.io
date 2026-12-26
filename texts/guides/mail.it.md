@@ -176,7 +176,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar --lang it
 
 **Segui la riga in alto**: dice sempre il prossimo passo. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
 
-1. **1) Fuso orario, orologio e DNS.** Conferma o scrivi il fuso, per esempio `Europe/Rome`.
+1. **1) Fuso orario, orologio e DNS.** Scegli il fuso dalla lista: la zona, poi la città.
 2. **2) Il pannello.** Scegli *Una domanda alla volta*: il nome `mail1.example.net`, il suo certificato, la chiave. Li incolli. Ogni risposta viene controllata subito. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
 3. **3) La webmail (Roundcube).** Le stesse tre domande per `webmail.example.com`. Alla fine mostra l'indirizzo della webmail, sulla porta `8443`.
 4. **4) Il server di posta.** Chiede il nome della posta, `mail.example.com`, e controlla che porti qui. Poi installa tutto da solo, in qualche minuto, e va avanti anche se la connessione cade.

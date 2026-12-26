@@ -176,7 +176,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar --lang en
 
 **Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
 
-1. **1) Time zone, clock and DNS.** Confirm or write the time zone, for example `Europe/London`.
+1. **1) Time zone, clock and DNS.** Choose the time zone from the list: the area, then the city.
 2. **2) The panel.** Choose *One question at a time*: the name `mail1.example.net`, its certificate, the key. You paste them. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
 3. **3) The webmail (Roundcube).** The same three questions for `webmail.example.com`. At the end it shows the webmail's address, on port `8443`.
 4. **4) The mail server.** It asks for the mail name, `mail.example.com`, and checks that it leads here. Then it installs everything by itself, in a few minutes, and goes on even if the connection drops.

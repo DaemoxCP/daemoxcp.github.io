@@ -161,7 +161,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang en
 
 **Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
 
-1. **1) Time zone and DNS.** Confirm or write the time zone, for example `Europe/London`. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
+1. **1) Time zone and DNS.** Choose the time zone from the list: the area, then the city. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
 2. **2) The panel's data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
 3. **3) nginx and PHP**, then **4) MySQL.** A few minutes of downloads each.
 4. **5) Kafka** only if you know you need it: otherwise skip it.

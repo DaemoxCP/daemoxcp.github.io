@@ -161,7 +161,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang it
 
 **Segui la riga in alto**: dice sempre il prossimo passo. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
 
-1. **1) Fuso orario e DNS.** Conferma o scrivi il fuso, per esempio `Europe/Rome`. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
+1. **1) Fuso orario e DNS.** Scegli il fuso dalla lista: la zona, poi la città. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
 2. **2) I dati del pannello.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
 3. **3) nginx e PHP**, poi **4) MySQL.** Qualche minuto di download ciascuno.
 4. **5) Kafka** solo se sai che ti serve: altrimenti saltalo.
