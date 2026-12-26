@@ -362,7 +362,7 @@ def project():
 
 
 def page(lang, name, body, title, description, data=None, missing=False):
-    t, other = TEXTS[lang], "it" if lang == "en" else "en"
+    t = TEXTS[lang]
     c = t["COMMON"]
     nav = "".join(('<li class="long">' if k == "home" else "<li>") + f'<a href="{url(lang, k)}"' + (' aria-current="page"' if k == name else ' aria-current="true"' if k == "install" and name.startswith("install-") else "") + f">{label(c, k)}</a></li>" for k in MENU) + f'<li><a href="#donations">{c["support"]}</a></li>'
     pages = "".join(f'<li><a href="{url(lang, k)}">{c[k]}</a></li>' for k in MENU) + "".join(f'<li><a href="{url(lang, "install-" + g)}">{GUIDE[lang][g]["name"]}</a></li>' for g in GUIDES)
@@ -370,7 +370,8 @@ def page(lang, name, body, title, description, data=None, missing=False):
         f'<link rel="alternate" hreflang="{l}" href="{SITE}{url(l, name)}">\n' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", name)}">\n'
     # The picture shown when a page is shared: a PNG, because not every program that shows it reads WebP or SVG.
     share = f"{SITE}/images/{name.removeprefix('install-') if name.endswith(('web', 'mail')) else 'daemoxcp'}-share.png"
-    to_other = url(other, name if not missing else "home")
+    # The same globe as the panels: the language in use, and the list of them all, each with its own name for itself.
+    langs = "".join(f'<li><a href="{url(l, name if not missing else "home")}" hreflang="{l}" lang="{l}"' + (' aria-current="true"' if l == lang else "") + f'>{TEXTS[l]["COMMON"]["name"]}</a></li>' for l in LANGS)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>\n' for d in (data or []))
     e = html.escape
     return f'''<!DOCTYPE html>
@@ -396,7 +397,8 @@ def page(lang, name, body, title, description, data=None, missing=False):
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script src="/assets/theme.js"></script>{chr(10) + '<script src="/assets/dates.js" defer></script>' if name in DATED and not missing else ''}
+<script src="/assets/theme.js"></script>
+<script src="/assets/langs.js" defer></script>{chr(10) + '<script src="/assets/dates.js" defer></script>' if name in DATED and not missing else ''}
 <link rel="stylesheet" href="/assets/site.css">
 {ld}</head>
 <body>
@@ -406,7 +408,8 @@ def page(lang, name, body, title, description, data=None, missing=False):
 <nav aria-label="{c["menu"]}"><ul>{nav}</ul></nav>
 <a class="hub" href="https://github.com/DaemoxCP">GitHub</a>
 <button type="button" class="theme" data-dark="{c["to_dark"]}" data-light="{c["to_light"]}" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path data-on="light" d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/><g data-on="dark"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/></g></svg></button>
-<a class="lang" href="{to_other}" hreflang="{other}" lang="{other}" title="{c["other_title"]}">{c["other"]}</a>
+<details class="langs"><summary aria-label="{c["language"]}: {c["name"]}" title="{c["language"]}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M3.6 8.8h16.8M3.6 15.2h16.8"/></svg><span class="long">{c["name"]}</span><span class="short">{lang.upper()}</span></summary>
+<ul>{langs}</ul></details>
 </div></header>
 <main id="content" tabindex="-1">
 {body}
