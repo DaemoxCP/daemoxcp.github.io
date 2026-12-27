@@ -40,7 +40,7 @@ Il nome della posta deve essere diverso dagli altri due.
 
 1. **Il DNS inverso.** Imposta il DNS inverso (PTR) dell'indirizzo del server su `mail.example.com`, e anche quello dell'IPv6 se lo usi. Su Hetzner Cloud: il server, *Networking*, il pulsante accanto all'indirizzo. Senza, molti server rifiutano la tua posta o la segnano come spam.
 
-2. **Le porte 25 e 465 in uscita.** Molti fornitori le tengono chiuse. Hetzner Cloud le apre su richiesta, dopo la prima fattura pagata: scrivi al supporto che è un server di posta. Fino ad allora la posta arriva, ma quella che spedisci resta in coda.
+2. **Le porte 25 e 465 in uscita.** Molti fornitori le tengono chiuse. Hetzner Cloud le apre su richiesta, dopo un mese da cliente e con la prima fattura pagata: nella richiesta scrivi che è un server di posta. Fino ad allora la posta arriva, ma quella che spedisci resta in coda.
 
 ### Il firewall {#firewall}
 
@@ -80,7 +80,7 @@ Su Hetzner Cloud si fa così:
 Non devi scrivere nessuna regola: vai avanti, ci pensa pf. Sappi però queste cose:
 
 - **Il pannello, con Cloudflare.** pf fa entrare sulla 2096 solo gli indirizzi di Cloudflare: chi prova con l'indirizzo del server non riceve risposta.
-- **Il pannello, senza Cloudflare.** La 2096 resta aperta a tutti: chiunque può vedere la pagina di accesso, ma senza la tua passkey, o un codice preso dal server, non entra. Per non farla vedere a nessuno, metti il nome del pannello dietro Cloudflare: basta il piano gratuito.
+- **Il pannello, senza Cloudflare.** La 2096 resta aperta a tutti: chiunque può vedere la pagina di accesso, ma senza la tua passkey, o un codice preso dal server, non entra. Per non farla vedere a nessun altro, metti il nome del pannello dietro Cloudflare e aggiungi la regola del passo 9: basta il piano gratuito.
 - **La webmail.** È aperta a tutti, così chi ha una casella può entrarci.
 - **SSH.** La porta 22 la vedono tutti: per questo si deve entrare [solo con la chiave](page:install-freebsd#ssh), con le password spente.
 
@@ -101,7 +101,7 @@ Il record MX va in ogni dominio di cui ricevi la posta. Gli altri record, SPF, D
 ### Con Cloudflare {#names-cloudflare}
 
 1. *SSL/TLS*: la modalità di cifratura **Full (strict)**, in tutti e due i domini.
-2. *SSL/TLS* › *Origin Server* › *Create Certificate*, una volta in ogni dominio: uno per `mail1.example.net` e uno per `webmail.example.com`. Cloudflare mostra certificato e chiave **una volta sola**: salva ognuno in due file.
+2. *SSL/TLS* › *Origin Server* › *Create Certificate*, una volta in ogni dominio: uno per `mail1.example.net` e uno per `webmail.example.com`. Cloudflare mostra la chiave privata **solo qui, mai più**: salva certificato e chiave di ognuno in due file.
 3. *My Profile* › *API Tokens* › *Create Token*, modello **Edit zone DNS**: aggiungi il permesso **Zone › Zone › Read** e scegli solo i tuoi domini di posta. Salva il token: ti serve al passo 8. Mai la *Global API Key*.
 
 ### Senza Cloudflare {#names-direct}
@@ -120,7 +120,7 @@ Entra nel server e diventa root: `ssh anna@203.0.113.10`, poi `su -`. I comandi 
 
    Se ha installato qualcosa, riavvia con `shutdown -r now` e rientra. Se dice «No updates are available», va già bene così.
 
-2. **I pacchetti.** La prima volta `pkg` chiede di installarsi: rispondi `y`.
+2. **I pacchetti.** `pkg` chiede prima di cambiare qualcosa, qui e nel punto dopo; la prima volta chiede anche di installarsi. Rispondi `y` ogni volta.
 
    ```
    pkg update && pkg upgrade
@@ -174,7 +174,7 @@ Entra nel server e diventa root: `ssh anna@203.0.113.10`, poi `su -`. I comandi 
 cd /home/panel && java -jar daemoxcp-mail.jar --lang it
 ```
 
-**Segui la riga in alto**: dice sempre il prossimo passo. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
+**Segui la riga in alto**: dopo l'opzione 1, che fai per prima, dice il prossimo passo ancora da fare. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
 
 1. **1) Fuso orario, orologio (NTP) e risolutore DNS.** Scegli il fuso dalla lista: la zona, poi la città.
 2. **2) Modifica la configurazione del pannello.** Scegli *Una domanda alla volta*: il nome `mail1.example.net`, il suo certificato, la chiave. Li incolli. Ogni risposta viene controllata subito. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.

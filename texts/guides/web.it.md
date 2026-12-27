@@ -24,7 +24,7 @@ Fai i passi in quest'ordine: ognuno si appoggia a quelli prima. Sul server ci vu
 | Il certificato del pannello | uno gratuito di Cloudflare, valido fino a 15 anni | uno tuo, di un'autorità che il browser riconosce: quando scade lo cambi tu |
 | I record DNS dei siti | li può scrivere il pannello | li scrivi tu |
 | I certificati dei siti | Let's Encrypt, chiesti e rinnovati dal pannello | uno tuo per ogni sito: quando scade lo cambi tu |
-| `http://` che porta a `https://` | lo fa Cloudflare | lo fa il server: si accende *Porta 80* nelle *Impostazioni* |
+| `http://` che porta a `https://` | lo fa Cloudflare, con *Always Use HTTPS* acceso lì | lo fa il server: si accende *Porta 80* nelle *Impostazioni* |
 
 Tieni per il pannello un dominio, o almeno un nome, che non sia quello di un sito.
 
@@ -34,7 +34,7 @@ Tieni per il pannello un dominio, o almeno un nome, che non sia quello di un sit
 
 1. Nel tuo dominio, *DNS*: aggiungi un record **A**, nome `web1`, contenuto `203.0.113.10`, stato del proxy **Proxy** (nuvola arancione).
 2. *SSL/TLS*: la modalità di cifratura **Full (strict)**.
-3. *SSL/TLS* › *Origin Server* › *Create Certificate*: il nome è `web1.example.net`, il resto va bene com'è. Cloudflare mostra il certificato e la sua chiave **una volta sola**: salvali in due file. Li incollerai nel menu, al passo 6.
+3. *SSL/TLS* › *Origin Server* › *Create Certificate*: il nome è `web1.example.net`, il resto va bene com'è. Cloudflare mostra la chiave privata **solo qui, mai più**: salva certificato e chiave in due file. Li incollerai nel menu, al passo 6.
 
 ### Senza Cloudflare {#name-direct}
 
@@ -80,7 +80,7 @@ Su Hetzner Cloud si fa così:
 Non devi scrivere nessuna regola: vai avanti, ci pensa pf. Sappi però queste cose:
 
 - **Il pannello, con Cloudflare.** pf fa entrare sulla 2096 solo gli indirizzi di Cloudflare: chi prova con l'indirizzo del server non riceve risposta.
-- **Il pannello, senza Cloudflare.** La 2096 resta aperta a tutti: chiunque può vedere la pagina di accesso, ma senza la tua passkey, o un codice preso dal server, non entra. Per non farla vedere a nessuno, metti il nome del pannello dietro Cloudflare: basta il piano gratuito.
+- **Il pannello, senza Cloudflare.** La 2096 resta aperta a tutti: chiunque può vedere la pagina di accesso, ma senza la tua passkey, o un codice preso dal server, non entra. Per non farla vedere a nessun altro, metti il nome del pannello dietro Cloudflare e aggiungi la regola del passo 8: basta il piano gratuito.
 - **SSH.** La porta 22 la vedono tutti: per questo si deve entrare [solo con la chiave](page:install-freebsd#ssh), con le password spente.
 
 ## 4. FreeBSD aggiornato e Java {#java}
@@ -95,7 +95,7 @@ Entra nel server e diventa root: `ssh anna@203.0.113.10`, poi `su -`. I comandi 
 
    Se ha installato qualcosa, riavvia con `shutdown -r now` e rientra. Se dice «No updates are available», va già bene così.
 
-2. **I pacchetti.** La prima volta `pkg` chiede di installarsi: rispondi `y`.
+2. **I pacchetti.** `pkg` chiede prima di cambiare qualcosa, qui e nel punto dopo; la prima volta chiede anche di installarsi. Rispondi `y` ogni volta.
 
    ```
    pkg update && pkg upgrade
@@ -159,13 +159,13 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang it
 
 @image web-terminal-menu | Il menu di DaemoxCP Web nel terminale, con le opzioni da 1 a 9
 
-**Segui la riga in alto**: dice sempre il prossimo passo. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
+**Segui la riga in alto**: dopo l'opzione 1, che fai per prima, dice il prossimo passo ancora da fare. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla* o *No*: Tab fino a *OK* o *Sì*, poi Invio.
 
 1. **1) Fuso orario e DNS di Cloudflare.** Scegli il fuso dalla lista: la zona, poi la città. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
 2. **2) Modifica i dati del pannello.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu: un nome utente e, se vuoi, la tua email. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
 3. **3) Installa Nginx (+ PHP 8.4 nella sua jail)**, poi **4) Installa MySQL 8.4.** Qualche minuto di download ciascuno.
 4. **5) Installa Kafka (KRaft) + Debezium** solo se sai che ti serve: altrimenti saltalo.
-5. **7) Codice di accesso di emergenza.** Crea il primo amministratore e mostra un **codice di 12 cifre**, valido 15 minuti. Se scade, la stessa opzione ne dà un altro.
+5. **7) Codice di accesso di emergenza.** Mostra un **codice di 12 cifre** per l'utente che hai scritto nell'opzione 2, valido 15 minuti. Se scade, la stessa opzione ne dà un altro.
 6. **8) Avvia il server web del pannello.** Resta acceso in questa finestra: lasciala aperta.
 
 Se la connessione cade a metà di un'installazione, rientra e scegli di nuovo la stessa opzione.

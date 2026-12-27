@@ -24,7 +24,7 @@ Take the steps in this order: each rests on those before it. On the server it ta
 | The panel's certificate | a free one from Cloudflare, valid for up to 15 years | one of yours, from an authority the browser trusts: when it expires you change it |
 | The sites' DNS records | the panel can write them | you write them |
 | The sites' certificates | Let's Encrypt, asked for and renewed by the panel | one of yours for each site: when it expires you change it |
-| `http://` that leads to `https://` | Cloudflare does it | the server does it: turn on *Port 80* in *Settings* |
+| `http://` that leads to `https://` | Cloudflare does it, with *Always Use HTTPS* turned on there | the server does it: turn on *Port 80* in *Settings* |
 
 Keep for the panel a domain, or at least a name, that is not a site's.
 
@@ -34,7 +34,7 @@ Keep for the panel a domain, or at least a name, that is not a site's.
 
 1. In your domain, *DNS*: add an **A** record, name `web1`, content `203.0.113.10`, proxy status **Proxied** (orange cloud).
 2. *SSL/TLS*: the encryption mode **Full (strict)**.
-3. *SSL/TLS* › *Origin Server* › *Create Certificate*: the name is `web1.example.net`, the rest is fine as it is. Cloudflare shows the certificate and its key **only once**: save them in two files. You will paste them into the menu, in step 6.
+3. *SSL/TLS* › *Origin Server* › *Create Certificate*: the name is `web1.example.net`, the rest is fine as it is. Cloudflare shows the private key **only here, never again**: save certificate and key in two files. You will paste them into the menu, in step 6.
 
 ### Without Cloudflare {#name-direct}
 
@@ -80,7 +80,7 @@ On Hetzner Cloud it goes like this:
 You do not have to write any rule: go on, pf takes care of it. But know this:
 
 - **The panel, with Cloudflare.** pf lets only Cloudflare's addresses in on 2096: whoever tries with the server's address gets no answer.
-- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody, put the panel's name behind Cloudflare: the free plan is enough.
+- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody else, put the panel's name behind Cloudflare and add the rule of step 8: the free plan is enough.
 - **SSH.** Everyone sees port 22: that is why you must get in [only with the key](page:install-freebsd#ssh), with passwords turned off.
 
 ## 4. FreeBSD up to date, and Java {#java}
@@ -95,7 +95,7 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
 
    If it installed something, restart with `shutdown -r now` and come back in. If it says "No updates are available", it is already fine.
 
-2. **The packages.** The first time `pkg` asks to install itself: answer `y`.
+2. **The packages.** `pkg` asks before it changes anything, here and in the next point; the first time it asks to install itself too. Answer `y` each time.
 
    ```
    pkg update && pkg upgrade
@@ -159,13 +159,13 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang en
 
 @image web-terminal-menu | The menu of DaemoxCP Web in the terminal, with options 1 to 9
 
-**Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
+**Follow the line at the top**: after option 1, which you do first, it says the next step still to do. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* or *No* is selected: Tab to *OK* or *Yes*, then Enter.
 
 1. **1) Time zone and Cloudflare DNS.** Choose the time zone from the list: the area, then the city. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
 2. **2) Edit the panel data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you: a user name and, if you like, your email. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
 3. **3) Install Nginx (+ PHP 8.4 in its jail)**, then **4) Install MySQL 8.4.** A few minutes of downloads each.
 4. **5) Install Kafka (KRaft) + Debezium** only if you know you need it: otherwise skip it.
-5. **7) Emergency access code.** It creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
+5. **7) Emergency access code.** It shows a **12-digit code** for the user you wrote in option 2, valid for 15 minutes. If it expires, the same option gives another.
 6. **8) Start the panel web server.** It stays on in this window: leave it open.
 
 If the connection drops halfway through an installation, come back in and choose the same option again.

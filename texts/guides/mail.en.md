@@ -40,7 +40,7 @@ The mail name must be different from the other two.
 
 1. **The reverse DNS.** Set the reverse DNS (PTR) of the server's address to `mail.example.com`, and the IPv6 one's too if you use it. At Hetzner Cloud: the server, *Networking*, the button next to the address. Without it, many servers refuse your mail or mark it as spam.
 
-2. **Outgoing ports 25 and 465.** Many providers keep them closed. Hetzner Cloud opens them on request, after the first invoice is paid: write to their support that it is a mail server. Until then mail arrives, but what you send stays in the queue.
+2. **Outgoing ports 25 and 465.** Many providers keep them closed. Hetzner Cloud opens them on request, after a month as a customer and with the first invoice paid: say in the request that it is a mail server. Until then mail arrives, but what you send stays in the queue.
 
 ### The firewall {#firewall}
 
@@ -80,7 +80,7 @@ On Hetzner Cloud it goes like this:
 You do not have to write any rule: go on, pf takes care of it. But know this:
 
 - **The panel, with Cloudflare.** pf lets only Cloudflare's addresses in on 2096: whoever tries with the server's address gets no answer.
-- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody, put the panel's name behind Cloudflare: the free plan is enough.
+- **The panel, without Cloudflare.** 2096 stays open to everyone: anyone can see the sign-in page, but without your passkey, or a code taken from the server, nobody gets in. To show it to nobody else, put the panel's name behind Cloudflare and add the rule of step 9: the free plan is enough.
 - **The webmail.** It is open to everyone, so that the owners of the mailboxes can enter.
 - **SSH.** Everyone sees port 22: that is why you must get in [only with the key](page:install-freebsd#ssh), with passwords turned off.
 
@@ -101,7 +101,7 @@ The MX record goes in every domain whose mail you receive. The other records, SP
 ### With Cloudflare {#names-cloudflare}
 
 1. *SSL/TLS*: the encryption mode **Full (strict)**, in both domains.
-2. *SSL/TLS* › *Origin Server* › *Create Certificate*, once in each domain: one for `mail1.example.net` and one for `webmail.example.com`. Cloudflare shows certificate and key **only once**: save each in two files.
+2. *SSL/TLS* › *Origin Server* › *Create Certificate*, once in each domain: one for `mail1.example.net` and one for `webmail.example.com`. Cloudflare shows the private key **only here, never again**: save certificate and key of each in two files.
 3. *My Profile* › *API Tokens* › *Create Token*, template **Edit zone DNS**: add the permission **Zone › Zone › Read** and choose only your mail domains. Save the token: you need it in step 8. Never the *Global API Key*.
 
 ### Without Cloudflare {#names-direct}
@@ -120,7 +120,7 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
 
    If it installed something, restart with `shutdown -r now` and come back in. If it says "No updates are available", it is already fine.
 
-2. **The packages.** The first time `pkg` asks to install itself: answer `y`.
+2. **The packages.** `pkg` asks before it changes anything, here and in the next point; the first time it asks to install itself too. Answer `y` each time.
 
    ```
    pkg update && pkg upgrade
@@ -174,7 +174,7 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
 cd /home/panel && java -jar daemoxcp-mail.jar --lang en
 ```
 
-**Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
+**Follow the line at the top**: after option 1, which you do first, it says the next step still to do. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
 
 1. **1) Time zone, clock (NTP) and DNS resolver.** Choose the time zone from the list: the area, then the city.
 2. **2) Edit Panel Configuration.** Choose *One question at a time*: the name `mail1.example.net`, its certificate, the key. You paste them. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
