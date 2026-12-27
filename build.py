@@ -448,6 +448,7 @@ def crumbs(lang, name):
             "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": a, "item": SITE + url(lang, k)} for n, (a, k) in enumerate(at)]}
 
 
+GOOGLE = "google78e88de56b49bd2b.html"
 VERSION = json.loads(VERSIONS.read_text()) if VERSIONS.exists() else {}
 GUIDE = {l: {g: read_guide(g, l) for g in GUIDES} for l in LANGS}
 
@@ -490,6 +491,8 @@ def main():
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     (OUT / ".nojekyll").write_text("")
+    # Google Search Console asks for this file to know whose site it is, and looks for it again from time to time: it stays.
+    (OUT / GOOGLE).write_text(f"google-site-verification: {GOOGLE}")
 
 
 main()
