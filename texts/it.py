@@ -3,7 +3,7 @@ WEB, MAIL = "https://github.com/DaemoxCP/DaemoxCP-web", "https://github.com/Daem
 
 COMMON = dict(
     skip="Vai al contenuto", menu="Principale", home="Home", logo="Il logo di DaemoxCP: un server rosso con le corna", web="DaemoxCP Web", mail="DaemoxCP Mail", install="Installazione",
-    name="Italiano", language="Lingua", support="Donazioni", version="Versione", to_dark="Passa al tema scuro", to_light="Passa al tema chiaro", footer_help="Aiuto e novità", changes="Le versioni", source="Codice sorgente su GitHub", releases="Scarica",
+    name="Italiano", language="Lingua", whole_picture="Apri l'immagine intera", support="Donazioni", version="Versione", to_dark="Passa al tema scuro", to_light="Passa al tema chiaro", footer_help="Aiuto e novità", changes="Le versioni", source="Codice sorgente su GitHub", releases="Scarica",
     screenshots="Com'è fatto", runs="Che cosa gira, e con quale utente", runs_what="Che cosa", runs_who="Gira come", needs="Che cosa serve",
     needs_what="Che cosa", needs_how="Quanto serve", readme="Tutto quello che fa, su GitHub", how_install="Installalo, passo per passo", written="Scritta", changed="Ultima modifica", toc="In questa pagina", footer_code="Codice", footer_pages="Pagine",
     donations="Accetto donazioni, da questi link:", coffee="Offrimi un caffè", licence="Software libero: GNU AGPL, solo versione 3",

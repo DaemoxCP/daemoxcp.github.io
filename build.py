@@ -59,12 +59,13 @@ def shot(panel, name, lang, alt):
     f = f"{panel}-{name}-{lang}.webp"
     if not (OUT / "images" / f).exists(): return ""
     w, h = size(f)
-    return f'<img src="/images/{f}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy">'
+    # On a phone a panel's page is too small to be read: touched, the picture opens in its own size.
+    return f'<a class="shot" href="/images/{f}" title="{html.escape(TEXTS[lang]["COMMON"]["whole_picture"])}"><img src="/images/{f}" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy"></a>'
 
 
 def themed(light, dark):
     """Two pictures, one for each theme: the style shows the right one, and the browser loads only that one."""
-    return light.replace("<img ", '<img data-on="light" ', 1) + dark.replace("<img ", '<img data-on="dark" ', 1)
+    return "".join(re.sub(r"^<(\w+) ", rf'<\1 data-on="{tone}" ', picture, count=1) for tone, picture in (("light", light), ("dark", dark)))
 
 
 def home_shot(panel, lang, alt):
