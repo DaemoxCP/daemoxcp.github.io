@@ -204,7 +204,7 @@ Sign in to the panel again. From now on it comes back by itself after every rest
 2. **SSL certificates** page: write your email for Let's Encrypt and press **Install acme.sh**.
 3. **Domains** page: **Add domain**, once for each mail domain.
 4. **DNS** page, with the domain chosen at the top:
-   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs;
+   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs. The first time it is DMARC, which needs the domain's `dmarc@` address for its reports: make it on the same page with *Create the mailbox* or *Create the forwarding*, then press **Set up everything** again;
    - **without Cloudflare** copy each record it shows where you keep the DNS, and check again until all of them are right. Then, in **SSL certificates**, ask for the one of `mail.example.com`.
 
 If the domain already has an SPF, DKIM or DMARC record, the panel does not overwrite it: it tells you what to change.

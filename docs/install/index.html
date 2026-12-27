@@ -29,7 +29,7 @@
 <script src="/assets/langs.js" defer></script>
 <script src="/assets/dates.js" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to install DaemoxCP on FreeBSD", "description": "Three step-by-step guides: FreeBSD 15.2 on your server, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.", "url": "https://daemoxcp.github.io/install/", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to install DaemoxCP on FreeBSD", "description": "Three step-by-step guides: FreeBSD 15.2 on your server, then DaemoxCP Web or DaemoxCP Mail, with every command to copy. With Cloudflare or without.", "url": "https://daemoxcp.github.io/install/", "inLanguage": "en", "datePublished": "2026-12-23", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
@@ -44,14 +44,14 @@
 <main id="content" tabindex="-1">
 <section class="first"><div class="wide">
 <h1>Installing DaemoxCP</h1>
-<p class="lead">From an empty machine to a panel that comes back by itself after every restart. Each guide has every command to copy, every question you will be asked and the answer to give.</p>
-<p class="dates"><span>Written: <time datetime="2026-12-23">23 December 2026</time></span> <span>Last changed: <time datetime="2026-12-25" data-ago>25 December 2026</time></span></p>
+<p class="lead">From an empty machine to a panel that comes back by itself after every restart. Each guide has the commands to copy, and the questions of the installer or of the menu with the answer to give.</p>
+<p class="dates"><span>Written: <time datetime="2026-12-23">23 December 2026</time></span> <span>Last changed: <time datetime="2026-12-27" data-ago>27 December 2026</time></span></p>
 <h2>The guides</h2>
 <ul class="cards"><li><h3><a href="/install/freebsd/">First: FreeBSD 15.2 on your server</a></h3><p>Only if your server does not have it yet. How the installer is started depends on your provider; the screens, and the answers to give, are the same everywhere. If the server already has FreeBSD and nothing else on it, go on to the next guide.</p></li><li><h3><a href="/install/web/">Then, for the sites: DaemoxCP Web</a></h3><p>nginx, PHP in jails, MySQL and the panel, up to the first site.</p></li><li><h3><a href="/install/mail/">Or, for the mail: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail and the panel, up to the first message sent and received.</p></li></ul>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Before you start</h2>
-<div class="pairs"><div><h3>A clean server</h3><p>You rent it from the provider you like, or use a virtual machine to try. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed. One is enough: two are only for those who want both panels.</p></div><div><h3>Cloudflare: recommended, not required</h3><p>It saves work: DNS records, certificates, and a panel only you can see. Each guide shows the way with it and the way without.</p></div><div><h3>A domain only for the panels</h3><p>Not compulsory, but safer: one rule closes it to everyone but you, and no site can be closed, nor a panel left open, by mistake.</p></div><div><h3>The firewall</h3><p>Some providers have one of their own, which stops requests before they reach the server: if there is one, use it, with the table in each guide. If there is none, pf takes care of it: FreeBSD's own firewall, which the panel keeps in order by itself.</p></div></div>
+<div class="pairs"><div><h3>A clean server</h3><p>You rent it from the provider you like, or use a virtual machine to try. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed. One is enough: two are only for those who want both panels.</p></div><div><h3>Cloudflare: recommended, not required</h3><p>It saves work: DNS records, certificates, and a panel only you can see. Each panel's guide shows the way with it and the way without.</p></div><div><h3>A domain only for the panels</h3><p>Not compulsory, but safer: one rule closes it to everyone but you, and no site can be closed, nor a panel left open, by mistake.</p></div><div><h3>The firewall</h3><p>Some providers have one of their own, which stops requests before they reach the server: if there is one, use it, with the table in your panel's guide. If there is none, pf takes care of it: FreeBSD's own firewall, which the panel keeps in order by itself.</p></div></div>
 </div></section>
 <section><div class="wide">
 <h2>Who reaches the panel, the way we recommend</h2>
@@ -60,7 +60,7 @@
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>What happens, in short</h2>
-<ol class="steps"><li><h3>Java and the panel</h3><p>Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right.</p></li><li><h3>The terminal menu</h3><p>It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. Its first line always says the next step.</p></li><li><h3>The first sign-in</h3><p>With a code from the server's console, once. Then you register a passkey.</p></li><li><h3>The start with the server</h3><p>One button, and the panel comes back by itself after every restart.</p></li></ol>
+<ol class="steps"><li><h3>Java and the panel</h3><p>Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right.</p></li><li><h3>The terminal menu</h3><p>It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. You do the time zone first; from then on the line at the top says the next step still to do.</p></li><li><h3>The first sign-in</h3><p>With a code from the server's console, once. Then you register a passkey.</p></li><li><h3>The start with the server</h3><p>One button, and the panel comes back by itself after every restart.</p></li></ol>
 </div></section>
 <section><div class="wide">
 <h2>If something is not right</h2>

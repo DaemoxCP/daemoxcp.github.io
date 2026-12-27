@@ -175,7 +175,7 @@ Se la connessione cade a metà di un'installazione, rientra e scegli di nuovo la
 1. Nel browser apri `https://web1.example.net:2096`. Scegli **Codice dalla console del server** e scrivi il codice.
 2. In **Account** registra una passkey: l'impronta, il volto, il PIN del dispositivo o una chiave hardware. Meglio due, su due dispositivi.
 3. Nella pagina **Server**, riquadro **Avvio automatico del pannello**: premi **Installa**, poi **Installa e abilita**. Prima ti chiede di confermare chi sei.
-4. Torna nel terminale, premi Invio per fermare il pannello, esci dal menu e avvialo come servizio:
+4. Torna nel terminale e premi Invio: il pannello si ferma, e con lui si chiude anche il menu. Poi avvialo come servizio:
 
    ```
    service daemoxcp_web start

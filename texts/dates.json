@@ -1,13 +1,13 @@
 {
  "install": {
   "en": {
-   "changed": "2026-12-25",
-   "words": "397dcb257ebfdd05c4fe7efe24ac9903c40028c420b0c166bf98824446e35674",
+   "changed": "2026-12-27",
+   "words": "462dc3b2587d42ba21ac110fe1b5a145a3cb4c54716a888eb8a6b288077a2ca1",
    "written": "2026-12-23"
   },
   "it": {
-   "changed": "2026-12-25",
-   "words": "fd9ef82e78fb2cd7627a38f3462b96245aff87e9c23e36d5a9fc2038f02de567",
+   "changed": "2026-12-27",
+   "words": "77c02cf98d57ee4d62341a9ea5d74dce3266a398717f02ff5889b7845368f40c",
    "written": "2026-12-23"
   }
  },
@@ -26,24 +26,24 @@
  "install-mail": {
   "en": {
    "changed": "2026-12-27",
-   "words": "fb539fa8fd72d841204746e2dd0fa83245db978b271849ae2b651597bce21fdc",
+   "words": "b9756c05f949a4b44eac71b9490d31e637d325b8f6b52b239bd060b0f638a3e5",
    "written": "2026-12-25"
   },
   "it": {
    "changed": "2026-12-27",
-   "words": "ca7f163df4f55d54461a37b723600ecc42342a09c9e0261034675d1fe7eb6fcf",
+   "words": "4d2d6031109d8d6f374c1b33ccdd4b154fe6b85d5facc8b66d0bf9b875e400ec",
    "written": "2026-12-25"
   }
  },
  "install-web": {
   "en": {
    "changed": "2026-12-27",
-   "words": "68d174ad680853b7e924bb8a36cb1bcd6f94dca71d4a055c67f722a066e5684b",
+   "words": "53b2b0848ef9497970e189d3b23285b9c685fed85c93e03b87834eff7ec87535",
    "written": "2026-12-25"
   },
   "it": {
    "changed": "2026-12-27",
-   "words": "859f01ffa9e59e418ffb050e14bde2b9f3bcaa9f7492131600098d44fbecd1ed",
+   "words": "a4e3f4bb4eae7395c4327487f67dd914ba440acbc667746028b707b9a99724c4",
    "written": "2026-12-25"
   }
  }

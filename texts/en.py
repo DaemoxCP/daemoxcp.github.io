@@ -34,7 +34,7 @@ HOME = dict(
     quick_go="Open the guides, step by step",
     how="How they work",
     how_items=[
-        ("FreeBSD's own packages", "Each service comes from FreeBSD's packages or from FreeBSD itself, is started by <code>rc.d</code> and keeps its configuration where FreeBSD puts it, for most of them in <code>/usr/local/etc</code>. Only Debezium, which is optional, comes from elsewhere. Who knows FreeBSD finds nothing unusual on the machine."),
+        ("FreeBSD's own packages", "Each service comes from FreeBSD's packages or from FreeBSD itself, is started by <code>rc.d</code> and keeps its configuration where FreeBSD puts it, for most of them in <code>/usr/local/etc</code>; only the sites' nginx files are in the panel's folder. Only Debezium, which is optional, comes from elsewhere. Who knows FreeBSD finds nothing unusual on the machine."),
         ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
         ("Root does as little as it can", "The part that answers the browser is not root. The part that is root does only a closed list of operations, asked from inside the server by the panel's other parts and, on a mail server, by Postfix. It opens no network port, except port 80 on a mail server without Cloudflare, while it asks Let's Encrypt for a certificate."),

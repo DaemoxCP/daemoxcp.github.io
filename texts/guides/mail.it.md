@@ -204,7 +204,7 @@ Rientra nel pannello col browser. Da adesso torna da solo dopo ogni riavvio: pro
 2. Pagina **Certificati SSL**: scrivi la tua email per Let's Encrypt e premi **Installa acme.sh**.
 3. Pagina **Domini**: **Aggiungi dominio**, una volta per ogni dominio di posta.
 4. Pagina **DNS**, col dominio scelto in alto:
-   - **con Cloudflare** premi **Configura tutto**: scrive i record e chiede i certificati. Ogni passo ha una riga col suo esito, e se uno non riesce dice che cosa gli serve;
+   - **con Cloudflare** premi **Configura tutto**: scrive i record e chiede i certificati. Ogni passo ha una riga col suo esito, e se uno non riesce dice che cosa gli serve. La prima volta è DMARC, che per i suoi rapporti vuole l'indirizzo `dmarc@` del dominio: crealo nella stessa pagina con *Crea la casella* o *Crea l'inoltro*, poi premi di nuovo **Configura tutto**;
    - **senza Cloudflare** copia ogni record mostrato dove tieni il DNS, e ricontrolla finché sono tutti a posto. Poi, in **Certificati SSL**, chiedi quello di `mail.example.com`.
 
 Se il dominio ha già un record SPF, DKIM o DMARC, il pannello non lo sovrascrive: ti dice che cosa cambiare.

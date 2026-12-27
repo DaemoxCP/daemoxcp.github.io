@@ -175,7 +175,7 @@ If the connection drops halfway through an installation, come back in and choose
 1. In the browser open `https://web1.example.net:2096`. Choose **Code from the server console** and type the code.
 2. In **Account** register a passkey: your fingerprint, your face, the device's PIN or a hardware key. Better two, on two devices.
 3. On the **Server** page, box **Panel autostart**: press **Install**, then **Install and enable**. It asks you to confirm who you are first.
-4. Go back to the terminal, press Enter to stop the panel, leave the menu and start it as a service:
+4. Go back to the terminal and press Enter: the panel stops, and the menu closes with it. Then start it as a service:
 
    ```
    service daemoxcp_web start

@@ -29,7 +29,7 @@
 <script src="/assets/langs.js" defer></script>
 <script src="/assets/dates.js" defer></script>
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Come installare DaemoxCP su FreeBSD", "description": "Tre guide passo per passo: FreeBSD 15.2 sul tuo server, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.", "url": "https://daemoxcp.github.io/it/install/", "inLanguage": "it", "datePublished": "2026-12-23", "dateModified": "2026-12-25", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Come installare DaemoxCP su FreeBSD", "description": "Tre guide passo per passo: FreeBSD 15.2 sul tuo server, poi DaemoxCP Web o DaemoxCP Mail, con ogni comando da copiare. Con Cloudflare o senza.", "url": "https://daemoxcp.github.io/it/install/", "inLanguage": "it", "datePublished": "2026-12-23", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Pietro Giuseppe D'Amico"}}</script>
 </head>
 <body>
 <a class="skip" href="#content">Vai al contenuto</a>
@@ -44,14 +44,14 @@
 <main id="content" tabindex="-1">
 <section class="first"><div class="wide">
 <h1>Installare DaemoxCP</h1>
-<p class="lead">Da una macchina vuota a un pannello che torna da solo dopo ogni riavvio. In ogni guida ci sono tutti i comandi da copiare, tutte le domande che ti vengono fatte e la risposta da dare.</p>
-<p class="dates"><span>Scritta: <time datetime="2026-12-23">23 dicembre 2026</time></span> <span>Ultima modifica: <time datetime="2026-12-25" data-ago>25 dicembre 2026</time></span></p>
+<p class="lead">Da una macchina vuota a un pannello che torna da solo dopo ogni riavvio. In ogni guida ci sono i comandi da copiare, e le domande dell'installatore o del menu con la risposta da dare.</p>
+<p class="dates"><span>Scritta: <time datetime="2026-12-23">23 dicembre 2026</time></span> <span>Ultima modifica: <time datetime="2026-12-27" data-ago>27 dicembre 2026</time></span></p>
 <h2>Le guide</h2>
 <ul class="cards"><li><h3><a href="/it/install/freebsd/">Prima: FreeBSD 15.2 sul tuo server</a></h3><p>Solo se sul tuo server non c'è ancora. Come si fa partire l'installatore dipende dal tuo fornitore; le schermate, e le risposte da dare, sono le stesse ovunque. Se il server ha già FreeBSD e nient'altro sopra, passa alla guida dopo.</p></li><li><h3><a href="/it/install/web/">Poi, per i siti: DaemoxCP Web</a></h3><p>nginx, PHP in jail, MySQL e il pannello, fino al primo sito.</p></li><li><h3><a href="/it/install/mail/">Oppure, per la posta: DaemoxCP Mail</a></h3><p>Postfix, Dovecot, antispam, webmail e il pannello, fino al primo messaggio spedito e ricevuto.</p></li></ul>
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Prima di cominciare</h2>
-<div class="pairs"><div><h3>Un server pulito</h3><p>Lo prendi dal fornitore che vuoi, oppure usi una macchina virtuale per provare. Deve avere FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato. Uno basta: due servono solo a chi vuole tutti e due i pannelli.</p></div><div><h3>Cloudflare: consigliato, non obbligatorio</h3><p>Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. Ogni guida mostra la strada con Cloudflare e quella senza.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall</h3><p>Alcuni fornitori ne hanno uno loro, che ferma le richieste prima che arrivino al server: se c'è, usalo, con la tabella che trovi in ogni guida. Se non c'è, ci pensa pf, il firewall di FreeBSD, che il pannello tiene in ordine da solo.</p></div></div>
+<div class="pairs"><div><h3>Un server pulito</h3><p>Lo prendi dal fornitore che vuoi, oppure usi una macchina virtuale per provare. Deve avere FreeBSD 15.1 o successivo, su ZFS, e nient'altro installato. Uno basta: due servono solo a chi vuole tutti e due i pannelli.</p></div><div><h3>Cloudflare: consigliato, non obbligatorio</h3><p>Risparmia lavoro: record DNS, certificati, e un pannello che vedi solo tu. La guida di ogni pannello mostra la strada con Cloudflare e quella senza.</p></div><div><h3>Un dominio solo per i pannelli</h3><p>Non è obbligatorio, ma è più sicuro: una sola regola lo chiude a tutti tranne te, e nessun sito può restare chiuso, né un pannello aperto, per sbaglio.</p></div><div><h3>Il firewall</h3><p>Alcuni fornitori ne hanno uno loro, che ferma le richieste prima che arrivino al server: se c'è, usalo, con la tabella che trovi nella guida del tuo pannello. Se non c'è, ci pensa pf, il firewall di FreeBSD, che il pannello tiene in ordine da solo.</p></div></div>
 </div></section>
 <section><div class="wide">
 <h2>Chi arriva al pannello, con la strada che consigliamo</h2>
@@ -60,7 +60,7 @@
 </div></section>
 <section class="tinted"><div class="wide">
 <h2>Che cosa succede, in breve</h2>
-<ol class="steps"><li><h3>Java e il pannello</h3><p>Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta.</p></li><li><h3>Il menu del terminale</h3><p>Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. La prima riga dice sempre il passo successivo.</p></li><li><h3>Il primo accesso</h3><p>Con un codice dalla console del server, una volta sola. Poi registri una passkey.</p></li><li><h3>L'avvio insieme al server</h3><p>Un pulsante, e il pannello torna da solo dopo ogni riavvio.</p></li></ol>
+<ol class="steps"><li><h3>Java e il pannello</h3><p>Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta.</p></li><li><h3>Il menu del terminale</h3><p>Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. Per primo fai il fuso orario; da lì in poi la riga in alto dice il passo ancora da fare.</p></li><li><h3>Il primo accesso</h3><p>Con un codice dalla console del server, una volta sola. Poi registri una passkey.</p></li><li><h3>L'avvio insieme al server</h3><p>Un pulsante, e il pannello torna da solo dopo ogni riavvio.</p></li></ol>
 </div></section>
 <section><div class="wide">
 <h2>Se qualcosa non va</h2>
