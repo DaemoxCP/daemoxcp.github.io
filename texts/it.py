@@ -37,7 +37,7 @@ HOME = dict(
         ("I pacchetti di FreeBSD", "Ogni servizio arriva dai pacchetti di FreeBSD, è avviato da <code>rc.d</code> e tiene la configurazione in <code>/usr/local/etc</code>. Solo Debezium, che è facoltativo, non è fra quei pacchetti. Chi conosce FreeBSD non trova niente di strano sulla macchina."),
         ("Provato prima di essere usato", "Quello che un pannello scrive per nginx, per il firewall, per PHP e MySQL o per Postfix e Dovecot viene controllato dal programma che lo legge, e rimesso com'era se quel programma lo rifiuta."),
         ("Nessuna password per entrare", "Una passkey, un codice monouso via email, o un codice dalla console del server. Non c'è una password predefinita, perché non c'è nessuna password."),
-        ("Root fa il meno possibile", "La parte che risponde al browser non è root. Quella che è root parla solo con le altre parti del pannello, e fa solo un elenco chiuso di operazioni."),
+        ("Root fa il meno possibile", "La parte che risponde al browser non è root. Quella che è root non apre nessuna porta di rete, prende richieste solo dalle altre parti del pannello, e fa solo un elenco chiuso di operazioni."),
         ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Solo un ban di fail2ban lo riguarda: un indirizzo che sbaglia troppe volte l'accesso al pannello resta fuori da tutte le porte per un po', SSH compreso."),
         ("Un controllo di tutta l'installazione", "Il pannello guarda sé stesso e dice, punto per punto, che cosa va, che cosa non va e che cosa fare. Non cambia niente."),
     ],
@@ -45,8 +45,8 @@ HOME = dict(
     update_lead="Per il pannello, per i pacchetti di FreeBSD e per il sistema stesso, in quest'ordine:",
     update_steps=[
         ("La firma", "La pagina <em>Aggiornamenti</em> installa una versione nuova del pannello solo se la sua firma Ed25519 è giusta."),
-        ("La strada per tornare indietro", "Il sistema viene tenuto com'è adesso, in un boot environment di ZFS. I file dei siti ne restano fuori: tornando indietro non tornano indietro anche loro."),
-        ("L'aggiornamento", "Se cade la connessione va avanti. Se manca la corrente, pacchetti e sistema riprendono alla ripartenza; l'aggiornamento del pannello o è completo, o non ha cambiato niente."),
+        ("La strada per tornare indietro", "Il sistema viene tenuto com'è adesso, in un boot environment di ZFS. In un'installazione normale ne fanno parte anche i database e, su un server di posta, la posta: se torni indietro tornano indietro anche loro, quindi salva prima quello che è stato scritto dopo. I file dei siti ne sono fuori e restano come sono."),
+        ("L'aggiornamento", "Se cade la connessione va avanti. Se manca la corrente, pacchetti e sistema riprendono alla ripartenza; solo pochi passaggi grandi, come MySQL da 8.0 a 8.4, non riprendono, perché ognuno ha la sua copia e la sua strada per tornare indietro. Se era l'aggiornamento del pannello, trovi la versione di prima o quella nuova, mai una a metà, e la pagina <em>Aggiornamenti</em> dice che si è interrotto e come vedere dove."),
         ("I controlli", "Ogni servizio deve rispondere di nuovo. Se uno non risponde, il pannello dice quale, e come tornare indietro."),
     ],
     faq="Domande",
@@ -131,7 +131,7 @@ MAIL_PAGE = dict(
                ("Le caselle", "<code>vmail</code>"), ("La webmail", "<code>roundcube</code>"), ("Il compilatore dei filtri", "<code>sievec</code>"), ("Il programma che chiede i certificati", "<code>acme</code>")],
     runs_note="Col pannello avviato come servizio, cioè come gira una volta installato.",
     needs_rows=[("Sistema", "FreeBSD 15.1-RELEASE o successivo, amd64 o arm64, su ZFS, installato con <em>Distribution Sets</em>"), ("Java", "OpenJDK 25, dai pacchetti di FreeBSD"),
-                ("Memoria", "4 GB"), ("Disco", "20 GB per cominciare, più la posta"), ("Rete", "un indirizzo pubblico. Perché gli altri accettino la tua posta: il suo DNS inverso impostato, e la porta 25 aperta in uscita"),
+                ("Memoria", "4 GB"), ("Disco", "20 GB per cominciare, più la posta"), ("Rete", "un indirizzo IPv4 pubblico, e anche uno IPv6 se vuoi. Perché gli altri accettino la tua posta: il suo DNS inverso impostato, e la porta 25 aperta in uscita"),
                 ("Cloudflare", "consigliato, non obbligatorio"), ("Nomi", "tre: uno per la posta, uno per la webmail, uno per il pannello"), ("Accesso", "root, da un tuo utente con una chiave SSH")],
 )
 

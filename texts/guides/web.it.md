@@ -161,12 +161,12 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang it
 
 **Segui la riga in alto**: dice sempre il prossimo passo. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla*: Tab fino a *OK*, poi Invio.
 
-1. **1) Fuso orario e DNS.** Scegli il fuso dalla lista: la zona, poi la città. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
-2. **2) I dati del pannello.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
-3. **3) nginx e PHP**, poi **4) MySQL.** Qualche minuto di download ciascuno.
-4. **5) Kafka** solo se sai che ti serve: altrimenti saltalo.
-5. **7) Codice d'accesso.** Crea il primo amministratore e mostra un **codice di 12 cifre**, valido 15 minuti. Se scade, la stessa opzione ne dà un altro.
-6. **8) Avvia il pannello.** Resta acceso in questa finestra: lasciala aperta.
+1. **1) Fuso orario e DNS di Cloudflare.** Scegli il fuso dalla lista: la zona, poi la città. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
+2. **2) Modifica i dati del pannello.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu: un nome utente e, se vuoi, la tua email. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
+3. **3) Installa Nginx (+ PHP 8.4 nella sua jail)**, poi **4) Installa MySQL 8.4.** Qualche minuto di download ciascuno.
+4. **5) Installa Kafka (KRaft) + Debezium** solo se sai che ti serve: altrimenti saltalo.
+5. **7) Codice di accesso di emergenza.** Crea il primo amministratore e mostra un **codice di 12 cifre**, valido 15 minuti. Se scade, la stessa opzione ne dà un altro.
+6. **8) Avvia il server web del pannello.** Resta acceso in questa finestra: lasciala aperta.
 
 Se la connessione cade a metà di un'installazione, rientra e scegli di nuovo la stessa opzione.
 
@@ -199,7 +199,7 @@ Rientra nel pannello col browser. Da adesso torna da solo dopo ogni riavvio: pro
 
 1. **Con Cloudflare**, se vuoi che il pannello scriva il DNS e chieda i certificati: pagina *Cloudflare*, aggiungi il tuo account con un **token API**. La pagina dice come crearlo: modello *Edit zone DNS*, permessi **Zone › DNS › Edit** e **Zone › Zone › Read**, solo per i domini dei tuoi siti.
 2. Pagina **Virtual host**: crea il sito col suo nome, la versione di PHP e il certificato. Tutto viene controllato prima di creare qualcosa.
-3. I file del sito li carichi dalla pagina *File* del pannello.
+3. I file del sito li carichi dalla pagina *Gestione dei file*.
 
 **Senza Cloudflare** crea prima il record **A** del sito, dove tieni il DNS, e tieni pronto il suo certificato.
 
@@ -217,7 +217,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --check --lang it
 |---|---|
 | Il pannello non si apre | lancia il controllo del passo 10: dice in quale punto si ferma |
 | Errore 521 o 522 di Cloudflare | il pannello è fermo, oppure il firewall del fornitore non fa entrare Cloudflare sulla 2096 |
-| Errore 525 o 526 di Cloudflare | il certificato dato al pannello non è per il suo nome, o è scaduto: rifai l'opzione 2 del menu |
+| Errore 525 o 526 di Cloudflare | il certificato dato al pannello non è per il suo nome, o è scaduto: rifai l'opzione 2 del menu, poi `service daemoxcp_web restart` |
 | La pagina di blocco di Cloudflare, e sei tu | l'indirizzo scritto in quella pagina non è nell'elenco: aggiungilo. Se è IPv6 aggiungi la tua rete, che finisce in `::/64` |
 | Il codice è scaduto, o hai perso la passkey | sul server: `cd /home/panel && java -jar daemoxcp-web.jar --access-code` |
 | Neanche SSH risponde più | dopo troppi accessi sbagliati il tuo indirizzo resta bloccato su tutte le porte per un'ora: entra da un'altra connessione, o dalla console del fornitore |

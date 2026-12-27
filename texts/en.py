@@ -37,7 +37,7 @@ HOME = dict(
         ("FreeBSD's own packages", "Each service comes from FreeBSD's packages, is started by <code>rc.d</code> and keeps its configuration in <code>/usr/local/etc</code>. Only Debezium, which is optional, is not among them. Who knows FreeBSD finds nothing unusual on the machine."),
         ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
-        ("Root does as little as it can", "The part that answers the browser is not root. The part that is root talks only with the panel's other parts, and does only a closed list of operations."),
+        ("Root does as little as it can", "The part that answers the browser is not root. The part that is root opens no network port, takes requests only from the panel's other parts, and does only a closed list of operations."),
         ("SSH's settings are never changed", "Not its configuration, not its port. Only a ban by fail2ban concerns it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
         ("A check of the whole installation", "The panel looks at itself and says, one by one, what is right, what is not, and what to do about it. It changes nothing."),
     ],
@@ -45,8 +45,8 @@ HOME = dict(
     update_lead="For the panel, for FreeBSD's packages and for the system itself, in this order:",
     update_steps=[
         ("The signature", "The panel's <em>Updates</em> page installs a new version of the panel only if its Ed25519 signature is right."),
-        ("A way back", "The system is kept as it is now, in a ZFS boot environment. The sites' files stay outside it: going back does not take them back."),
-        ("The update", "It goes on if your connection drops. After a power cut packages and system are taken up again at the next start; the panel's own update is either complete or has changed nothing."),
+        ("A way back", "The system is kept as it is now, in a ZFS boot environment. On a standard installation the databases are part of it, and so is the mail on a mail server: if you go back they go back too, so save first what was written since. The sites' files are outside it and stay as they are."),
+        ("The update", "It goes on if your connection drops. After a power cut, packages and system are taken up again at the next start; only a few big moves, such as MySQL 8.0 to 8.4, are not, because each has its own copy and its own way back. If it was the panel's own update, you find the old version or the new one, never half of one, and the <em>Updates</em> page says that it was interrupted and how to see where."),
         ("The checks", "Each service must answer again. If one does not, the panel says which, and how to go back."),
     ],
     faq="Questions",
@@ -131,7 +131,7 @@ MAIL_PAGE = dict(
                ("The mailboxes", "<code>vmail</code>"), ("The webmail", "<code>roundcube</code>"), ("The filters' compiler", "<code>sievec</code>"), ("The program that asks for certificates", "<code>acme</code>")],
     runs_note="With the panel started as a service, which is how it runs once installed.",
     needs_rows=[("System", "FreeBSD 15.1-RELEASE or later, amd64 or arm64, on ZFS, installed with <em>Distribution Sets</em>"), ("Java", "OpenJDK 25, from FreeBSD's packages"),
-                ("Memory", "4 GB"), ("Disk", "20 GB to begin with, plus the mail"), ("Network", "a public address. For your mail to be accepted by the others: its reverse DNS set, and outgoing port 25 open"),
+                ("Memory", "4 GB"), ("Disk", "20 GB to begin with, plus the mail"), ("Network", "a public IPv4 address, and an IPv6 one too if you like. For your mail to be accepted by the others: its reverse DNS set, and outgoing port 25 open"),
                 ("Cloudflare", "recommended, not required"), ("Names", "three: one for the mail, one for the webmail, one for the panel"), ("Access", "root, from a user of yours with an SSH key")],
 )
 

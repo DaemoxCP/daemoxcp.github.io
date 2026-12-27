@@ -11,7 +11,7 @@ Take the steps in this order: each rests on those before it. On the server it ta
 ## What you need {#needs}
 
 - **A server**, from the provider you like, with 4 GB of memory and at least 20 GB of disk. It must have FreeBSD 15.1 or later, on ZFS, and nothing else installed: if FreeBSD is not on it yet, here is [how to install it](page:install-freebsd). If the server already holds mail, the installation erases it.
-- **A public address** whose reverse DNS you can set.
+- **A public IPv4 address**, and an IPv6 one too if you like, whose reverse DNS you can set. With IPv6 alone the mail to and from the many servers that have only IPv4 does not get through.
 - **Your user on the server**, with its SSH key, and root's password for `su -`.
 - **Three names**, each with its job:
 
@@ -176,11 +176,11 @@ cd /home/panel && java -jar daemoxcp-mail.jar --lang en
 
 **Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
 
-1. **1) Time zone, clock and DNS.** Choose the time zone from the list: the area, then the city.
-2. **2) The panel.** Choose *One question at a time*: the name `mail1.example.net`, its certificate, the key. You paste them. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
-3. **3) The webmail (Roundcube).** The same three questions for `webmail.example.com`. At the end it shows the webmail's address, on port `8443`.
-4. **4) The mail server.** It asks for the mail name, `mail.example.com`, and checks that it leads here. Then it installs everything by itself, in a few minutes, and goes on even if the connection drops.
-5. **5) Access code.** It creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
+1. **1) Time zone, clock (NTP) and DNS resolver.** Choose the time zone from the list: the area, then the city.
+2. **2) Edit Panel Configuration.** Choose *One question at a time*: the name `mail1.example.net`, its certificate, the key. You paste them. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
+3. **3) Edit Roundcube Configuration**, which is the webmail. The same three questions for `webmail.example.com`. At the end it shows the webmail's address, on port `8443`.
+4. **4) Install/Reinstall Mail Server.** It asks for the mail name, `mail.example.com`, and checks that it leads here. Then it installs everything by itself, in a few minutes, and goes on even if the connection drops.
+5. **5) Emergency access code.** It asks for your user name in the panel and your email, creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
 6. **Start the DaemoxCP Mail web server**, the line with `>>> <<<`. The panel stays on in this window: leave it open.
 
 !warn Option 4 **erases all the mail already on the server**. On a new server there is nothing to lose; on one that already receives mail do not use it.
@@ -227,7 +227,7 @@ The webmail stays out of this rule: those who have a mailbox must be able to ope
 
 1. **Mailboxes** page: **Add mailbox**.
 2. Open the webmail, `https://webmail.example.com:8443`, and sign in with the mailbox's full address and its password.
-3. Send a message to an address of yours elsewhere, for example Gmail or iCloud, and answer from there. Both usually arrive within a minute; the first time a message may be asked to come back a few minutes later.
+3. Send a message to an address of yours elsewhere, for example Gmail or iCloud, and answer from there. Both usually arrive within a minute; the first time a message may take a few minutes longer, because the antispam asks the sender's server to try again.
 
 For phones and mail programs: the server is `mail.example.com`, the user name is the full address, and the ports are 993 to receive (IMAP) and 465 to send, both with SSL/TLS.
 
@@ -247,7 +247,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar --check --lang en
 | Mail arrives but does not leave | outgoing port 25 is still closed at your provider: step 2 |
 | Your mail ends up in spam | look at the *DNS* page: reverse DNS, SPF, DKIM and DMARC must all be right |
 | Cloudflare's error 521 or 522 | the panel is stopped, or your provider's firewall does not let Cloudflare in on 2096 or 8443 |
-| Cloudflare's error 525 or 526 | the certificate is not for that name, or has expired: do option 2 or 3 of the menu again |
+| Cloudflare's error 525 or 526 | the certificate is not for that name, or has expired. The panel's: do option 2 of the menu again, then `service daemoxcp_mail restart`. The webmail's: in the panel, *Settings*, *Roundcube domain (webmail)* |
 | Cloudflare's block page, and it is you | the address written on that page is not in the list: add it. If it is IPv6 add your network, which ends in `::/64` |
 | The code has expired, or you lost the passkey | on the server: `cd /home/panel && java -jar daemoxcp-mail.jar --access-code` |
 | Not even SSH answers any more | after too many wrong sign-ins to the panel your address is blocked on every port for an hour, or for a week if it happens three times in a day: enter from another connection, or from your provider's console |

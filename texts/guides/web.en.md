@@ -161,12 +161,12 @@ cd /home/panel && java -jar daemoxcp-web.jar --lang en
 
 **Follow the line at the top**: it always says the next step. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
 
-1. **1) Time zone and DNS.** Choose the time zone from the list: the area, then the city. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
-2. **2) The panel's data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
-3. **3) nginx and PHP**, then **4) MySQL.** A few minutes of downloads each.
-4. **5) Kafka** only if you know you need it: otherwise skip it.
-5. **7) Access code.** It creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
-6. **8) Start the panel.** It stays on in this window: leave it open.
+1. **1) Time zone and Cloudflare DNS.** Choose the time zone from the list: the area, then the city. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
+2. **2) Edit the panel data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you: a user name and, if you like, your email. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
+3. **3) Install Nginx (+ PHP 8.4 in its jail)**, then **4) Install MySQL 8.4.** A few minutes of downloads each.
+4. **5) Install Kafka (KRaft) + Debezium** only if you know you need it: otherwise skip it.
+5. **7) Emergency access code.** It creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
+6. **8) Start the panel web server.** It stays on in this window: leave it open.
 
 If the connection drops halfway through an installation, come back in and choose the same option again.
 
@@ -199,7 +199,7 @@ Sign in to the panel again. From now on it comes back by itself after every rest
 
 1. **With Cloudflare**, if you want the panel to write the DNS and ask for the certificates: *Cloudflare* page, add your account with an **API token**. The page says how to make it: *Edit zone DNS* template, permissions **Zone › DNS › Edit** and **Zone › Zone › Read**, only for your sites' domains.
 2. **Virtual hosts** page: create the site with its name, its PHP version and its certificate. Everything is checked before anything is made.
-3. You upload the site's files from the panel's *Files* page.
+3. You upload the site's files from the *File manager* page.
 
 **Without Cloudflare** first make the site's **A** record, where you keep the DNS, and have its certificate ready.
 
@@ -217,7 +217,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --check --lang en
 |---|---|
 | The panel does not open | run the check of step 10: it says at which point it stops |
 | Cloudflare's error 521 or 522 | the panel is stopped, or your provider's firewall does not let Cloudflare in on 2096 |
-| Cloudflare's error 525 or 526 | the certificate given to the panel is not for its name, or has expired: do option 2 of the menu again |
+| Cloudflare's error 525 or 526 | the certificate given to the panel is not for its name, or has expired: do option 2 of the menu again, then `service daemoxcp_web restart` |
 | Cloudflare's block page, and it is you | the address written on that page is not in the list: add it. If it is IPv6 add your network, which ends in `::/64` |
 | The code has expired, or you lost the passkey | on the server: `cd /home/panel && java -jar daemoxcp-web.jar --access-code` |
 | Not even SSH answers any more | after too many wrong sign-ins your address is blocked on every port for an hour: enter from another connection, or from your provider's console |
