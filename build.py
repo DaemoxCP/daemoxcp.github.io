@@ -428,6 +428,7 @@ def page(lang, name, body, title, description, data=None, missing=False):
 <div><h2>{c["footer_code"]}</h2><ul>
 <li><a href="https://github.com/DaemoxCP">DaemoxCP</a></li><li><a href="{t["WEB"]}">DaemoxCP-web</a></li><li><a href="{t["MAIL"]}">DaemoxCP-mail</a></li></ul></div>
 <div><h2>{c["footer_help"]}</h2><ul>
+<li><a href="https://t.me/DaemoxCP">{c["news"]}</a></li><li><a href="https://t.me/DaemoxCPchat">{c["chat"]}</a></li>
 <li><a href="{t["WEB"]}/issues">{c["issues"]}: Web</a></li><li><a href="{t["MAIL"]}/issues">{c["issues"]}: Mail</a></li>
 <li><a href="{t["WEB"]}/releases">{c["changes"]}: Web</a></li><li><a href="{t["MAIL"]}/releases">{c["changes"]}: Mail</a></li></ul></div>
 </div>

@@ -6,6 +6,7 @@ COMMON = dict(
     name="English", language="Language", whole_picture="Open the whole picture", support="Donations", version="Version", to_dark="Switch to the dark theme", to_light="Switch to the light theme", footer_help="Help and news", changes="Versions", source="Source code on GitHub", releases="Download",
     screenshots="How it looks", runs="What runs, and as whom", runs_what="What", runs_who="Runs as", needs="What it needs",
     needs_what="What", needs_how="Needed", readme="Everything it does, on GitHub", how_install="Install it, step by step", written="Written", changed="Last changed", toc="On this page", footer_code="Code", footer_pages="Pages",
+    news="News on Telegram", chat="Chat on Telegram",
     donations="I accept donations, through these links:", coffee="Buy me a coffee", licence="Free software: GNU AGPL, version 3 only",
     marks="FreeBSD is a registered trademark of The FreeBSD Foundation. DaemoxCP is not affiliated with, sponsored or endorsed by The FreeBSD Foundation. Other names belong to their owners:",
     marks_link="the full list of trademarks", issues="Bugs and requests", missing_title="Page not found",
