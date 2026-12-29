@@ -168,6 +168,8 @@ Entra nel server e diventa root: `ssh anna@203.0.113.10`, poi `su -`. I comandi 
    sh daemoxcp-mail-update.sh install
    ```
 
+!note Ogni versione è firmata. Questa è la chiave pubblica del progetto, la stessa per i due pannelli: `MCowBQYDK2VwAyEAqyVRBNQWvAPJCBsgKh47187HhHlOu/x0nLzqeFv0WDA=`. È anche in [SECURITY.it.md](https://github.com/DaemoxCP/DaemoxCP-mail/blob/main/SECURITY.it.md) su GitHub, insieme al modo di controllare una versione da soli: se le due non sono uguali, non installare.
+
 ## 6. Il menu {#menu}
 
 ```

@@ -151,6 +151,8 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
 
 !note GitHub has no IPv6 addresses. On a server that has **only** IPv6 download the four files on your computer, copy them into `/root/panel-release`, and go on from point 3.
 
+!note Every release is signed. This is the project's public key, the same for both panels: `MCowBQYDK2VwAyEAqyVRBNQWvAPJCBsgKh47187HhHlOu/x0nLzqeFv0WDA=`. It is also in [SECURITY.md](https://github.com/DaemoxCP/DaemoxCP-web/blob/main/SECURITY.md) on GitHub, with the way to check a release by yourself: if the two are not the same, do not install.
+
 ## 6. The menu {#menu}
 
 ```

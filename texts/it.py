@@ -164,7 +164,7 @@ INSTALL = dict(
         ("Java e il pannello", "Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta."),
         ("Il menu del terminale", "Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. I quattro passi sono in ordine, ognuno con il suo stato, e il prossimo è già selezionato."),
         ("Il primo accesso", "Con un codice dalla console del server, una volta sola. Poi registri una passkey."),
-        ("L'avvio insieme al server", "Un pulsante, e il pannello torna da solo dopo ogni riavvio."),
+        ("L'avvio con il server", "Il menu accende il pannello come servizio di FreeBSD: torna da solo dopo ogni riavvio."),
     ],
     wrong="Se qualcosa non va",
     wrong_text="Lancia il controllo: dal menu del terminale, dal pannello, o col comando del tuo pannello. Guarda il server, il nome del pannello, il certificato, il firewall, i servizi e l'accesso, e dice che cosa fare per ogni cosa che non va. Non cambia niente.",

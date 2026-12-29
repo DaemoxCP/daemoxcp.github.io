@@ -164,7 +164,7 @@ INSTALL = dict(
         ("Java and the panel", "Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right."),
         ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. The four steps are in order, each with its state, and the next one is already selected."),
         ("The first sign-in", "With a code from the server's console, once. Then you register a passkey."),
-        ("The start with the server", "One button, and the panel comes back by itself after every restart."),
+        ("The start with the server", "The menu turns the panel on as a service of FreeBSD: it comes back by itself after every restart."),
     ],
     wrong="If something is not right",
     wrong_text="Run the check: from the terminal menu, from the panel, or with the command of your panel. It looks at the server, the panel's name, the certificate, the firewall, the services and the sign-in, and says what to do for each thing that is not right. It changes nothing.",
