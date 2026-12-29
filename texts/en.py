@@ -36,10 +36,11 @@ HOME = dict(
     how="How they work",
     how_items=[
         ("FreeBSD's own packages", "Each service comes from FreeBSD's packages or from FreeBSD itself, is started by <code>rc.d</code> and keeps its configuration where FreeBSD puts it, for most of them in <code>/usr/local/etc</code>; only the sites' nginx files are in the panel's folder. Only Debezium, which is optional, comes from elsewhere. Who knows FreeBSD finds nothing unusual on the machine."),
+        ("What you write by hand stays", "FreeBSD is the server, the panel is only its front end. Change a configuration file yourself and the panel leaves it as you wrote it. A page shows your lines beside the panel's, and the panel writes its own only if you ask for it, after keeping a copy of yours."),
         ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
         ("Root does as little as it can", "The part that answers the browser is not root. The part that is root does only a closed list of operations, asked from inside the server by the panel's other parts and, on a mail server, by Postfix. It opens no network port, except port 80 on a mail server without Cloudflare, while it asks Let's Encrypt for a certificate."),
-        ("SSH's settings are never changed", "Not its configuration, not its port. Root's keys change only when you add or remove one yourself, on a page of DaemoxCP Mail. And a ban by fail2ban covers it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
+        ("SSH's settings are never changed", "Not its configuration, not its port. Root's keys change only when you add or remove one yourself, on a page of DaemoxCP Mail. A new installation leaves SSH out of the bans too, so that a mistake at the panel's sign-in does not lock you out of your own server; one button closes it to banned addresses as well."),
         ("A check of the whole installation", "The panel looks at itself and says, one by one, what is right, what is not, and what to do about it. It changes nothing."),
     ],
     update="How an update goes",

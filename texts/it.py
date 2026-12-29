@@ -36,10 +36,11 @@ HOME = dict(
     how="Come lavorano",
     how_items=[
         ("I pacchetti di FreeBSD", "Ogni servizio arriva dai pacchetti di FreeBSD o da FreeBSD stesso, è avviato da <code>rc.d</code> e tiene la configurazione dove la mette FreeBSD, per la maggior parte in <code>/usr/local/etc</code>; solo i file di nginx dei siti stanno nella cartella del pannello. Solo Debezium, che è facoltativo, arriva da fuori. Chi conosce FreeBSD non trova niente di strano sulla macchina."),
+        ("Quello che scrivi a mano resta", "Il server è FreeBSD, il pannello è solo la sua interfaccia. Se cambi da te un file di configurazione, il pannello lo lascia come l'hai scritto. Una pagina mostra le tue righe accanto a quelle del pannello, che scrive le sue solo se glielo chiedi, dopo aver tenuto una copia delle tue."),
         ("Provato prima di essere usato", "Quello che un pannello scrive per nginx, per il firewall, per PHP e MySQL o per Postfix e Dovecot viene controllato dal programma che lo legge, e rimesso com'era se quel programma lo rifiuta."),
         ("Nessuna password per entrare", "Una passkey, un codice monouso via email, o un codice dalla console del server. Non c'è una password predefinita, perché non c'è nessuna password."),
         ("Root fa il meno possibile", "La parte che risponde al browser non è root. Quella che è root fa solo un elenco chiuso di operazioni, chieste da dentro il server dalle altre parti del pannello e, su un server di posta, da Postfix. Non apre nessuna porta di rete, tranne la 80 su un server di posta senza Cloudflare, mentre chiede un certificato a Let's Encrypt."),
-        ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Le chiavi di root cambiano solo quando ne aggiungi o togli una tu, da una pagina di DaemoxCP Mail. E un ban di fail2ban vale anche per lui: un indirizzo che sbaglia troppe volte l'accesso al pannello resta fuori da tutte le porte per un po', SSH compreso."),
+        ("Le impostazioni di SSH non cambiano mai", "Né la configurazione né la porta. Le chiavi di root cambiano solo quando ne aggiungi o togli una tu, da una pagina di DaemoxCP Mail. Un'installazione nuova lascia SSH fuori anche dai ban, così uno sbaglio all'accesso del pannello non ti chiude fuori dal tuo server; con un pulsante lo chiudi anche a chi è bannato."),
         ("Un controllo di tutta l'installazione", "Il pannello guarda sé stesso e dice, punto per punto, che cosa va, che cosa non va e che cosa fare. Non cambia niente."),
     ],
     update="Come va un aggiornamento",
