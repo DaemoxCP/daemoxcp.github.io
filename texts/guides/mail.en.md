@@ -204,7 +204,7 @@ The first time it asks which language it should speak; **L** changes it whenever
 3. **Domains** page: **Add domain**, once for each mail domain.
 4. **Mailboxes** page: **Add mailbox**, yours: there you will read what other mail servers write to you.
 5. **DNS** page, with the domain chosen at the top:
-   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs. It also makes the addresses `dmarc@`, `postmaster@` and `abuse@`, which every mail domain must have, and delivers them to your mailbox; if you have made more than one, choose which: for `dmarc@` on the same page, for the other two in *Domains*, then press **Set up everything** again;
+   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs. It also makes `postmaster@` and `abuse@`, which the rules of the mail want answered in every domain, and `dmarc@`, for the reports of the other servers, and delivers them to your mailbox; if you have made more than one, choose which: for `dmarc@` on the same page, for the other two in *Domains*, then press **Set up everything** again;
    - **without Cloudflare** copy each record it shows where you keep the DNS, and check again until all of them are right. Then, in **SSL certificates**, ask for the one of `mail.example.com`, and in **Domains** press **Create them** for `postmaster@` and `abuse@`.
 
 If the domain already has an SPF, DKIM or DMARC record, the panel does not overwrite it: it tells you what to change.

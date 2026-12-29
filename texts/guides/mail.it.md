@@ -204,7 +204,7 @@ La prima volta chiede in che lingua deve parlare; con **L** la cambi quando vuoi
 3. Pagina **Domini**: **Aggiungi dominio**, una volta per ogni dominio di posta.
 4. Pagina **Caselle**: **Aggiungi casella**, la tua: lì leggerai quello che ti scrivono gli altri server di posta.
 5. Pagina **DNS**, col dominio scelto in alto:
-   - **con Cloudflare** premi **Configura tutto**: scrive i record e chiede i certificati. Ogni passo ha una riga col suo esito, e se uno non riesce dice che cosa gli serve. Crea anche gli indirizzi `dmarc@`, `postmaster@` e `abuse@`, che ogni dominio di posta deve avere, e li consegna alla tua casella; se ne hai create più di una, scegli tu quale: per `dmarc@` nella stessa pagina, per gli altri due in *Domini*, poi premi di nuovo **Configura tutto**;
+   - **con Cloudflare** premi **Configura tutto**: scrive i record e chiede i certificati. Ogni passo ha una riga col suo esito, e se uno non riesce dice che cosa gli serve. Crea anche `postmaster@` e `abuse@`, a cui le regole della posta vogliono che ogni dominio risponda, e `dmarc@`, per i rapporti degli altri server, e li consegna alla tua casella; se ne hai create più di una, scegli tu quale: per `dmarc@` nella stessa pagina, per gli altri due in *Domini*, poi premi di nuovo **Configura tutto**;
    - **senza Cloudflare** copia ogni record mostrato dove tieni il DNS, e ricontrolla finché sono tutti a posto. Poi, in **Certificati SSL**, chiedi quello di `mail.example.com`, e in **Domini** premi **Creali** per `postmaster@` e `abuse@`.
 
 Se il dominio ha già un record SPF, DKIM o DMARC, il pannello non lo sovrascrive: ti dice che cosa cambiare.
