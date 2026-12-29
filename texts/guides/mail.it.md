@@ -178,7 +178,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar
 
 La prima volta chiede in che lingua deve parlare; con **L** la cambi quando vuoi.
 
-**Il prossimo passo è già selezionato: premi Invio**, un passo dopo l'altro, finché il pannello è acceso. Frecce per muoverti, barra spaziatrice per mettere o togliere un segno, Tab per arrivare ai pulsanti, Esc per tornare indietro senza cambiare niente. Prima di cambiare o reinstallare qualcosa il menu chiede, e la risposta già selezionata è *No*.
+**Il prossimo passo è già selezionato: premi Invio**, un passo dopo l'altro, finché il pannello è acceso. Frecce per muoverti, barra spaziatrice per mettere o togliere un segno, Tab per arrivare ai pulsanti, Esc per tornare indietro senza cambiare niente. Prima di cancellare o reinstallare qualcosa il menu chiede, e la risposta già selezionata è *No*.
 
 1. **Fuso orario, orologio e DNS.** Mostra quello che il server ha adesso, e cambia solo quello che scegli tu. Il fuso orario è in un elenco: l'area, poi la città. Per il DNS tieni il server da solo, che è quello consigliato: gli elenchi contro lo spam non rispondono ai servizi pubblici.
 2. **Nomi di pannello e webmail, certificati, amministratore.** Scegli *Una domanda alla volta*: il nome `mail1.example.net`, il suo certificato e la sua chiave; poi lo stesso per la webmail, `webmail.example.com`; poi tu, un nome utente e la tua email. Certificati e chiavi li incolli. Ogni risposta viene controllata subito. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.

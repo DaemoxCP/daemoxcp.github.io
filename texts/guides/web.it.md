@@ -163,7 +163,7 @@ cd /home/panel && java -jar daemoxcp-web.jar
 
 La prima volta chiede in che lingua deve parlare; con **L** la cambi quando vuoi.
 
-**Il prossimo passo è già selezionato: premi Invio**, un passo dopo l'altro, finché il pannello è acceso. Frecce per muoverti, barra spaziatrice per mettere o togliere un segno, Tab per arrivare ai pulsanti, Esc per tornare indietro senza cambiare niente. Prima di cambiare o reinstallare qualcosa il menu chiede, e la risposta già selezionata è *No*.
+**Il prossimo passo è già selezionato: premi Invio**, un passo dopo l'altro, finché il pannello è acceso. Frecce per muoverti, barra spaziatrice per mettere o togliere un segno, Tab per arrivare ai pulsanti, Esc per tornare indietro senza cambiare niente. Prima di cancellare o reinstallare qualcosa il menu chiede, e la risposta già selezionata è *No*.
 
 1. **Fuso orario, orologio e DNS.** Mostra quello che il server ha adesso, e cambia solo quello che scegli tu. Il fuso orario è in un elenco: l'area, poi la città. Il DNS è chi dice al server l'indirizzo di un nome: il server da solo (consigliato), Cloudflare, Google, Quad9, quello del fornitore o altri. Dopo un cambio controlla che i nomi si trovino, e se non si trovano rimette il DNS di prima.
 2. **Nome del pannello, certificato e amministratore.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu: un nome utente e, se vuoi, la tua email. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.

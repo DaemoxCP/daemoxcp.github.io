@@ -178,7 +178,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar
 
 The first time it asks which language it should speak; **L** changes it whenever you like.
 
-**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is changed or installed again the menu asks, and the answer already selected is *No*.
+**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is deleted or installed again the menu asks, and the answer already selected is *No*.
 
 1. **Time zone, clock and DNS.** It shows what the server has now, and changes only what you choose. The time zone is in a list: the area, then the city. For the DNS keep the server itself, which is the recommended one: the lists against spam do not answer the public services.
 2. **Names of panel and webmail, certificates, administrator.** Choose *One question at a time*: the name `mail1.example.net`, its certificate and its key; then the same for the webmail, `webmail.example.com`; then you, a user name and your email. Certificates and keys you paste. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.

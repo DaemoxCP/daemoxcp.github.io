@@ -163,7 +163,7 @@ cd /home/panel && java -jar daemoxcp-web.jar
 
 The first time it asks which language it should speak; **L** changes it whenever you like.
 
-**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is changed or installed again the menu asks, and the answer already selected is *No*.
+**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is deleted or installed again the menu asks, and the answer already selected is *No*.
 
 1. **Time zone, clock and DNS.** It shows what the server has now, and changes only what you choose. The time zone is in a list: the area, then the city. The DNS is who tells the server the address of a name: the server itself (recommended), Cloudflare, Google, Quad9, your provider's or others. After a change it checks that names are found, and if they are not it puts back the DNS of before.
 2. **The panel's name, certificate and administrator.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you: a user name and, if you like, your email. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
