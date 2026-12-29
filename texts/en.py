@@ -29,7 +29,7 @@ HOME = dict(
     quick_items=[
         "<strong>A server.</strong> From the provider you like, with FreeBSD 15.1 or later and nothing else installed on it. If FreeBSD is not on it yet, a guide shows how to install it.",
         "<strong>The panel.</strong> A few commands to copy. It installs only if the signature is the project's.",
-        "<strong>The menu.</strong> It asks one thing at a time, checks the answer at once and, after the time zone, says the next step still to do.",
+        "<strong>The menu.</strong> Four steps in order, and the next one is already selected: press Enter. It asks one thing at a time and checks the answer at once.",
         "<strong>The browser.</strong> You sign in with a code taken from the server, register a passkey, and run the server from there.",
     ],
     quick_go="Open the guides, step by step",
@@ -63,7 +63,7 @@ HOME = dict(
 )
 
 WEB_PAGE = dict(
-    menu_alt="The menu of DaemoxCP Web in the terminal, with options 1 to 9",
+    menu_alt="The menu of DaemoxCP Web in the terminal, with the four steps of the installation in order",
     title="DaemoxCP Web: a web hosting control panel for FreeBSD",
     description="A free hosting control panel for FreeBSD: nginx sites, a PHP version for each site in its own jail, MySQL, Let's Encrypt, files, backups and updates with a way back.",
     h1="DaemoxCP Web, a hosting control panel for FreeBSD",
@@ -162,7 +162,7 @@ INSTALL = dict(
     steps="What happens, in short",
     steps_items=[
         ("Java and the panel", "Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right."),
-        ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. You do the time zone first; from then on the line at the top says the next step still to do."),
+        ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. The four steps are in order, each with its state, and the next one is already selected."),
         ("The first sign-in", "With a code from the server's console, once. Then you register a passkey."),
         ("The start with the server", "One button, and the panel comes back by itself after every restart."),
     ],

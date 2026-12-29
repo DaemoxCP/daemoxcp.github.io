@@ -29,7 +29,7 @@ HOME = dict(
     quick_items=[
         "<strong>Un server.</strong> Lo prendi dal fornitore che vuoi, con FreeBSD 15.1 o successivo e nient'altro installato. Se FreeBSD non c'è ancora, una guida spiega come metterlo.",
         "<strong>Il pannello.</strong> Pochi comandi da copiare. Si installa solo se la firma è quella del progetto.",
-        "<strong>Il menu.</strong> Chiede una cosa alla volta, controlla subito la risposta e, dopo il fuso orario, dice qual è il passo ancora da fare.",
+        "<strong>Il menu.</strong> Quattro passi in ordine, e il prossimo è già selezionato: premi Invio. Chiede una cosa alla volta e controlla subito la risposta.",
         "<strong>Il browser.</strong> Entri con un codice preso dal server, registri una passkey, e da lì gestisci il server.",
     ],
     quick_go="Apri le guide, passo per passo",
@@ -63,7 +63,7 @@ HOME = dict(
 )
 
 WEB_PAGE = dict(
-    menu_alt="Il menu di DaemoxCP Web nel terminale, con le opzioni da 1 a 9",
+    menu_alt="Il menu di DaemoxCP Web nel terminale, con i quattro passi dell'installazione in ordine",
     title="DaemoxCP Web: pannello di controllo hosting per FreeBSD",
     description="Un pannello hosting libero per FreeBSD: siti su nginx, una versione di PHP per ogni sito nella sua jail, MySQL, Let's Encrypt, file, copie e aggiornamenti reversibili.",
     h1="DaemoxCP Web, un pannello di controllo hosting per FreeBSD",
@@ -162,7 +162,7 @@ INSTALL = dict(
     steps="Che cosa succede, in breve",
     steps_items=[
         ("Java e il pannello", "Java arriva dai pacchetti di FreeBSD. Il pannello si scarica dalla sua release su GitHub, e si installa solo se la firma è giusta."),
-        ("Il menu del terminale", "Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. Per primo fai il fuso orario; da lì in poi la riga in alto dice il passo ancora da fare."),
+        ("Il menu del terminale", "Fa una domanda alla volta e controlla subito ogni risposta: un nome che non è ancora nel DNS, un certificato per un altro nome, una chiave che non è la sua. I quattro passi sono in ordine, ognuno con il suo stato, e il prossimo è già selezionato."),
         ("Il primo accesso", "Con un codice dalla console del server, una volta sola. Poi registri una passkey."),
         ("L'avvio insieme al server", "Un pulsante, e il pannello torna da solo dopo ogni riavvio."),
     ],

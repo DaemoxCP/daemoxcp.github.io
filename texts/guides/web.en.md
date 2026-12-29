@@ -154,34 +154,33 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
 ## 6. The menu {#menu}
 
 ```
-cd /home/panel && java -jar daemoxcp-web.jar --lang en
+cd /home/panel && java -jar daemoxcp-web.jar
 ```
 
-@image web-terminal-menu | The menu of DaemoxCP Web in the terminal, with options 1 to 9
+@image web-terminal-menu | The menu of DaemoxCP Web in the terminal: the four steps of the installation in order, each with its state, then what is needed later
 
-**Follow the line at the top**: after option 1, which you do first, it says the next step still to do. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* or *No* is selected: Tab to *OK* or *Yes*, then Enter.
+The first time it asks which language it should speak; **L** changes it whenever you like.
 
-1. **1) Time zone and Cloudflare DNS.** Choose the time zone from the list: the area, then the city. It also turns on the synchronized clock (NTP) and sets Cloudflare's DNS resolvers, which are public and ask for no account.
-2. **2) Edit the panel data.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you: a user name and, if you like, your email. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
-3. **3) Install Nginx (+ PHP 8.4 in its jail)**, then **4) Install MySQL 8.4.** A few minutes of downloads each.
-4. **5) Install Kafka (KRaft) + Debezium** only if you know you need it: otherwise skip it.
-5. **7) Emergency access code.** It shows a **12-digit code** for the user you wrote in option 2, valid for 15 minutes. If it expires, the same option gives another.
-6. **8) Start the panel web server.** It stays on in this window: leave it open.
+**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is changed or installed again the menu asks, and the answer already selected is *No*.
 
-If the connection drops halfway through an installation, come back in and choose the same option again.
+1. **Time zone, clock and DNS.** It shows what the server has now, and changes only what you choose. The time zone is in a list: the area, then the city. The DNS is who tells the server the address of a name: the server itself (recommended), Cloudflare, Google, Quad9, your provider's or others. After a change it checks that names are found, and if they are not it puts back the DNS of before.
+2. **The panel's name, certificate and administrator.** Choose *One question at a time*: the name `web1.example.net`, the certificate, the key, and you: a user name and, if you like, your email. The certificate and the key you paste. Each answer is checked at once: a name that is not in the DNS, a certificate for another name, a key that is not its own. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
+3. **Install the web server.** Nginx, PHP 8.4 in a jail of its own, fail2ban and MySQL 8.4, one after the other: some minutes. If your sites use no database, take the mark off MySQL: you can add it later.
+4. **Turn on the panel.** First it says what its start changes on the server. Then it turns it on as a service of FreeBSD, now and every time the server starts, and shows the address and a **12-digit code** to sign in, valid for 15 minutes. If it expires, number 6 gives another.
+
+Number 5, Kafka and Debezium, is only for those who know they need it.
+
+If the connection drops halfway through an installation, the installation goes on: come back in, open the menu, and you find it there.
 
 ## 7. The first sign-in {#sign-in}
 
 1. In the browser open `https://web1.example.net:2096`. Choose **Code from the server console** and type the code.
 2. In **Account** register a passkey: your fingerprint, your face, the device's PIN or a hardware key. Better two, on two devices.
-3. On the **Server** page, box **Panel autostart**: press **Install**, then **Install and enable**. It asks you to confirm who you are first.
-4. Go back to the terminal and press Enter: the panel stops, and the menu closes with it. Then start it as a service:
+3. Try a restart, now that nobody uses the server yet: after a minute or two the panel answers again by itself.
 
    ```
-   service daemoxcp_web start
+   shutdown -r now
    ```
-
-Sign in to the panel again. From now on it comes back by itself after every restart: try it with `shutdown -r now`, and after a minute or two it answers again.
 
 ## 8. The panel only for you {#door}
 
@@ -205,7 +204,7 @@ Sign in to the panel again. From now on it comes back by itself after every rest
 
 ## 10. Check everything {#check}
 
-Option **9)** of the menu, or this command, goes through everything from the beginning and changes nothing. For each thing that is not right it says why and what to do:
+Number **7** of the menu, or this command, goes through everything from the beginning and changes nothing. For each thing that is not right it says why and what to do:
 
 ```
 cd /home/panel && java -jar daemoxcp-web.jar --check --lang en
@@ -217,7 +216,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --check --lang en
 |---|---|
 | The panel does not open | run the check of step 10: it says at which point it stops |
 | Cloudflare's error 521 or 522 | the panel is stopped, or your provider's firewall does not let Cloudflare in on 2096 |
-| Cloudflare's error 525 or 526 | the certificate given to the panel is not for its name, or has expired: do option 2 of the menu again, then `service daemoxcp_web restart` |
+| Cloudflare's error 525 or 526 | the certificate given to the panel is not for its name, or has expired: do step 2 of the menu again, then `service daemoxcp_web restart` |
 | Cloudflare's block page, and it is you | the address written on that page is not in the list: add it. If it is IPv6 add your network, which ends in `::/64` |
 | The code has expired, or you lost the passkey | on the server: `cd /home/panel && java -jar daemoxcp-web.jar --access-code` |
 | Not even SSH answers any more | after too many wrong sign-ins your address is blocked on every port for an hour: enter from another connection, or from your provider's console |
