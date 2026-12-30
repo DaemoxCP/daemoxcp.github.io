@@ -90,7 +90,7 @@ WEB_PAGE = dict(
                    "The rule that lets only your addresses open the panel, ready to copy at Cloudflare."]),
     ],
     shots=[("sites", "The sites, each with its PHP version and the end of its certificate"), ("site", "A site's page"), ("files", "The file manager"), ("ftp", "The FTP users"),
-           ("php", "The PHP page, with a jail for each version"), ("databases", "The databases"), ("updates", "The updates"),
+           ("php", "The PHP page, with a jail for each version"), ("databases", "The databases"), ("security", "Who is banned, until when, and what a ban closes"), ("updates", "The updates"),
            ("server", "The server: the check of the installation, the restart, the limits of each site")],
     runs_rows=[("The panel's part that answers the browser", "<code>daemoxcp_web</code>"), ("The part that works on sites and databases", "<code>daemoxcp_work</code>"),
                ("The part that manages the machine, without any network port", "<code>root</code>"), ("Each site's PHP", "the site's own user, in the jail of its version"),
