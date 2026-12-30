@@ -151,37 +151,38 @@ Entra nel server e diventa root: `ssh anna@203.0.113.10`, poi `su -`. I comandi 
 
 !note GitHub non ha indirizzi IPv6. Su un server che ha **solo** IPv6 scarica i quattro file sul tuo computer, copiali in `/root/panel-release`, e prosegui dal punto 3.
 
+!note Ogni versione è firmata. Questa è la chiave pubblica del progetto, la stessa per i due pannelli: `MCowBQYDK2VwAyEAqyVRBNQWvAPJCBsgKh47187HhHlOu/x0nLzqeFv0WDA=`. È anche in [SECURITY.it.md](https://github.com/DaemoxCP/DaemoxCP-web/blob/main/SECURITY.it.md) su GitHub, insieme al modo di controllare una versione da soli: se le due non sono uguali, non installare.
+
 ## 6. Il menu {#menu}
 
 ```
-cd /home/panel && java -jar daemoxcp-web.jar --lang it
+cd /home/panel && java -jar daemoxcp-web.jar
 ```
 
-@image web-terminal-menu | Il menu di DaemoxCP Web nel terminale, con le opzioni da 1 a 9
+@image web-terminal-menu | Il menu di DaemoxCP Web nel terminale: i quattro passi dell'installazione in ordine, ognuno con il suo stato, poi quello che serve più avanti
 
-**Segui la riga in alto**: dopo l'opzione 1, che fai per prima, dice il prossimo passo ancora da fare. Frecce per muoverti, Invio per scegliere, Tab per passare al pulsante o al campo successivo, Esc per uscire senza cambiare niente. Quando qualcosa sta per cambiare è selezionato *Annulla* o *No*: Tab fino a *OK* o *Sì*, poi Invio.
+La prima volta chiede in che lingua deve parlare; con **L** la cambi quando vuoi.
 
-1. **1) Fuso orario e DNS di Cloudflare.** Scegli il fuso dalla lista: la zona, poi la città. Accende anche l'orologio sincronizzato (NTP) e mette i resolver DNS di Cloudflare, che sono pubblici e non chiedono nessun account.
-2. **2) Modifica i dati del pannello.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu: un nome utente e, se vuoi, la tua email. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
-3. **3) Installa Nginx (+ PHP 8.4 nella sua jail)**, poi **4) Installa MySQL 8.4.** Qualche minuto di download ciascuno.
-4. **5) Installa Kafka (KRaft) + Debezium** solo se sai che ti serve: altrimenti saltalo.
-5. **7) Codice di accesso di emergenza.** Mostra un **codice di 12 cifre** per l'utente che hai scritto nell'opzione 2, valido 15 minuti. Se scade, la stessa opzione ne dà un altro.
-6. **8) Avvia il server web del pannello.** Resta acceso in questa finestra: lasciala aperta.
+**Il prossimo passo è già selezionato: premi Invio**, un passo dopo l'altro, finché il pannello è acceso. Frecce per muoverti, barra spaziatrice per mettere o togliere un segno, Tab per arrivare ai pulsanti, Esc per tornare indietro senza cambiare niente. Prima di cancellare o reinstallare qualcosa il menu chiede, e la risposta già selezionata è *No*.
 
-Se la connessione cade a metà di un'installazione, rientra e scegli di nuovo la stessa opzione.
+1. **Fuso orario, orologio e DNS.** Mostra quello che il server ha adesso, e cambia solo quello che scegli tu. Il fuso orario è in un elenco: l'area, poi la città. Il DNS è chi dice al server l'indirizzo di un nome: il server da solo (consigliato), Cloudflare, Google, Quad9, quello del fornitore o altri. Dopo un cambio controlla che i nomi si trovino, e se non si trovano rimette il DNS di prima.
+2. **Nome del pannello, certificato e amministratore.** Scegli *Una domanda alla volta*: il nome `web1.example.net`, il certificato, la chiave, e tu: un nome utente e, se vuoi, la tua email. Il certificato e la chiave li incolli. Ogni risposta viene controllata subito: un nome che non è nel DNS, un certificato per un altro nome, una chiave che non è la sua. Senza Cloudflare il menu dice che il nome porta dritto al server: è giusto così, scegli *Vai avanti lo stesso*.
+3. **Installa il server web.** Nginx, PHP 8.4 in una jail tutta sua, fail2ban e MySQL 8.4, uno dopo l'altro: qualche minuto. Se i tuoi siti non usano un database, togli il segno a MySQL: lo puoi aggiungere dopo.
+4. **Accendi il pannello.** Prima dice che cosa cambia sul server il suo avvio. Poi lo accende come servizio di FreeBSD, adesso e ogni volta che il server parte, e mostra l'indirizzo e un **codice di 12 cifre** per entrare, valido 15 minuti. Se scade, il numero 6 ne dà un altro.
+
+Il numero 5, Kafka e Debezium, è solo per chi sa che gli serve.
+
+Se la connessione cade a metà di un'installazione, l'installazione va avanti: rientra, apri il menu, e la ritrovi lì.
 
 ## 7. Il primo accesso {#sign-in}
 
 1. Nel browser apri `https://web1.example.net:2096`. Scegli **Codice dalla console del server** e scrivi il codice.
 2. In **Account** registra una passkey: l'impronta, il volto, il PIN del dispositivo o una chiave hardware. Meglio due, su due dispositivi.
-3. Nella pagina **Server**, riquadro **Avvio automatico del pannello**: premi **Installa**, poi **Installa e abilita**. Prima ti chiede di confermare chi sei.
-4. Torna nel terminale e premi Invio: il pannello si ferma, e con lui si chiude anche il menu. Poi avvialo come servizio:
+3. Prova un riavvio, adesso che il server non lo usa ancora nessuno: dopo un minuto o due il pannello risponde di nuovo da solo.
 
    ```
-   service daemoxcp_web start
+   shutdown -r now
    ```
-
-Rientra nel pannello col browser. Da adesso torna da solo dopo ogni riavvio: provalo con `shutdown -r now`, e dopo un minuto o due risponde di nuovo.
 
 ## 8. Il pannello solo per te {#door}
 
@@ -205,7 +206,7 @@ Rientra nel pannello col browser. Da adesso torna da solo dopo ogni riavvio: pro
 
 ## 10. Controlla tutto {#check}
 
-L'opzione **9)** del menu, o questo comando, ripassa tutto dall'inizio e non cambia niente. Per ogni cosa che non va dice perché e che cosa fare:
+Il numero **7** del menu, o questo comando, ripassa tutto dall'inizio e non cambia niente. Per ogni cosa che non va dice perché e che cosa fare:
 
 ```
 cd /home/panel && java -jar daemoxcp-web.jar --check --lang it
@@ -217,7 +218,7 @@ cd /home/panel && java -jar daemoxcp-web.jar --check --lang it
 |---|---|
 | Il pannello non si apre | lancia il controllo del passo 10: dice in quale punto si ferma |
 | Errore 521 o 522 di Cloudflare | il pannello è fermo, oppure il firewall del fornitore non fa entrare Cloudflare sulla 2096 |
-| Errore 525 o 526 di Cloudflare | il certificato dato al pannello non è per il suo nome, o è scaduto: rifai l'opzione 2 del menu, poi `service daemoxcp_web restart` |
+| Errore 525 o 526 di Cloudflare | il certificato dato al pannello non è per il suo nome, o è scaduto: rifai il passo 2 del menu, poi `service daemoxcp_web restart` |
 | La pagina di blocco di Cloudflare, e sei tu | l'indirizzo scritto in quella pagina non è nell'elenco: aggiungilo. Se è IPv6 aggiungi la tua rete, che finisce in `::/64` |
 | Il codice è scaduto, o hai perso la passkey | sul server: `cd /home/panel && java -jar daemoxcp-web.jar --access-code` |
 | Neanche SSH risponde più | dopo troppi accessi sbagliati il tuo indirizzo resta bloccato su tutte le porte per un'ora: entra da un'altra connessione, o dalla console del fornitore |

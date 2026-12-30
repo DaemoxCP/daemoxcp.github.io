@@ -29,17 +29,18 @@ HOME = dict(
     quick_items=[
         "<strong>A server.</strong> From the provider you like, with FreeBSD 15.1 or later and nothing else installed on it. If FreeBSD is not on it yet, a guide shows how to install it.",
         "<strong>The panel.</strong> A few commands to copy. It installs only if the signature is the project's.",
-        "<strong>The menu.</strong> It asks one thing at a time, checks the answer at once and, after the time zone, says the next step still to do.",
+        "<strong>The menu.</strong> Four steps in order, and the next one is already selected: press Enter. It asks one thing at a time and checks the answer at once.",
         "<strong>The browser.</strong> You sign in with a code taken from the server, register a passkey, and run the server from there.",
     ],
     quick_go="Open the guides, step by step",
     how="How they work",
     how_items=[
         ("FreeBSD's own packages", "Each service comes from FreeBSD's packages or from FreeBSD itself, is started by <code>rc.d</code> and keeps its configuration where FreeBSD puts it, for most of them in <code>/usr/local/etc</code>; only the sites' nginx files are in the panel's folder. Only Debezium, which is optional, comes from elsewhere. Who knows FreeBSD finds nothing unusual on the machine."),
+        ("What you write by hand stays", "FreeBSD is the server, the panel is only its front end. Change a configuration file yourself and the panel leaves it as you wrote it. A page shows your lines beside the panel's, and the panel writes its own only if you ask for it, after keeping a copy of yours."),
         ("Tested before it is used", "What a panel writes for nginx, for the firewall, for PHP and MySQL or for Postfix and Dovecot is checked by the program that reads it, and put back as it was when that program refuses it."),
         ("No passwords to sign in", "A passkey, a one-time code by email, or a code from the server's own console. There is no default password, because there is no password."),
         ("Root does as little as it can", "The part that answers the browser is not root. The part that is root does only a closed list of operations, asked from inside the server by the panel's other parts and, on a mail server, by Postfix. It opens no network port, except port 80 on a mail server without Cloudflare, while it asks Let's Encrypt for a certificate."),
-        ("SSH's settings are never changed", "Not its configuration, not its port. Root's keys change only when you add or remove one yourself, on a page of DaemoxCP Mail. And a ban by fail2ban covers it: an address that gets the panel's sign-in wrong too many times is shut out of every port for a while, SSH included."),
+        ("SSH's settings are never changed", "Not its configuration, not its port. Root's keys change only when you add or remove one yourself, on a page of DaemoxCP Mail. A new installation leaves SSH out of the bans too, so that a mistake at the panel's sign-in does not lock you out of your own server; one button closes it to banned addresses as well."),
         ("A check of the whole installation", "The panel looks at itself and says, one by one, what is right, what is not, and what to do about it. It changes nothing."),
     ],
     update="How an update goes",
@@ -63,7 +64,7 @@ HOME = dict(
 )
 
 WEB_PAGE = dict(
-    menu_alt="The menu of DaemoxCP Web in the terminal, with options 1 to 9",
+    menu_alt="The menu of DaemoxCP Web in the terminal, with the four steps of the installation in order",
     title="DaemoxCP Web: a web hosting control panel for FreeBSD",
     description="A free hosting control panel for FreeBSD: nginx sites, a PHP version for each site in its own jail, MySQL, Let's Encrypt, files, backups and updates with a way back.",
     h1="DaemoxCP Web, a hosting control panel for FreeBSD",
@@ -89,7 +90,7 @@ WEB_PAGE = dict(
                    "The rule that lets only your addresses open the panel, ready to copy at Cloudflare."]),
     ],
     shots=[("sites", "The sites, each with its PHP version and the end of its certificate"), ("site", "A site's page"), ("files", "The file manager"), ("ftp", "The FTP users"),
-           ("php", "The PHP page, with a jail for each version"), ("databases", "The databases"), ("updates", "The updates"),
+           ("php", "The PHP page, with a jail for each version"), ("databases", "The databases"), ("security", "Who is banned, until when, and what a ban closes"), ("updates", "The updates"),
            ("server", "The server: the check of the installation, the restart, the limits of each site")],
     runs_rows=[("The panel's part that answers the browser", "<code>daemoxcp_web</code>"), ("The part that works on sites and databases", "<code>daemoxcp_work</code>"),
                ("The part that manages the machine, without any network port", "<code>root</code>"), ("Each site's PHP", "the site's own user, in the jail of its version"),
@@ -162,9 +163,9 @@ INSTALL = dict(
     steps="What happens, in short",
     steps_items=[
         ("Java and the panel", "Java comes from FreeBSD's packages. The panel is downloaded from its release on GitHub, and installed only if its signature is right."),
-        ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. You do the time zone first; from then on the line at the top says the next step still to do."),
+        ("The terminal menu", "It asks one question at a time and checks each answer at once: a name that is not in the DNS yet, a certificate for another name, a key that is not its own. The four steps are in order, each with its state, and the next one is already selected."),
         ("The first sign-in", "With a code from the server's console, once. Then you register a passkey."),
-        ("The start with the server", "One button, and the panel comes back by itself after every restart."),
+        ("The start with the server", "The menu turns the panel on as a service of FreeBSD: it comes back by itself after every restart."),
     ],
     wrong="If something is not right",
     wrong_text="Run the check: from the terminal menu, from the panel, or with the command of your panel. It looks at the server, the panel's name, the certificate, the firewall, the services and the sign-in, and says what to do for each thing that is not right. It changes nothing.",

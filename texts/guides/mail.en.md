@@ -168,44 +168,44 @@ Enter the server and become root: `ssh anna@203.0.113.10`, then `su -`. From her
    sh daemoxcp-mail-update.sh install
    ```
 
+!note Every release is signed. This is the project's public key, the same for both panels: `MCowBQYDK2VwAyEAqyVRBNQWvAPJCBsgKh47187HhHlOu/x0nLzqeFv0WDA=`. It is also in [SECURITY.md](https://github.com/DaemoxCP/DaemoxCP-mail/blob/main/SECURITY.md) on GitHub, with the way to check a release by yourself: if the two are not the same, do not install.
+
 ## 6. The menu {#menu}
 
 ```
-cd /home/panel && java -jar daemoxcp-mail.jar --lang en
+cd /home/panel && java -jar daemoxcp-mail.jar
 ```
 
-**Follow the line at the top**: after option 1, which you do first, it says the next step still to do. Arrows to move, Enter to choose, Tab to go to the next button or field, Esc to go out without changing anything. When something is about to change *Cancel* is selected: Tab to *OK*, then Enter.
+The first time it asks which language it should speak; **L** changes it whenever you like.
 
-1. **1) Time zone, clock (NTP) and DNS resolver.** Choose the time zone from the list: the area, then the city.
-2. **2) Edit Panel Configuration.** Choose *One question at a time*: the name `mail1.example.net`, its certificate, the key. You paste them. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
-3. **3) Edit Roundcube Configuration**, which is the webmail. The same three questions for `webmail.example.com`. At the end it shows the webmail's address, on port `8443`.
-4. **4) Install/Reinstall Mail Server.** It asks for the mail name, `mail.example.com`, and checks that it leads here. Then it installs everything by itself, in a few minutes, and goes on even if the connection drops.
-5. **5) Emergency access code.** It asks for your user name in the panel and your email, creates the first administrator and shows a **12-digit code**, valid for 15 minutes. If it expires, the same option gives another.
-6. **Start the DaemoxCP Mail web server**, the line with `>>> <<<`. The panel stays on in this window: leave it open.
+**The next step is already selected: press Enter**, one step after the other, until the panel is on. Arrows to move, the space bar to put a mark on or take it off, Tab to reach the buttons, Esc to go back without changing anything. Before something is deleted or installed again the menu asks, and the answer already selected is *No*.
 
-!warn Option 4 **erases all the mail already on the server**. On a new server there is nothing to lose; on one that already receives mail do not use it.
+1. **Time zone, clock and DNS.** It shows what the server has now, and changes only what you choose. The time zone is in a list: the area, then the city. For the DNS keep the server itself, which is the recommended one: the lists against spam do not answer the public services.
+2. **Names of panel and webmail, certificates, administrator.** Choose *One question at a time*: the name `mail1.example.net`, its certificate and its key; then the same for the webmail, `webmail.example.com`; then you, a user name and your email. Certificates and keys you paste. Each answer is checked at once. Without Cloudflare the menu says that the name leads straight to the server: that is right, choose *Go on anyway*.
+3. **Install the mail server.** It asks for the mail name, `mail.example.com`, and checks that it leads here. Then it installs everything by itself, in a few minutes, and goes on even if the connection drops.
+4. **Turn on the panel.** First it says what its start changes on the server. Then it turns it on as a service of FreeBSD, now and every time the server starts, and shows the address and a **12-digit code** to sign in, valid for 15 minutes. If it expires, number 5 gives another.
+
+!warn Step 3 on a server that already receives mail **erases that mail**. The menu says so and asks first. On a new server there is nothing to lose.
 
 ## 7. The first sign-in {#sign-in}
 
 1. In the browser open `https://mail1.example.net:2096`. Choose **Code from the server console** and type the code.
 2. In **Account** register a passkey: your fingerprint, your face, the device's PIN or a hardware key. Better two, on two devices.
-3. In **Diagnostics**, card **Operating system**: **Start at boot**, then **Install and enable**.
-4. Go back to the terminal, press Enter to stop the panel, leave the menu and start it as a service:
+3. Try a restart, now that nobody uses the server yet: after a minute or two the panel answers again by itself.
 
    ```
-   service daemoxcp_mail start
+   shutdown -r now
    ```
-
-Sign in to the panel again. From now on it comes back by itself after every restart: try it with `shutdown -r now`, and after a minute or two it answers again.
 
 ## 8. The domains and the certificates {#domains}
 
 1. **With Cloudflare**: *Cloudflare* page, add the account with the token of step 3, press **Test token** first, then choose that account for the mail server's certificate.
 2. **SSL certificates** page: write your email for Let's Encrypt and press **Install acme.sh**.
 3. **Domains** page: **Add domain**, once for each mail domain.
-4. **DNS** page, with the domain chosen at the top:
-   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs. The first time it is DMARC, which needs the domain's `dmarc@` address for its reports: make it on the same page with *Create the mailbox* or *Create the forwarding*, then press **Set up everything** again;
-   - **without Cloudflare** copy each record it shows where you keep the DNS, and check again until all of them are right. Then, in **SSL certificates**, ask for the one of `mail.example.com`.
+4. **Mailboxes** page: **Add mailbox**, yours: there you will read what other mail servers write to you.
+5. **DNS** page, with the domain chosen at the top:
+   - **with Cloudflare** press **Set up everything**: it writes the records and asks for the certificates. Each step has a line with its outcome, and if one does not work it says what it needs. It also makes `postmaster@` and `abuse@`, which the rules of the mail want answered in every domain, and `dmarc@`, for the reports of the other servers, and delivers them to your mailbox; if you have made more than one, choose which: for `dmarc@` on the same page, for the other two in *Domains*, then press **Set up everything** again;
+   - **without Cloudflare** copy each record it shows where you keep the DNS, and check again until all of them are right. Then, in **SSL certificates**, ask for the one of `mail.example.com`, and in **Domains** press **Create them** for `postmaster@` and `abuse@`.
 
 If the domain already has an SPF, DKIM or DMARC record, the panel does not overwrite it: it tells you what to change.
 
@@ -223,9 +223,9 @@ The webmail stays out of this rule: those who have a mailbox must be able to ope
 
 !warn If your home address changes, you will be left out too. You update it in Cloudflare's list, or in your provider's firewall: you reach their pages from anywhere.
 
-## 10. The first mailbox {#mailbox}
+## 10. The first message {#mailbox}
 
-1. **Mailboxes** page: **Add mailbox**.
+1. Make the other mailboxes, if you need them: *Mailboxes* page, **Add mailbox**.
 2. Open the webmail, `https://webmail.example.com:8443`, and sign in with the mailbox's full address and its password.
 3. Send a message to an address of yours elsewhere, for example Gmail or iCloud, and answer from there. Both usually arrive within a minute; the first time a message may take a few minutes longer, because the antispam asks the sender's server to try again.
 
@@ -247,7 +247,7 @@ cd /home/panel && java -jar daemoxcp-mail.jar --check --lang en
 | Mail arrives but does not leave | outgoing port 25 is still closed at your provider: step 2 |
 | Your mail ends up in spam | look at the *DNS* page: reverse DNS, SPF, DKIM and DMARC must all be right |
 | Cloudflare's error 521 or 522 | the panel is stopped, or your provider's firewall does not let Cloudflare in on 2096 or 8443 |
-| Cloudflare's error 525 or 526 | the certificate is not for that name, or has expired. The panel's: do option 2 of the menu again, then `service daemoxcp_mail restart`. The webmail's: in the panel, *Settings*, *Roundcube domain (webmail)* |
+| Cloudflare's error 525 or 526 | the certificate is not for that name, or has expired. The panel's: do step 2 of the menu again, then `service daemoxcp_mail restart`. The webmail's: in the panel, *Settings*, *Roundcube domain (webmail)* |
 | Cloudflare's block page, and it is you | the address written on that page is not in the list: add it. If it is IPv6 add your network, which ends in `::/64` |
 | The code has expired, or you lost the passkey | on the server: `cd /home/panel && java -jar daemoxcp-mail.jar --access-code` |
 | Not even SSH answers any more | after too many wrong sign-ins to the panel your address is blocked on every port for an hour, or for a week if it happens three times in a day: enter from another connection, or from your provider's console |

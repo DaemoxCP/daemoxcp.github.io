@@ -23,7 +23,7 @@ DATES = HERE / "texts" / "dates.json"
 MONTHS = {"en": "January February March April May June July August September October November December".split(),
           "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()}
 TEXTS = {l: runpy.run_path(str(HERE / "texts" / (l + ".py"))) for l in LANGS}
-SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "ftp", "php", "databases", "updates", "server", "terminal-menu"],
+SHOTS = {"web": ["home", "home-dark", "sites", "site", "files", "ftp", "php", "databases", "security", "updates", "server", "terminal-menu"],
          "mail": ["home", "home-dark", "domains", "mailboxes", "dns", "security", "updates"]}
 SIZES = {}
 
